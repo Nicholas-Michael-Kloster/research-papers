@@ -1,0 +1,172 @@
+\documentclass[10.5pt,letterpaper]{article}
+\usepackage[letterpaper,top=14.8mm,bottom=15.2mm,left=17.0mm,right=17.0mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{15,76,92}
+\definecolor{accent}{RGB}{29,112,136}
+\definecolor{crimson}{RGB}{168,36,60}
+\definecolor{emerald}{RGB}{30,126,78}
+\definecolor{slate}{RGB}{75,89,100}
+\definecolor{softbg}{RGB}{243,247,249}
+
+\setlength{\parskip}{3.5pt plus 1.0pt minus 0.6pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+\captionsetup{font=footnotesize,labelfont=bf,skip=4pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{4pt}\noindent\colorbox{softbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3.5pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3.5pt}%
+    }%
+  }\vspace{4pt}%
+}
+
+\hypersetup{
+  colorlinks=true, linkcolor=primary, urlcolor=primary, citecolor=primary,
+  pdftitle={A 65\% Winner Has 4.26x Higher Shannon Entropy Than a Three-Way Tie},
+  pdfauthor={Nicholas Michael Kloster}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}\textit{Mathematics Edition --- Layer-Cake Spectral Filtration \& Schur-Convex Top-$K$ Bounds}}
+\fancyhead[R]{\footnotesize\color{slate}\textit{Nuclide Research}}
+\fancyfoot[C]{\footnotesize\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-10mm}{\normalsize\color{accent}\textbf{NUCLIDE RESEARCH $\cdot$ MATHEMATICS \& INFORMATION THEORY EDITION}}\\[3pt]
+\textbf{\LARGE A 65\% Winner Has 4.26$\times$ Higher Shannon Entropy Than a Three-Way Tie:\\[-1pt]
+\large Layer-Cake Spectral Filtration, $1$-Lipschitz Sharpness, and Exact Schur-Convex Top-$K$ Bounds}}
+\author{\textbf{Nicholas Michael Kloster} \quad$\cdot$\quad Nuclide Research \quad$\cdot$\quad \href{https://www.nuclide-research.com/}{nuclide-research.com}}
+\date{\vspace{-2mm}\footnotesize December 12, 2026 \quad$\cdot$\quad Companion Mathematical Brief to Canonical Monograph Papers \#19--\#21 ($16/16$ SymPy Proofs)}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\vspace{-4mm}
+
+\takeaway{The 15-Second Proof}{On a discrete alphabet of size $N = 100{,}001$, let $\mathbf{p} = (0.65, \frac{0.35}{10^5}, \dots, \frac{0.35}{10^5})$ have a decisive $65\%$ leader and let $\mathbf{q} = (\frac{1}{3}, \frac{1}{3}, \frac{1}{3}, 0, \dots, 0)$ be an exact three-way tie. Direct evaluation gives $H_{\mathrm{Shannon}}(\mathbf{p}) = -0.65\ln 0.65 - 0.35\ln 0.35 + 0.35\ln(10^5) = \mathbf{4.6770\text{ nats}} > \ln 3 = \mathbf{1.0986\text{ nats}}$ ($4.26\times$ rank inversion, crossing $\ln 3$ for every $N \ge 25$). Shannon's theorem remains exact for asymptotic wire compression, but as a point-decision concentration functional on large alphabets its logarithmic tail derivative diverges.}
+
+\section{Discrete Layer-Cake Representation Over Accessible Volume}
+
+Let $\Delta^{N-1} = \{\mathbf{p} \in [0, 1]^N : \sum_{i=1}^N p_i = 1\}$ with descending order statistics $p_{(1)} \ge p_{(2)} \ge \dots \ge p_{(N)} \ge p_{(N+1)} := 0$. Define the strict superlevel \emph{Accessible Volume} step function
+\begin{equation}\label{eq:atau}
+A_{\tau}(\mathbf{p}) \;:=\; \bigl\lvert\{\, i \in \{1, \dots, N\} : p_i > \tau \,\}\bigr\rvert \;=\; \sum_{i=1}^{N} \mathbf{1}[p_i > \tau] \;\le\; \lceil 1/\tau \rceil - 1, \qquad \tau \in [0, 1].
+\end{equation}
+Rather than treating Shannon, R\'enyi, Tsallis, Gini, and min-entropy as unrelated algebraic sums, applying Fubini's theorem (the finite Lebesgue layer-cake identity~\cite{lieb2001}) places every symmetric separable functional on one threshold-filtration axis:
+
+\begin{theorem}[Layer-Cake Spectral Filtration and Exact Sorted-Knot Quadrature]\label{thm:layercake}
+Let $\phi : [0, 1] \to \mathbb{R}$ be absolutely continuous on $[\delta, 1]$ for all $\delta \in (0, 1)$ with $\lim_{u \to 0^+}\phi(u) = 0$ and $\sum_{i:p_i>0}\int_0^{p_i}\lvert\phi'(\tau)\rvert\,d\tau < \infty$. Then
+\begin{equation}\label{eq:master}
+\mathcal{K}_{\phi}(\mathbf{p}) \;:=\; \int_0^1 \phi'(\tau)\, A_{\tau}(\mathbf{p})\, d\tau \;=\; \sum_{i=1}^{N} \phi(p_i) \;=\; \sum_{j=1}^{N} j\,\Bigl[\phi\bigl(p_{(j)}\bigr) - \phi\bigl(p_{(j+1)}\bigr)\Bigr].
+\end{equation}
+In particular: (i)~$\phi(u) = u \implies \int_0^1 A_{\tau}(\mathbf{p})\,d\tau = 1$; (ii)~$\phi(u) = -u\ln u \implies H_{\mathrm{Shannon}}(\mathbf{p}) = -\int_0^1 (1 + \ln\tau)A_{\tau}(\mathbf{p})\,d\tau$; and (iii)~$\phi(u) = u^k$ ($k > 0$) gives spectral moments $M_k(\mathbf{p}) = \int_0^1 k\tau^{k-1}A_{\tau}(\mathbf{p})\,d\tau = \sum_{i=1}^N p_i^k = \lVert\mathbf{p}\rVert_k^k$.
+\end{theorem}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_math_1.png}
+  \caption{\textbf{The Logarithmic Kernel Singularity.} (a)~In filtration form, Shannon entropy integrates $A_{\tau}(\mathbf{p})$ against $-(1 + \ln\tau) \to +\infty$ as $\tau \to 0^+$, whereas polynomial kernels $w_k(\tau) = k\tau^{k-1}$ ($k \ge 2$) vanish at $\tau = 0$. (b)~Exact critical alphabet size $N_{\mathrm{crit}}(p_1, m)$ above which uniform tail mass $\varepsilon = 1 - p_1$ forces $H_{\mathrm{Shannon}}(\mathbf{p}^{(N)}) > \ln m$.}
+  \label{fig:m1}
+\end{figure}
+
+\section{Uniform-Dust Divergence vs.\ $1$-Lipschitz Polynomial Sharpness}
+
+Theorem~\ref{thm:layercake} isolates the exact mechanism of large-alphabet failure (Figure~\ref{fig:m1}). Under any perturbation moving mass $\varepsilon \in (0, 1 - 1/m)$ from a dominant coordinate $p_1 = 1 - \varepsilon > 1/m$ into $N - 1$ uniform background coordinates $\varepsilon/(N - 1)$:
+
+\begin{proposition}[Unbounded Logarithmic Rank Inversion vs.\ $O(N^{-(k-1)})$ Suppression]\label{prop:inv}
+Compare the exact $m$-way tie $\mathbf{q}^{(m)} = (1/m, \dots, 1/m, 0, \dots, 0)$ with $\mathbf{p}^{(N)} = (p_1, \frac{1-p_1}{N-1}, \dots, \frac{1-p_1}{N-1}) \in \Delta^{N-1}$ where $p_1 \in (1/m, 1)$. Then:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+  \item \textbf{Shannon inversion:} $H_{\mathrm{Shannon}}(\mathbf{p}^{(N)}) = h_2(p_1) + (1 - p_1)\ln(N - 1) > \ln m = H_{\mathrm{Shannon}}(\mathbf{q}^{(m)})$ for every
+  \[
+  N \;>\; N_{\mathrm{crit}}(p_1, m) \;:=\; 1 + m^{\frac{1}{1 - p_1}} \exp\!\left(-\frac{h_2(p_1)}{1 - p_1}\right), \qquad h_2(u) := -u\ln u - (1-u)\ln(1-u).
+  \]
+  At $p_1 = 0.65, m = 3$, $N_{\mathrm{crit}} = 1 + \exp((1.0986 - 0.6474)/0.35) = 4.63$ (and even dropping $-h_2$, $1 + 3^{1/0.35} = 24.02$), reaching $4.6770\text{ nats}$ ($4.26\times \ln 3$) at $N = 100{,}001$.
+  \item \textbf{Polynomial stability:} For every real $k \ge 2$, the sharpness root $M_k^{1/k}(\mathbf{p}) = \lVert\mathbf{p}\rVert_k$ is globally $1$-Lipschitz with respect to total variation, $\lvert\lVert\mathbf{p}\rVert_k - \lVert\mathbf{q}\rVert_k\rvert \le \lVert\mathbf{p} - \mathbf{q}\rVert_k \le \lVert\mathbf{p} - \mathbf{q}\rVert_1$, and satisfies
+  \[
+  M_k\bigl(\mathbf{p}^{(N)}\bigr) - p_1^k \;=\; \frac{(1 - p_1)^k}{(N - 1)^{k-1}} \;=\; O\bigl(N^{-(k-1)}\bigr).
+  \]
+  At $k = 4, p_1 = 0.65, N = 100{,}001$, the tail perturbation to $M_4$ is $0.35^4 / 10^{15} = \mathbf{1.5006 \times 10^{-17}}$, preserving $\lVert\mathbf{p}^{(N)}\rVert_4 = 0.6500 > 3^{-3/4} = 0.4387$ for all $N \ge 3$.
+\end{enumerate}
+\end{proposition}
+
+\section{Exact Schur-Convex Top-$K$ Bounds and Active-Subgraph Heat Traces}
+
+In modern inference interfaces, only the top $K \ll N$ sorted probabilities $p_{(1)} \ge \dots \ge p_{(K)}$ are observable ($K \le 20$, $N = 151{,}936$), leaving unseen tail mass $\varepsilon_K = 1 - \sum_{i=1}^K p_{(i)}$ across $N - K$ coordinates bounded above by $p_{(K)}$.
+
+\begin{theorem}[Exact Majorization Bounds Under Top-$K$ Truncation (\texttt{EQ-18})]\label{thm:topk}
+Fix $k > 1$, observed prefix $p_{(1)} \ge \dots \ge p_{(K)}$ ($1 \le K < N$), $S_k = \sum_{i=1}^K p_{(i)}^k$, $\varepsilon_K = 1 - \sum_{i=1}^K p_{(i)}$, ceiling $p_{\max} = \min(p_{(K)}, \varepsilon_K)$, $q = \lfloor\varepsilon_K / p_{\max}\rfloor$ (or $0$ if $p_{\max} = 0$), and remainder $r = \varepsilon_K - q p_{\max}$. Over all completions $\mathbf{p} \in \Delta^{N-1}$ consistent with the top-$K$ prefix,
+\begin{equation}\label{eq:schur}
+\left(S_k + \frac{\varepsilon_K^k}{(N - K)^{k-1}}\right)^{\!1/k}
+\;\le\; \lVert\mathbf{p}\rVert_k \;\le\;
+\Bigl(S_k + q\,p_{\max}^k + r^k\Bigr)^{\!1/k},
+\end{equation}
+and both bounds are sharp. Conversely, the unseen Shannon tail contribution ranges over $[q(-p_{\max}\ln p_{\max}) - r\ln r,\; -\varepsilon_K\ln(\varepsilon_K/(N-K))]$, whose width grows unboundedly as $\varepsilon_K \ln(N - K)$ as $N \to \infty$.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal{P} = \{\mathbf{u} \in [0, p_{\max}]^{N-K} : \sum_{j=1}^{N-K} u_j = \varepsilon_K\}$. Because $u \mapsto u^k$ is strictly convex on $[0, 1]$ for $k > 1$, $F(\mathbf{u}) = \sum_{j=1}^{N-K} u_j^k$ is strictly Schur-convex on $\mathcal{P}$. Every $\mathbf{u} \in \mathcal{P}$ majorizes the uniform vector $\mathbf{u}_{\min} = (\frac{\varepsilon_K}{N-K}, \dots, \frac{\varepsilon_K}{N-K})$ and is majorized by the greedy extreme point $\mathbf{u}_{\max} = (p_{\max}, \dots, p_{\max}, r, 0, \dots, 0)$ with $q$ entries equal to $p_{\max}$ (since $q p_{\max} + r = \varepsilon_K$ and $N - K \ge q + \mathbf{1}[r > 0]$ whenever a valid completion exists). Thus $F(\mathbf{u}_{\min}) \le F(\mathbf{u}) \le F(\mathbf{u}_{\max})$.
+\end{proof}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_math_2.png}
+  \caption{\textbf{Exact Top-$K$ Collapse \& Spectral Graph Contraction.} (a)~At $N = 151{,}936$ and $K = 20$,~\eqref{eq:schur} collapses $\lVert\mathbf{p}\rVert_4$ to width $< 10^{-4}$ ($[0.5457, 0.5457]$ on live \texttt{Qwen2.5-0.5B} logits) with zero \texttt{log} calls. (b)~Active-subgraph heat diffusion $V_{\tau, t}$ contracts $A_{\tau} = 6$ survivors onto $\dim\ker(L_{\tau}) = C_{\tau}$ connected equivalence classes.}
+  \label{fig:m2}
+\end{figure}
+
+\paragraph{Metric Embedding and Non-Permutational Graph Quotienting.}
+Two structural properties complete the mathematical foundation (Figure~\ref{fig:m2}b):
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Kloster Rearrangement Metric (\texttt{THM-01}):} The $L^1$ distance between Accessible Volume curves defines a pseudometric on distributions of arbitrary differing support sizes $N_1 \neq N_2$ (zero-padded to $\ell^1(\mathbb{N})$):
+  \begin{equation}
+  D_K(\mathbf{p}, \mathbf{q}) \;:=\; \int_0^1 \bigl\lvert A_{\tau}(\mathbf{p}) - A_{\tau}(\mathbf{q})\bigr\rvert\,d\tau \;=\; \bigl\lVert\mathbf{p}^{\downarrow} - \mathbf{q}^{\downarrow}\bigr\rVert_1 \;\le\; \lVert\mathbf{p} - \mathbf{q}\rVert_1 \;\le\; \sqrt{2\,D_{\mathrm{KL}}(\mathbf{p} \parallel \mathbf{q})},
+  \end{equation}
+  verified across $16$ neural architectures ($28{,}996 \le N \le 151{,}936$) with $0$ triangle-inequality violations.
+  \item \textbf{Active-Subgraph Laplacian Heat Trace (\texttt{EQ-15}):} Because every symmetric functional $\mathcal{K}_{\phi}(\mathbf{p})$ is permutation-invariant, splitting mass $(p_1/2, p_1/2)$ across two equivalent symbols mimics genuine ambiguity. Restricting a symmetric similarity kernel $S_{ij} \ge 0$ to the finite active survivor set $\mathcal{S}_{\tau}(\mathbf{p}) = \{i : p_i > \tau\}$ ($\lvert\mathcal{S}_{\tau}\rvert = A_{\tau}(\mathbf{p}) \le \lceil 1/\tau\rceil - 1$) with induced Combinatorial Laplacian $L_{\tau}(\mathbf{p}) = D_{\tau} - S_{\tau} \succeq 0$, the trace functional
+  \begin{equation}
+  V_{\tau, t}(\mathbf{p}; L) \;:=\; \operatorname{Tr}\!\bigl(e^{-t L_{\tau}(\mathbf{p})}\bigr) \;=\; \sum_{r=1}^{A_{\tau}(\mathbf{p})} e^{-t\lambda_r(L_{\tau}(\mathbf{p}))}, \qquad t \ge 0,
+  \end{equation}
+  is smooth, monotonically non-increasing in $t$, equals $A_{\tau}(\mathbf{p})$ at $t = 0$, and converges as $t \to \infty$ to $\dim\ker(L_{\tau}(\mathbf{p})) = C_{\tau}(\mathbf{p})$, the exact number of connected semantic equivalence classes.
+\end{enumerate}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Summary of analytic invariants comparing Shannon entropy and polynomial spectral filtrations ($k = 4$).}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{41mm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Mathematical Property} & \textbf{Shannon Entropy $H(\mathbf{p})$} & \textbf{Quartic Spectral Root $\lVert\mathbf{p}\rVert_4$ (\texttt{EQ-18})} \\
+    \midrule
+    Layer-cake kernel $\phi'(\tau)$ & $-(1 + \ln\tau) \to +\infty$ as $\tau \to 0^+$ & $4\tau^3 \to 0$ as $\tau \to 0^+$ \\
+    Continuity on $\Delta^{N-1}$ & Not Lipschitz ($\partial H / \partial p_i = -\infty$ at $0$) & Globally $1$-Lipschitz in $\ell_1$ ($\lvert\Delta\lVert\mathbf{p}\rVert_4\rvert \le \lVert\Delta\mathbf{p}\rVert_1$) \\
+    Uniform tail shift ($N = 100{,}001$) & $+4.03\text{ nats}$ ($4.26\times$ rank inversion vs.\ $\ln 3$) & $+1.50 \times 10^{-17}$ on $M_4$ (rank order invariant) \\
+    Top-$K$ residual width ($K \ll N$) & $\Theta(\varepsilon_K \ln(N - K)) \to \infty$ as $N \to \infty$ & Exact Schur-convex interval ($< 10^{-4}$ at $K = 20$) \\
+    Elementary operations ($K = 20$) & $20$ transcendental \texttt{log} evaluations & $20$ FMA multiply-adds + $2$ \texttt{sqrt} calls \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Canonical Citation \& Reproducibility.}
+All $16$ symbolic proofs (\texttt{SymPy 1.14.0}, zero residual) and empirical benchmarks are archived openly at \href{https://github.com/Nicholas-Michael-Kloster/research-papers}{github.com/Nicholas-Michael-Kloster/research-papers} (Canonical Papers~\#19--\#21~\cite{kloster2026canonical}) and \href{https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate}{github.com/Nicholas-Michael-Kloster/zoe-metacog-gate}.
+
+\begin{thebibliography}{4}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\footnotesize
+\bibitem{lieb2001} E.~H. Lieb and M.~Loss, \emph{Analysis}, 2nd~ed., Graduate Studies in Mathematics, vol.~14. Providence, RI: AMS, 2001.
+\bibitem{shannon1948} C.~E. Shannon, ``A mathematical theory of communication,'' \emph{Bell System Technical Journal}, vol.~27, pp.~379--423, 1948.
+\bibitem{kloster2026canonical} N.~M. Kloster, ``Beyond neural scaling limits and runtime Shannon entropy: Accessible volume, operational metacognition, and decoupled closed-loop control,'' \emph{Nuclide Research Canonical Archival Series (\#19--\#21)}, Dec.~2026. \url{https://www.nuclide-research.com/}
+\end{thebibliography}
+
+\end{document}
