@@ -1,5 +1,7 @@
 # Autonomy, Accessible Volume, and Zoe — Research Papers
 
+![](https://komarev.com/ghpvc/?username=Ablation-Tool&color=grey)
+
 A curated public collection of the March–December 2026 Autonomy, Accessible Volume, Ambiguity Front-Loading, Constraint Is Freedom, Zoe, and Zoe Autonomy manuscripts.
 
 ## Start here
