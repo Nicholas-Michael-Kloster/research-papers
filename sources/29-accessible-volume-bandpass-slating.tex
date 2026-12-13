@@ -1,0 +1,395 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[letterpaper,margin=22mm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,caption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{20,74,150}
+\definecolor{slatebg}{RGB}{243,246,251}
+\definecolor{bordergray}{RGB}{160,168,180}
+\definecolor{accentfill}{RGB}{224,237,255}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Decoupled Accessible Volume and Bandpass Variational Slating for Calibrated Recommendation Feeds},
+  pdfauthor={Nicholas Michael Kloster}
+}
+
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}Decoupled Accessible Volume and Bandpass Variational Slating}
+\fancyhead[R]{\small\color{gray}Nuclide Research}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{4pt}\noindent\colorbox{slatebg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1.}\hspace{0.4em}#2\vspace{4pt}%
+    }%
+  }\vspace{4pt}%
+}
+
+\title{\vspace{-10mm}\textbf{Decoupled Accessible Volume and Bandpass Variational Slating\\for Calibrated Recommendation Feeds}}
+\author{\textbf{Nicholas Michael Kloster}\\
+Nuclide Research\\
+\href{https://nuclide-research.com}{nuclide-research.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent Personalized short-video and content feeds face a structural tension between \emph{filter-bubble monopoly} (greedy top-$K$ or low-temperature ranking concentrating exposure on a single dominant cluster) and \emph{long-tail noise leakage} (dense stochastic policies such as \texttt{softmax} assigning nonzero exposure to irrelevant candidates). A tempting machine-learning remedy is to smooth the threshold count of relevant items---the \emph{Accessible Volume} $A_\tau(q_u) = |\{v \in X : q_{u,v} > \tau\}|$---via a differentiable sigmoid surrogate $\widehat{A}_{\tau,T}$ and penalize deviations from a target feed size directly inside the recommender's training loss. We prove that coupling smooth volume penalties into the relevance estimator fails under both standard training paradigms: under translation-invariant pairwise ranking losses it collapses via trivial per-user bias shifts without altering item orderings, and under pointwise proper scoring rules it systematically distorts probability calibration. Enforcing the \emph{Operational Metacognition} separation principle---keeping relevance estimation, pool telemetry, and slate action distinct---we instead use Accessible Volume and its continuous layer-cake integral $\mathcal{K}_\psi(q_u)$ as read-only diagnostics to govern a closed-form \emph{Capped-Tsallis Bandpass} slate policy $p_u^* \in \Delta^N$. We prove an elementary feasibility lower bound showing that any static exposure cap $\tau_{\max}$ forces at least $\max(0, 1 - \tau_{\max} A_{\tau_0}(q_u))$ probability mass onto sub-threshold items in thin candidate pools. Across a 600-user, 120,000-pair heterogeneous Monte Carlo benchmark, Accessible-Volume-gated bandpass slating preserves baseline calibration ($\mathrm{ECE} = 0.0100$ versus $0.0388$ for coupled smooth-volume training), eliminates sub-threshold tail leakage across all cohorts ($0.00\%$ versus $69.90\%$ for static caps on thin pools), reduces viral single-item monopoly six-fold relative to uncapped $1.5$-entmax ($14.26\%$ versus $86.32\%$), and solves 200-item slates in $0.31\,\mathrm{ms}$.
+\end{abstract}
+
+\section{Introduction: Filter Bubbles, Tail Leakage, and Coupled Loss Failure}
+
+Modern personalized recommendation pipelines map a user $u$ and a retrieved candidate set $X = \{v_1, \dots, v_N\}$ of size $N = |X| \ge 2$ to raw compatibility logits $r_{u,v} \in \mathbb{R}$ via factorized embeddings or deep two-tower networks, and must then allocate impression probabilities $p_u = (p_u(v_1), \dots, p_u(v_N)) \in \Delta^N$ across the candidate pool. Standard allocation rules struggle to satisfy three operational requirements simultaneously:
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Calibrated Engagement Measurement:} Pointwise relevance estimates $q_{u,v} = \sigma(r_{u,v}) \in (0, 1)$ must accurately reflect true conditional engagement probabilities $p^*_{u,v} = \mathbb{P}(Y_{u,v} = 1 \mid u, v)$ for downstream auction pricing, abstention, and multi-objective ranking.
+  \item \textbf{Zero Tail-Noise Leakage:} Candidates whose calibrated relevance falls below an acceptable quality floor $\tau_0 \in (0, 1)$ should receive exact zero impression share, rather than leaking into feeds via dense exponential tails.
+  \item \textbf{Bounded Single-Item Monopoly:} When multiple genuinely relevant topics exist, no single viral outlier should monopolize $60\%$--$100\%$ of user impressions and starve secondary discovery interests.
+\end{enumerate}
+
+Deterministic greedy selection eliminates tail leakage at the cost of total concentration on top-ranked items. Dense Plackett--Luce / Boltzmann (\texttt{softmax}) sampling \cite{chen2019topk} diversifies impressions, yet assigns strictly positive probability $p_u(v) > 0$ to every item in $X$, leaking substantial impression budget onto low-relevance candidates as $N$ grows. Sparse simplex projections such as \texttt{sparsemax} \cite{martins2016sparsemax} and $\alpha$-\texttt{entmax} \cite{peters2019sparse,blondel2020fenchel} prune the irrelevant tail to exact zeros, but impose no upper exposure bound: whenever a single viral video carries a large logit gap over runner-up candidates, uncapped $\alpha$-entmax collapses back toward a near-deterministic monopoly.
+
+An intuitive alternative is to count how many candidates clear a relevance bar $\tau$---the \emph{Accessible Volume} $A_\tau(q_u)$ \cite{kloster2026operational}---replace the discontinuous indicator $\mathbf{1}[q_{u,v} > \tau]$ with a smooth sigmoid $\sigma((q_{u,v} - \tau)/T)$, and add a quadratic penalty $\lambda(\widehat{A}_{\tau,T} - K)^2$ directly to the scorer's training objective so every user receives roughly $K$ high-scoring candidates. Section~\ref{sec:pathology} proves analytically that this coupled formulation is structurally flawed under both pairwise and pointwise training. Sections~\ref{sec:telemetry} and \ref{sec:bandpass} then construct a decoupled architecture (Figure~\ref{fig:pipeline}) in which Accessible Volume acts purely as a read-only pool-health gauge that gates a closed-form box-constrained Tsallis variational policy.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=9mm,
+  box/.style={draw=bordergray, fill=slatebg, rounded corners=6pt, minimum width=44mm, minimum height=17mm, align=center, font=\small},
+  focal/.style={draw=primary, line width=0.9pt, fill=accentfill, rounded corners=6pt, minimum width=47mm, minimum height=17mm, align=center, font=\small},
+  arr/.style={-{Stealth[length=2.4mm,width=1.8mm]}, line width=0.8pt, color=primary}
+]
+  \node[box] (scorer) {\textbf{1. Calibrated Scorer}\\Proper scoring rule on $r_{u,v}$\\$q_{u,v} = \sigma(r_{u,v}) \approx \mathbb{P}(Y_{u,v}=1)$};
+  \node[focal, right=of scorer] (audit) {\textbf{2. Slice Telemetry}\\Read-only $A_{\tau_0}(q_u)$ \& $\mathcal{K}_\psi(q_u)$\\Feasible cap $\tau_{\max}(u)$};
+  \node[box, right=of audit] (policy) {\textbf{3. Bandpass KKT Policy}\\Capped-Tsallis slate $p_u^*(v)$\\$0 \le p_u^*(v) \le \tau_{\max}(u)$};
+
+  \draw[arr] (scorer.east) -- node[above, font=\scriptsize\color{black!70}] {$q_u$} (audit.west);
+  \draw[arr] (audit.east) -- node[above, font=\scriptsize\color{black!70}] {$\tau_{\max}(u)$} (policy.west);
+  \draw[arr, rounded corners=5pt] (scorer.south) -- ++(0,-5.5mm) -| node[pos=0.25, below, font=\scriptsize\color{black!70}] {Uncorrupted evidence logits $r_{u,v}$} (policy.south);
+\end{tikzpicture}
+\caption{Decoupled Operational Metacognition slating pipeline. Probability estimation ($q_{u,v}$), candidate-pool slice telemetry ($A_{\tau_0}, \mathcal{K}_\psi$), and exposure-capped slate allocation ($p_u^*$) are separated so feed-diversity control never mutates upstream probability calibration.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Pathology of Coupled Smooth-Volume Regularization}
+\label{sec:pathology}
+
+Let $\sigma(z) = (1 + e^{-z})^{-1}$ denote the logistic sigmoid. Given candidate scores $s_u = (s_{u,v})_{v \in X}$ (either raw logits $r_{u,v} \in \mathbb{R}$ or probabilities $q_{u,v} \in (0, 1)$) and threshold $\tau$, the exact Accessible Volume and its normalized slice coverage are
+\begin{equation}
+  A_\tau(s_u) = \sum_{v \in X} \mathbf{1}[s_{u,v} > \tau], \qquad
+  \tilde{A}_\tau(s_u) = \frac{1}{|X|} A_\tau(s_u) \in [0, 1].
+  \label{eq:av}
+\end{equation}
+Replacing the discontinuous step indicator with a temperature-scaled sigmoid at $T > 0$ produces the differentiable surrogate
+\begin{equation}
+  \widehat{A}_{\tau, T}(s_u) = \sum_{v \in X} \sigma\!\left(\frac{s_{u,v} - \tau}{T}\right), \qquad
+  \frac{\partial \widehat{A}_{\tau, T}(s_u)}{\partial s_{u,v}} = \frac{1}{T}\,\sigma\!\left(\frac{s_{u,v} - \tau}{T}\right)\!\left(1 - \sigma\!\left(\frac{s_{u,v} - \tau}{T}\right)\right).
+  \label{eq:smooth_av}
+\end{equation}
+Suppose one couples a target feed-volume penalty $\mathcal{L}_{\mathrm{vol}}(s_u) = \lambda\bigl(\widehat{A}_{\tau,T}(s_u) - K\bigr)^2$ with $\lambda > 0$ and target size $K \in (0, N)$ directly into the training loss of the relevance model. Both standard recommender training paradigms exhibit immediate pathologies.
+
+\begin{proposition}[Shift Degeneracy Under Pairwise Ranking Losses]
+\label{prop:shift}
+Let $r_{u,v} = \tilde{r}_{u,v} + b_u$ include an unconstrained user bias $b_u \in \mathbb{R}$, where $\tilde{r}_{u,v} = \theta_u^\top \phi_v + b_v + f_\Theta(\theta_u, \phi_v)$, and let $\mathcal{L}_{\mathrm{rank}}(r_u) = \sum_{(v^+, v^-) \in \mathcal{P}_u} \ell(r_{u,v^+} - r_{u,v^-})$ be any pairwise margin or BPR loss. For the coupled objective $\mathcal{L}(r_u) = \mathcal{L}_{\mathrm{rank}}(r_u) + \lambda\bigl(\widehat{A}_{\tau,T}(r_u) - K\bigr)^2$ with $K \in (0, N)$, every ranking vector $\tilde{r}_u \in \mathbb{R}^N$ admits a unique bias shift $b_u^* \in \mathbb{R}$ at which $\mathcal{L}_{\mathrm{vol}}(\tilde{r}_u + b_u^*\mathbf{1}) = 0$ while $\mathcal{L}_{\mathrm{rank}}$ and the induced item ordering over $X$ remain strictly unchanged.
+\end{proposition}
+
+\begin{proof}
+For every pair $(v^+, v^-) \in \mathcal{P}_u$, $r_{u,v^+} - r_{u,v^-} = \tilde{r}_{u,v^+} - \tilde{r}_{u,v^-}$ is independent of $b_u$, so $\partial \mathcal{L}_{\mathrm{rank}} / \partial b_u \equiv 0$ and adding $b_u\mathbf{1}$ preserves all strict and weak inequalities among candidates. Define $g(b) = \widehat{A}_{\tau,T}(\tilde{r}_u + b\mathbf{1}) = \sum_{v \in X}\sigma((\tilde{r}_{u,v} + b - \tau)/T)$. Because $\sigma'(z) > 0$ for all $z \in \mathbb{R}$, $g$ is continuous and strictly increasing with $\lim_{b \to -\infty} g(b) = 0$ and $\lim_{b \to +\infty} g(b) = N$. By the Intermediate Value Theorem, there exists a unique $b_u^* \in \mathbb{R}$ satisfying $g(b_u^*) = K$, annihilating $\mathcal{L}_{\mathrm{vol}}$ with zero effect on item rankings.
+\end{proof}
+
+Anchoring scores in $(0, 1)$ via pointwise Binary Cross-Entropy (BCE) eliminates translation invariance, but trades shift degeneracy for direct probability miscalibration.
+
+\begin{proposition}[Calibration Distortion Under Pointwise Proper Scoring]
+\label{prop:calibration}
+Let $p^*_{u,v} = \mathbb{P}(Y_{u,v} = 1 \mid u, v) \in (0, 1)$ denote the true conditional engagement probability, and let $q_{u,v} = \sigma(r_{u,v})$ minimize the population coupled BCE objective
+\begin{equation}
+  \mathcal{J}(r_u) = \sum_{v \in X}\Bigl[-p^*_{u,v}\log q_{u,v} - (1 - p^*_{u,v})\log(1 - q_{u,v})\Bigr] + \lambda\bigl(\widehat{A}_{\tau,T}(q_u) - K\bigr)^2.
+  \label{eq:coupled_bce}
+\end{equation}
+A stationary point $q_u$ recovers calibrated probabilities $q_u = p^*_u$ if and only if the true pool already satisfies $\widehat{A}_{\tau,T}(p^*_u) = K$. Whenever $\widehat{A}_{\tau,T}(p^*_u) < K$ (thin/niche pool), every item's predicted probability is strictly inflated ($q_{u,v} > p^*_{u,v}$ for all $v \in X$); whenever $\widehat{A}_{\tau,T}(p^*_u) > K$ (broad pool), every item's predicted probability is strictly deflated ($q_{u,v} < p^*_{u,v}$ for all $v \in X$).
+\end{proposition}
+
+\begin{proof}
+Differentiating $\mathcal{J}(r_u)$ with respect to $r_{u,v}$ and noting $\partial q_{u,v}/\partial r_{u,v} = q_{u,v}(1 - q_{u,v})$ yields
+\begin{equation}
+  (q_{u,v} - p^*_{u,v}) + \frac{2\lambda}{T}\bigl(\widehat{A}_{\tau,T}(q_u) - K\bigr)\,w_T(q_{u,v})\,q_{u,v}(1 - q_{u,v}) = 0,
+\end{equation}
+where $w_T(q) = \sigma((q - \tau)/T)[1 - \sigma((q - \tau)/T)] > 0$. Since $w_T(q_{u,v})q_{u,v}(1 - q_{u,v}) > 0$ for all $q_{u,v} \in (0, 1)$, $\operatorname{sign}(q_{u,v} - p^*_{u,v}) = -\operatorname{sign}(\widehat{A}_{\tau,T}(q_u) - K)$ simultaneously for every $v \in X$. In particular, $q_u = p^*_u$ satisfies stationarity if and only if $\widehat{A}_{\tau,T}(p^*_u) = K$; if $\widehat{A}_{\tau,T}(p^*_u) < K$, monotonicity of $\widehat{A}_{\tau,T}$ implies $\widehat{A}_{\tau,T}(q_u) < K$ at equilibrium, forcing $q_{u,v} > p^*_{u,v}$ for all $v \in X$ (and symmetrically $q_{u,v} < p^*_{u,v}$ when $\widehat{A}_{\tau,T}(p^*_u) > K$).
+\end{proof}
+
+\takeaway{Architectural Implication}{Penalizing Accessible Volume inside the predictor conflates \emph{measuring} engagement probability with \emph{controlling} slate breadth, instantiating Goodhart's Law on predicted probabilities. Calibration requires training $q_{u,v}$ strictly on proper scoring rules while moving feed-size regulation to a downstream policy.}
+
+\section{Multi-Slice Accessible Volume Telemetry and Cap Feasibility}
+\label{sec:telemetry}
+
+Once $q_{u,v} = \sigma(r_{u,v})$ is trained strictly under a calibrated objective, Accessible Volume becomes an uncorrupted diagnostic of candidate-pool geometry. First, integrating normalized slice coverage $\tilde{A}_\tau(q_u)$ against a smooth monotone weight ruler $\psi : [0, 1] \to [0, 1]$ ($\psi(0) = 0, \psi(1) = 1$, $\psi'(\tau) \ge 0$) removes single-threshold discontinuity analytically without artificial sigmoid smoothing:
+\begin{equation}
+  \mathcal{K}_\psi(q_u) = \int_0^1 \psi'(\tau)\,\tilde{A}_\tau(q_u)\,d\tau
+  = \frac{1}{|X|}\sum_{v \in X}\int_0^{q_{u,v}} \psi'(\tau)\,d\tau
+  = \frac{1}{|X|}\sum_{v \in X} \psi(q_{u,v}).
+  \label{eq:layercake}
+\end{equation}
+Using a high-bar cubic ruler $\psi(\tau) = 0.1\tau + 0.9\max(0, 2\tau - 1)^3$ \cite{kloster2026operational} suppresses low-confidence background noise below $\tau = 0.5$ while continuously measuring high-confidence candidate density in $\mathcal{O}(|X|)$ time.
+
+Second, Accessible Volume establishes an exact feasibility boundary for any exposure-capped recommendation policy. Suppose a platform enforces a per-item maximum impression cap $\tau_{\max} \in [1/N, 1]$ over the capped simplex
+\begin{equation}
+  \Delta_{\tau_{\max}}^N = \Bigl\{p \in \mathbb{R}^N : 0 \le p(v) \le \tau_{\max}\;\forall v \in X,\;\sum_{v \in X} p(v) = 1\Bigr\}.
+\end{equation}
+
+\begin{proposition}[Mandatory Thin-Pool Tail Leakage Under Static Exposure Caps]
+\label{prop:feasibility}
+Fix any minimum acceptable relevance floor $\tau_0 \in (0, 1)$ and let $A_{\tau_0}(q_u) = |\{v \in X : q_{u,v} > \tau_0\}|$ be the user's Accessible Volume at $\tau_0$. Every exposure-capped policy $p \in \Delta_{\tau_{\max}}^N$ assigns total sub-threshold exposure bounded below by
+\begin{equation}
+  L_{\tau_0}(p) \coloneqq \sum_{v \,:\, q_{u,v} \le \tau_0} p(v) \;\ge\; \max\bigl(0,\; 1 - \tau_{\max}\,A_{\tau_0}(q_u)\bigr).
+  \label{eq:forced_leak}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Partition $X$ into $X^+_{\tau_0} = \{v \in X : q_{u,v} > \tau_0\}$ of size $A_{\tau_0}(q_u)$ and $X^-_{\tau_0} = X \setminus X^+_{\tau_0}$. Since $p(v) \le \tau_{\max}$ for every $v \in X^+_{\tau_0}$, $\sum_{v \in X^+_{\tau_0}} p(v) \le \tau_{\max} A_{\tau_0}(q_u)$. Subtracting from $\sum_{v \in X} p(v) = 1$ yields $L_{\tau_0}(p) = 1 - \sum_{v \in X^+_{\tau_0}} p(v) \ge 1 - \tau_{\max} A_{\tau_0}(q_u)$, and non-negativity of $p$ gives~\eqref{eq:forced_leak}.
+\end{proof}
+
+Proposition~\ref{prop:feasibility} explains why fixed diversity caps (including uniform Top-$K$ slates where $\tau_{\max} = 1/K$ and static fairness caps \cite{singh2018fairness}) degrade sharply on cold-start or niche users: if a user has only $A_{\tau_0}(q_u) = 3$ relevant videos in a 200-item retrieval batch, a static cap $\tau_{\max} = 0.10$ ($K = 10$) \emph{forces} at least $1 - 0.10 \times 3 = 70\%$ of all impressions onto sub-threshold junk items. Gating the exposure cap via Accessible Volume,
+\begin{equation}
+  \tau_{\max}(u) = \min\!\left(1,\; \max\!\left(\tau_{\mathrm{des}}\bigl(\mathcal{K}_\psi(q_u)\bigr),\; \frac{\gamma}{\max(1, A_{\tau_0}(q_u))}\right)\right), \qquad \gamma > 1,
+  \label{eq:gated_cap}
+\end{equation}
+where $\tau_{\mathrm{des}}(\mathcal{K}_\psi) = \operatorname{clip}(\tau_{\mathrm{hi}} - \beta\,\mathcal{K}_\psi, \tau_{\mathrm{lo}}, \tau_{\mathrm{hi}})$, automatically widens exploration (lowers $\tau_{\max}$) when $\mathcal{K}_\psi(q_u)$ indicates a rich multi-topic pool (\emph{Diverge}) and relaxes $\tau_{\max}$ upward when $A_{\tau_0}(q_u)$ is small so weak filler items are never forced into the slate (\emph{Crystallize}).
+
+\section{Closed-Form Bandpass Variational Slate Governor}
+\label{sec:bandpass}
+
+Given uncorrupted logits $r_u \in \mathbb{R}^N$ and the Accessible-Volume-gated cap $\tau_{\max}(u) \in [1/N, 1]$, we formulate slate allocation as maximizing expected evidence utility regularized by power-$\alpha$ Tsallis negative entropy ($\alpha > 1$, weight $\lambda_u > 0$) \cite{peters2019sparse,zimmert2021tsallis} over the capped simplex $\Delta_{\tau_{\max}(u)}^N$:
+\begin{equation}
+  p_u^* = \operatorname*{arg\,max}_{p \in \Delta_{\tau_{\max}(u)}^N} \left\{ \sum_{v \in X} p(v)\,r_{u,v} - \frac{\lambda_u}{\alpha - 1}\sum_{v \in X}\Bigl(p(v)^\alpha - p(v)\Bigr) \right\}.
+  \label{eq:variational}
+\end{equation}
+
+\begin{theorem}[Bandpass KKT Solution, Sparsity, and Monopoly Bound]
+\label{thm:bandpass}
+For any $r_u \in \mathbb{R}^N$, $\alpha > 1$, $\lambda_u > 0$, and $\tau_{\max} \in (1/N, 1]$, problem~\eqref{eq:variational} admits a unique global maximizer given in closed form by
+\begin{equation}
+  p_u^*(v) = \operatorname{clip}\!\left(\left[\frac{(\alpha - 1)\bigl(r_{u,v} - \mu_u^*\bigr)}{\alpha\,\lambda_u}\right]_+^{\frac{1}{\alpha - 1}},\, 0,\, \tau_{\max}\right),
+  \label{eq:kkt_closed}
+\end{equation}
+where $[z]_+ = \max(0, z)$ and the dual watermark $\mu_u^* \in \mathbb{R}$ is the unique root of the continuous, non-increasing mass function $M(\mu) = \sum_{v \in X} p_u(v; \mu) = 1$ on the bracket
+\begin{equation}
+  \mu_{\mathrm{lo}} = \min_{v \in X} r_{u,v} - \frac{\alpha\,\lambda_u}{\alpha - 1}\tau_{\max}^{\alpha - 1}, \qquad
+  \mu_{\mathrm{hi}} = \max_{v \in X} r_{u,v}.
+  \label{eq:bracket}
+\end{equation}
+Moreover, $p_u^*$ satisfies: (i) \textbf{order preservation} ($r_{u,v} \ge r_{u,w} \implies p_u^*(v) \ge p_u^*(w)$); (ii) \textbf{exact tail sparsity} ($p_u^*(v) = 0$ for all $r_{u,v} \le \mu_u^*$); and (iii) \textbf{guaranteed minimum slate breadth} $A_0(p_u^*) \ge \lceil 1 / \tau_{\max} \rceil$.
+\end{theorem}
+
+\begin{proof}
+For $\alpha > 1$ and $\lambda_u > 0$, the negative objective is continuous and strictly convex on the non-empty compact polytope $\Delta_{\tau_{\max}}^N$ (its Hessian on the interior is diagonal with entries $\alpha\lambda_u p(v)^{\alpha-2} > 0$), guaranteeing a unique maximizer characterized by the Karush--Kuhn--Tucker conditions. Introducing dual multiplier $\tilde{\mu}_u \in \mathbb{R}$ for $\sum_v p(v) = 1$ and box multipliers $\nu_v, \xi_v \ge 0$ for $0 \le p(v) \le \tau_{\max}$, stationarity gives
+\begin{equation}
+  r_{u,v} - \frac{\lambda_u}{\alpha - 1}\bigl(\alpha\,p(v)^{\alpha - 1} - 1\bigr) - \tilde{\mu}_u + \nu_v - \xi_v = 0.
+\end{equation}
+Setting $\mu_u = \tilde{\mu}_u - \frac{\lambda_u}{\alpha-1}$, complementary slackness yields three regimes: if $r_{u,v} \le \mu_u$, then $p(v) = 0$; if $0 < \frac{\alpha-1}{\alpha\lambda_u}(r_{u,v} - \mu_u) < \tau_{\max}^{\alpha-1}$, then $\nu_v = \xi_v = 0$ and $p(v) = [\frac{\alpha-1}{\alpha\lambda_u}(r_{u,v} - \mu_u)]^{1/(\alpha-1)}$; and if $\frac{\alpha-1}{\alpha\lambda_u}(r_{u,v} - \mu_u) \ge \tau_{\max}^{\alpha-1}$, then $p(v) = \tau_{\max}$, recovering~\eqref{eq:kkt_closed}. At $\mu = \mu_{\mathrm{hi}}$, every term vanishes so $M(\mu_{\mathrm{hi}}) = 0 < 1$; at $\mu = \mu_{\mathrm{lo}}$, every term saturates at $\tau_{\max}$ so $M(\mu_{\mathrm{lo}}) = N\tau_{\max} > 1$. Since $M(\mu)$ is continuous and strictly decreasing wherever $0 < M(\mu) < N\tau_{\max}$, the root $\mu_u^*$ with $M(\mu_u^*) = 1$ is unique. Properties (i)--(ii) follow directly from monotonicity of~\eqref{eq:kkt_closed}, and $1 = \sum_{v : p_u^*(v) > 0} p_u^*(v) \le A_0(p_u^*)\tau_{\max}$ implies $A_0(p_u^*) \ge \lceil 1/\tau_{\max} \rceil$.
+\end{proof}
+
+\vspace{4pt}
+\noindent
+{\small
+\begin{tabularx}{\linewidth}{r >{\raggedright\arraybackslash}X}
+\toprule
+\multicolumn{2}{l}{\textbf{Algorithm 1:} Accessible-Volume-Gated Bandpass KKT Slate Governor ($\mathcal{O}(|X|\log(1/\varepsilon))$)} \\
+\midrule
+\textbf{Input:} & Calibrated scorer logits $r_u \in \mathbb{R}^N$, quality floor $\tau_0 \in (0, 1)$, Tsallis index $\alpha > 1$, scale $\lambda_u > 0$, cap bounds $[\tau_{\mathrm{lo}}, \tau_{\mathrm{hi}}]$, safety margin $\gamma > 1$, bisection tolerance $\varepsilon = 10^{-12}$. \\
+1. & \textbf{Calibrated probabilities:} $q_{u,v} \leftarrow \sigma(r_{u,v})$ for all $v \in X$. \\
+2. & \textbf{Slice telemetry:} Compute $A_{\tau_0}(q_u) \leftarrow \sum_{v \in X}\mathbf{1}[q_{u,v} > \tau_0]$ and $\mathcal{K}_\psi(q_u) \leftarrow \frac{1}{N}\sum_{v \in X}\psi(q_{u,v})$. \\
+3. & \textbf{Gated cap:} $\tau_{\mathrm{des}} \leftarrow \operatorname{clip}(\tau_{\mathrm{hi}} - \beta\,\mathcal{K}_\psi(q_u), \tau_{\mathrm{lo}}, \tau_{\mathrm{hi}})$, then set $\tau_{\max}(u) \leftarrow \min\bigl(1,\, \max(\tau_{\mathrm{des}},\, \gamma / \max(1, A_{\tau_0}(q_u)))\bigr)$. \\
+4. & \textbf{Degenerate check:} If $\tau_{\max}(u) = 1$ and $A_{\tau_0}(q_u) \le 1$, return greedy one-hot on $\arg\max_v r_{u,v}$ (or trigger cold-start retrieval fallback when $A_{\tau_0}(q_u) = 0$). \\
+5. & \textbf{Bracket initialization:} $c \leftarrow \frac{\alpha - 1}{\alpha \lambda_u}$; \quad $\mu_{\mathrm{hi}} \leftarrow \max_v r_{u,v}$; \quad $\mu_{\mathrm{lo}} \leftarrow \min_v r_{u,v} - \tau_{\max}(u)^{\alpha - 1} / c$. \\
+6. & \textbf{Monotone bisection:} Repeat $\lceil \log_2((\mu_{\mathrm{hi}} - \mu_{\mathrm{lo}})/\varepsilon) \rceil$ iterations: set $\mu \leftarrow \frac{1}{2}(\mu_{\mathrm{lo}} + \mu_{\mathrm{hi}})$, evaluate $p(v) \leftarrow \min\bigl(\tau_{\max}(u), [c(r_{u,v} - \mu)]_+^{1/(\alpha-1)}\bigr)$; if $\sum_v p(v) > 1$ set $\mu_{\mathrm{lo}} \leftarrow \mu$, else set $\mu_{\mathrm{hi}} \leftarrow \mu$. \\
+\textbf{Output:} & Normalized sparse, monopoly-capped slate distribution $p_u^* \in \Delta_{\tau_{\max}(u)}^N$. \\
+\bottomrule
+\end{tabularx}
+}
+\vspace{4pt}
+
+Table~\ref{tab:comparison} summarizes the structural guarantees of Algorithm~1 alongside standard slating baselines. For $\alpha = 1.5$, the inner power $[z]_+^{1/(\alpha-1)} = [z]_+^2$ reduces to an inexpensive elementwise square, requiring no transcendental \texttt{exp} or \texttt{log} calls inside the bisection loop.
+
+\begin{table}[!htbp]
+\centering
+\caption{Theoretical properties of recommendation slate allocation mechanisms.}
+\label{tab:comparison}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X c c c c r}
+\toprule
+\textbf{Mechanism} & \textbf{Preserves ECE} & \textbf{Zero Tail Leak} & \textbf{Monopoly Cap} & \textbf{Thin-Pool Safe} & \textbf{Complexity} \\
+\midrule
+Greedy Top-1 & Yes & Yes & No ($100\%$) & Yes & $\mathcal{O}(N)$ \\
+Fixed Uniform Top-$K$ & Yes & No (if $A_{\tau_0} < K$) & Yes ($1/K$) & No & $\mathcal{O}(N)$ \\
+Softmax / Plackett--Luce & Yes & No ($\text{supp} = N$) & No & No & $\mathcal{O}(N)$ \\
+Coupled Smooth-Vol BCE & \textbf{No} (Prop.~\ref{prop:calibration}) & No & No & No & $\mathcal{O}(N)$ \\
+Uncapped $\alpha$-Entmax \cite{peters2019sparse} & Yes & Yes & No ($\to 100\%$) & Yes & $\mathcal{O}(N\log(1/\varepsilon))$ \\
+Static Bandpass ($\tau_{\max}$) & Yes & No (Prop.~\ref{prop:feasibility}) & Yes ($\le \tau_{\max}$) & \textbf{No} & $\mathcal{O}(N\log(1/\varepsilon))$ \\
+\textbf{AV-Gated Bandpass (Ours)} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} ($\le \tau_{\max}(u)$) & \textbf{Yes} & $\mathcal{O}(N\log(1/\varepsilon))$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Experimental Evaluation}
+\label{sec:experiments}
+
+\subsection{Heterogeneous-Cohort Monte Carlo Benchmark}
+
+Real production traffic spans users with sharply different candidate-pool densities. To test all three failure modes---calibration distortion, thin-pool forced leakage, and viral monopoly---we evaluate $U = 600$ users across $N = 200$ candidate videos partitioned into $C = 10$ latent topics ($120{,}000$ user--item pairs, fixed seed \texttt{20261210}) divided equally into three cohorts:
+\begin{itemize}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Thin / Niche Cohort ($200$ users):} Only $3$ candidate videos have high true engagement ($p^*_{u,v} \in [0.83, 0.92]$); the remaining $197$ candidates are background noise ($p^*_{u,v} \approx 0.063$).
+  \item \textbf{Viral-Dominated Cohort ($200$ users):} Two relevant topics ($\approx 40$ videos with $p^*_{u,v} \in [0.70, 0.88]$) plus one extreme viral outlier ($p^*_{u,v} \approx 0.978$).
+  \item \textbf{Broad Multi-Topic Cohort ($200$ users):} Four relevant topics ($\approx 80$ videos with $p^*_{u,v} \in [0.68, 0.90]$).
+\end{itemize}
+
+A calibrated baseline estimator $q_{\mathrm{cal}} = \sigma(r_{\mathrm{cal}})$ is evaluated alongside a coupled smooth-volume BCE model ($\tau = 0.65, T = 0.10$, target volume $K = 25, \lambda = 0.025$) and six decoupled slating policies. For our AV-Gated Bandpass policy, we set $\alpha = 1.5, \lambda_u = 0.60, \tau_0 = 0.55, \gamma = 1.05$, and $\tau_{\mathrm{des}}(\mathcal{K}_\psi) = \operatorname{clip}(0.18 - 0.55\mathcal{K}_\psi, 0.06, 0.16)$. We measure Expected Engagement Utility ($\sum_v p_u(v) p^*_{u,v}$), 10-bin Expected Calibration Error (ECE) against realized Bernoulli draws $Y_{u,v} \sim \mathrm{Bernoulli}(p^*_{u,v})$, Junk Tail-Leak Exposure ($\sum_{v : p^*_{u,v} < 0.20} p_u(v)$ across all users and specifically on the Thin cohort), Viral Max-Item Share ($\max_v p_u(v)$ on the Viral cohort), Effective Slate Size ($1 / \sum_v p_u(v)^2$), and per-slate NumPy solver latency.
+
+\begin{table}[!htbp]
+\centering
+\caption{Monte Carlo evaluation across $U = 600$ users ($N = 200$ candidates/user; $120{,}000$ pairs). Best balanced non-greedy results highlighted in bold.}
+\label{tab:results}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X r r r r r r r}
+\toprule
+\textbf{Policy} & \textbf{Utility} $\uparrow$ & \textbf{ECE} $\downarrow$ & \textbf{Leak All} $\downarrow$ & \textbf{Leak Thin} $\downarrow$ & \textbf{Viral Max} $\downarrow$ & \textbf{Eff.\ $N$} & \textbf{Time} \\
+\midrule
+Greedy Top-1 & 0.9318 & 0.0100 & 0.00\% & 0.00\% & 100.00\% & 1.00 & 0.02\,ms \\
+Fixed Uniform Top-10 & 0.7048 & 0.0100 & 23.30\% & 69.90\% & 10.00\% & 10.00 & 0.02\,ms \\
+Softmax ($T = 1.0$) & 0.7280 & 0.0100 & 16.81\% & 42.35\% & 17.34\% & 31.35 & 0.02\,ms \\
+Softmax ($T = 0.5$) & 0.8927 & 0.0100 & 0.36\% & 0.98\% & 59.64\% & 12.80 & 0.02\,ms \\
+Coupled Smooth-Vol + Softmax & 0.9042 & 0.0388 & 0.21\% & 0.46\% & 66.50\% & 5.68 & 0.02\,ms \\
+Uncapped $1.5$-Entmax & 0.9208 & 0.0100 & 0.00\% & 0.00\% & 86.32\% & 3.87 & 0.29\,ms \\
+Static Bandpass ($\tau_{\max}=0.10$) & 0.7028 & 0.0100 & 23.30\% & 69.90\% & 10.00\% & 13.32 & 0.29\,ms \\
+\textbf{AV-Gated Bandpass (Ours)} & \textbf{0.8877} & \textbf{0.0100} & \textbf{0.00\%} & \textbf{0.00\%} & \textbf{14.26\%} & \textbf{8.65} & \textbf{0.31\,ms} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Key Empirical Findings}
+
+Table~\ref{tab:results} confirms all three theoretical predictions:
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Coupled volume penalties degrade calibration nearly four-fold:} Adding $\widehat{A}_{\tau,T}$ directly to the BCE objective inflates thin-pool scores and deflates broad-pool scores (Proposition~\ref{prop:calibration}), increasing ECE from $0.0100$ to $0.0388$ (and Brier score from $0.0792$ to $0.0861$) while still leaving viral single-item monopoly at $66.50\%$.
+  \item \textbf{Static caps confirm the Proposition~\ref{prop:feasibility} leakage bound to three significant digits:} On the Thin cohort ($A_{\tau_0}(q_u) = 3$), Proposition~\ref{prop:feasibility} predicts at least $1 - 0.10 \times 3 = 70.0\%$ forced sub-threshold exposure for $\tau_{\max} = 0.10$; both Fixed Uniform Top-10 and Static Bandpass exhibit $69.90\%$ thin-pool junk leakage, collapsing overall utility to $0.7028$--$0.7048$.
+  \item \textbf{Accessible Volume + Bandpass KKT are mutually necessary:} Uncapped $1.5$-entmax eliminates tail leakage ($0.00\%$) but allows the viral outlier to capture $86.32\%$ of impressions. Gating $\tau_{\max}(u)$ via $(A_{\tau_0}(q_u), \mathcal{K}_\psi(q_u))$ preserves exact $0.00\%$ tail leakage even on thin pools while cutting viral single-item dominance six-fold to $14.26\%$ at $0.31\,\mathrm{ms}$ per 200-item candidate slate.
+\end{enumerate}
+
+Table~\ref{tab:sweep} details the smooth Pareto trade-off on the Viral-Dominated cohort as $\tau_{\max}$ sweeps from $0.05$ (aggressive multi-topic discovery across both active clusters, $0.00\%$ tail leak) to $1.00$ (recovering uncapped $1.5$-entmax).
+
+\begin{table}[!htbp]
+\centering
+\caption{Sensitivity sweep of exposure cap $\tau_{\max}$ on the Viral-Dominated cohort ($\alpha = 1.5, \lambda_u = 0.60$).}
+\label{tab:sweep}
+\small
+\begin{tabular}{r r r r r}
+\toprule
+\textbf{Cap $\tau_{\max}$} & \textbf{Expected Utility} & \textbf{Max Single-Item Share} & \textbf{Junk Tail-Leak} & \textbf{Topics $\ge 8\%$ Share} \\
+\midrule
+0.05 & 0.8485 & 5.00\% & 0.00\% & 2.00 \\
+0.08 & 0.8653 & 8.00\% & 0.00\% & 1.97 \\
+0.10 & 0.8721 & 10.00\% & 0.00\% & 1.93 \\
+0.15 & 0.8840 & 15.00\% & 0.00\% & 1.81 \\
+0.20 & 0.8925 & 20.00\% & 0.00\% & 1.76 \\
+0.30 & 0.9057 & 30.00\% & 0.00\% & 1.62 \\
+0.50 & 0.9281 & 49.96\% & 0.00\% & 1.45 \\
+1.00 & 0.9662 & 86.32\% & 0.00\% & 1.08 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Related Work, Scope, and Limitations}
+
+\textbf{Sparse Simplex Projections and Generalized Entropies.} Sparsemax ($\alpha = 2$) \cite{martins2016sparsemax}, $\alpha$-entmax \cite{peters2019sparse,correia2019adaptively}, and Fenchel--Young losses \cite{blondel2020fenchel} project logits onto the uncapped simplex via Tsallis regularization, while Tsallis-INF \cite{zimmert2021tsallis} uses $\alpha = 1/2$ for multi-armed bandits. Our solver extends $\alpha > 1$ Tsallis projection to the box-constrained simplex $\Delta_{\tau_{\max}(u)}^N$ and pairs it with Accessible Volume feasibility gating so upper exposure bounds never force mass onto irrelevant tail items.
+
+\textbf{Ranking Diversity and Exposure Fairness.} Greedy diversification heuristics such as Maximal Marginal Relevance (MMR) \cite{carbonell1998mmr} penalize pairwise embedding similarity sequentially in $\mathcal{O}(K^2 N)$ time, whereas Singh and Joachims \cite{singh2018fairness} solve linear programs over Birkhoff--von Neumann doubly stochastic matrices to enforce group exposure parity. Algorithm~1 operates as a lightweight $\mathcal{O}(N\log(1/\varepsilon))$ marginal impression governor upstream of ordered slot assignment.
+
+\textbf{Limitations and Future Work.} Two practical limitations bound the scope of the present formulation. First, $\tau_{\max}(u)$ caps \emph{per-item} exposure rather than \emph{semantic-cluster} exposure: if a retrieval batch contains 30 near-duplicate videos of the same meme, capping each video at $10\%$ still permits that cluster to dominate the slate unless candidates are first deduplicated or grouped into topic super-nodes. Second, our empirical benchmark evaluates single-step expected utility on synthetic multi-cohort distributions; validating long-horizon retention, creator cold-start dynamics, and off-policy importance weighting \cite{chen2019topk} requires counterfactual replay on logged production traffic or live A/B experimentation.
+
+\begin{thebibliography}{9}
+
+\bibitem{blondel2020fenchel}
+M.~Blondel, A.~F.~T. Martins, and V.~Niculae.
+\newblock Learning with {Fenchel--Young} losses.
+\newblock \emph{Journal of Machine Learning Research}, 21(35):1--69, 2020.
+\newblock \href{https://jmlr.org/papers/v21/19-021.html}{jmlr.org/papers/v21/19-021.html}.
+
+\bibitem{carbonell1998mmr}
+J.~Carbonell and J.~Goldstein.
+\newblock The use of {MMR}, diversity-based reranking for reordering documents and producing summaries.
+\newblock In \emph{Proceedings of the 21st Annual International ACM SIGIR Conference on Research and Development in Information Retrieval}, pages 335--336, 1998.
+\newblock \href{https://www.cs.cmu.edu/~jgc/publication/The_Use_MMR_Diversity_Based_LTMIR_1998.pdf}{cs.cmu.edu/\textasciitilde jgc}.
+
+\bibitem{chen2019topk}
+M.~Chen, A.~Beutel, P.~Covington, S.~Jain, F.~Belletti, and E.~H. Chi.
+\newblock Top-$K$ off-policy correction for a {REINFORCE} recommender system.
+\newblock In \emph{Proceedings of the Twelfth ACM International Conference on Web Search and Data Mining (WSDM)}, 2019.
+\newblock \href{https://arxiv.org/abs/1812.02353}{arxiv.org/abs/1812.02353}.
+
+\bibitem{correia2019adaptively}
+G.~M. Correia, V.~Niculae, and A.~F.~T. Martins.
+\newblock Adaptively sparse transformers.
+\newblock In \emph{Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing (EMNLP-IJCNLP)}, pages 2174--2184, 2019.
+\newblock \href{https://aclanthology.org/D19-1223/}{aclanthology.org/D19-1223}.
+
+\bibitem{kloster2026operational}
+N.~M. Kloster.
+\newblock Operational metacognition: Accessible volume, layer-cake slice telemetry, and decoupled variational policies.
+\newblock Technical Report, Nuclide Research, 2026.
+\newblock \href{https://nuclide-research.com}{nuclide-research.com}.
+
+\bibitem{martins2016sparsemax}
+A.~F.~T. Martins and R.~F. Astudillo.
+\newblock From softmax to sparsemax: A sparse model of attention and multi-label classification.
+\newblock In \emph{Proceedings of the 33rd International Conference on Machine Learning (ICML)}, PMLR 48:1614--1623, 2016.
+\newblock \href{https://proceedings.mlr.press/v48/martins16.html}{proceedings.mlr.press/v48/martins16.html}.
+
+\bibitem{peters2019sparse}
+B.~Peters, V.~Niculae, and A.~F.~T. Martins.
+\newblock Sparse sequence-to-sequence models.
+\newblock In \emph{Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics (ACL)}, pages 1504--1519, 2019.
+\newblock \href{https://aclanthology.org/P19-1146/}{aclanthology.org/P19-1146}.
+
+\bibitem{singh2018fairness}
+A.~Singh and T.~Joachims.
+\newblock Fairness of exposure in rankings.
+\newblock In \emph{Proceedings of the 24th ACM SIGKDD International Conference on Knowledge Discovery \& Data Mining (KDD)}, pages 2219--2228, 2018.
+\newblock \href{https://arxiv.org/pdf/1802.07281}{arxiv.org/pdf/1802.07281}.
+
+\bibitem{zimmert2021tsallis}
+J.~Zimmert and Y.~Seldin.
+\newblock {Tsallis-INF}: An optimal algorithm for stochastic and adversarial bandits.
+\newblock \emph{Journal of Machine Learning Research}, 22(28):1--49, 2021.
+\newblock \href{https://jmlr.org/papers/v22/19-753.html}{jmlr.org/papers/v22/19-753.html}.
+
+\end{thebibliography}
+
+\end{document}

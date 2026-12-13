@@ -75,11 +75,11 @@ def main() -> None:
         for document in sorted((ZOE / 'docs' / group).glob('*.md')):
             local = f'../docs/{group}/{document.name}'
             if group == 'native':
-                canonical = f'https://github.com/Ablation-Tool/zoe/blob/main/guiai-lab/docs/{document.name}'
+                canonical = f'https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/guiai-lab/docs/{document.name}'
             elif group == 'neurogarden':
-                canonical = f'https://github.com/Ablation-Tool/zoe/blob/main/components/agent-logging-system/docs/{document.name}'
+                canonical = f'https://github.com/Nicholas-Michael-Kloster/Zoe/blob/main/components/agent-logging-system/docs/{document.name}'
             else:
-                canonical = 'https://github.com/Ablation-Tool/zoe/tree/main/components/ablation/docs'
+                canonical = 'https://www.nuclide-research.com/ablation'
             module_lines.append(f'| {group} | [{document.name}]({local}) | [Source]({canonical}) |')
     modules = ZOE / 'modules'
     modules.mkdir(exist_ok=True)

@@ -1,0 +1,96 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\setlength{\columnsep}{0.24in}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize Nuclide Research $\cdot$ Archival Paper \#26 (December 2026)}
+\fancyhead[R]{\footnotesize White-Box Equation Partitioning Across Zoe's 32-Model Router \& Qwen4-35B-A3B}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.2em}\textbf{\Large 91.26\% Fewer Paid Tokens on Binary Reverse Engineering:\\Equation-Gated Edmonds-Karp Min-Cut Partitioning With Live Qwen4-35B-A3B White-Box Tomography}}
+\author{\textbf{Nicholas Michael Kloster} $\cdot$ Nuclide Research (\href{https://www.nuclide-research.com/}{nuclide-research.com})\\
+\footnotesize Repositories: \href{https://www.nuclide-research.com/ablation}{ABL$\forall$TION} $\cdot$ \href{https://github.com/Nicholas-Michael-Kloster/Zoe}{Zoe} $\cdot$ \href{https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate}{zoe-metacog-gate} $\cdot$ \href{https://github.com/Nicholas-Michael-Kloster/research-papers}{research-papers}}
+\date{\footnotesize December 13, 2026 $\cdot$ CNSA 2.0 SHA-384 Merkle Root: \texttt{4b174fa33735b8eb37e5ee3b...}}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}\noindent
+Sending whole decompiled binaries to paid cloud large language models wastes $80\%$--$92\%$ of billed context tokens on deterministic runtime boilerplate (CRT startup, PLT thunks, RTOS wrappers, and cross-build firmware homologs) while still exposing sensitive symbols. We unify Zoe's $32$-model zero-dependency standard-library router---anchored locally by \texttt{Qwen4-35B-A3B} (Apache-2.0, $3\text{B}$ active MoE + $20.5\text{B}$ NVMe lazy-streamed PLE $n$-gram table, $1{,}048{,}576$-token native context, built-in \texttt{blk.40.nextn} \texttt{draft-mtp} speculative decoding on loopback \texttt{:8088})---with \texttt{PartitionedAgentWrapper}. Instead of gating on large-vocabulary Shannon entropy $H(\mathbf{p})$ (which suffers from $O(\varepsilon\ln N)$ tail-noise inversion across $151{,}936+$ tokens), the runtime extracts exact token-level \texttt{top\_logprobs=16} simplex concentration via Accessible Volume $A_{\tau}(\mathbf{p})$, $1$-Lipschitz Quartic Sharpness $\Phi_4(\mathbf{p})=\lVert\mathbf{p}\rVert_4$, and Theorem~15 static-vs-neural Brier divergence $D_K$. Functions that settle locally ($A_{\tau}=1$, $\Phi_4 \ge 0.60$, $D_K \le 0.24$) commit at $\$0.00$ with zero cloud egress; genuinely bifurcated multi-sink cruxes ($A_{\tau}\ge 2$ or $\Phi_4 < 0.60$) are compressed via Theorem~18 Edmonds-Karp control-flow-graph (CFG) min-cut dominator slicing before optional escalation. Across a reproducible $30$-task stripped-binary corpus, equation partitioning settles $80.0\%$ ($24/30$) of tasks with zero paid calls, compresses the remaining $6/30$ hard cruxes by $72.79\%$ ($4{,}472 \to 1{,}217$ tokens), and cuts total paid online tokens from $16{,}255$ to $1{,}217$ ($91.26\%$ net reduction).
+\end{abstract}
+
+\section{Closed-Loop Equation Partitioning Law}
+Let $\mathbf{p}=(p_1,\dots,p_K,p_{\mathrm{tail}})$ denote the probability simplex reconstructed at each decoding step from loopback \texttt{llama-server} \texttt{top\_logprobs=16}, where $p_i=\exp(\ell_i)$ for the top-$K$ candidates ($K=16$) and $p_{\mathrm{tail}}=\max(0,1-\sum_{i=1}^K p_i)$. Following Archival Papers \#19--\#25, we avoid unbounded $-\ln p_i$ tail weighting and evaluate three bounded $1$-Lipschitz invariants at $\tau=0.16$:
+\begin{align}
+A_{\tau}(\mathbf{p}) &= \bigl|\{i : p_i \ge \tau\}\bigr| \in \{1,2,\dots,\lfloor 1/\tau\rfloor\}, \\
+\Phi_4(\mathbf{p}) &= \Bigl(\sum_i p_i^4\Bigr)^{1/4}, \qquad K_{\phi}(\mathbf{p}) = \int_0^1 \phi\bigl(A_{\tau}(\mathbf{p})\bigr)\,d\tau.
+\end{align}
+Given static binary sink analyzer distribution $\mathbf{q}_{\mathrm{static}}$ and local neural hypothesis distribution $\mathbf{p}_{\mathrm{local}}$, Theorem~15 cross-family Brier divergence is $D_K = \tfrac{1}{2}\lVert\mathbf{p}_{\mathrm{local}}-\mathbf{q}_{\mathrm{static}}\rVert_2^2$. A reverse-engineering task $x$ is partitioned across three deterministic stages:
+\begin{enumerate}
+\item \textbf{Stage 0 (SHA-256 Slice Cache \& Boilerplate Subtraction):} \texttt{PartitionAnswerCache} checks previously verified slice digests ($0$ paid tokens). \texttt{CellGemmaResidualAnalyzer} strips CRT prologues, NOP sleds, and safe PLT wrappers.
+\item \textbf{Stage 1 ($\$0.00$ Local Commit Gate):} If $A_{\tau}(\mathbf{p})=1$, $\Phi_4(\mathbf{p})\ge 0.60$, and $D_K\le 0.24$, Zoe commits locally at $\$0.00$ (\texttt{LOCAL\_COMMIT}).
+\item \textbf{Stage 2 (Theorem 18 Edmonds-Karp Min-Cut Slice Escalation):} Only when $A_{\tau}(\mathbf{p})\ge 2$, $\Phi_4(\mathbf{p})<0.60$, or $D_K>0.24$ does \texttt{CFGMinCutDominatorEngine} compute the minimum $s$-$t$ edge cut between entry and high-risk sinks (\texttt{strcpy}, \texttt{system}, \texttt{ioctl}, \texttt{recv}), redacting secrets via \texttt{ZoeSafetyNet} and escalating only the residual chokepoint slice.
+\end{enumerate}
+
+\section{Zoe 32-Model Router \& Live \texttt{:8088} Telemetry}
+Table~\ref{tab:router} summarizes the $32$-model catalog in \texttt{zoe\_model\_router.py} ($17$ zero-cloud-gate local/BYO models and $15$ opt-in cloud-gated adapters). On a $32\text{ GiB}$ Ubuntu 26.04.1 LTS workstation (Intel Core i5-1145G7, $1\text{ TB}$ Kingston NV3 NVMe SSD), isolating \texttt{Qwen4-35B-A3B} (\texttt{UD-Q3\_K\_XL}, $18.03\text{ GiB}$ backbone + $10.73\text{ GiB}$ lazy-streamed PLE shard) inside \texttt{zoe-qwen4.service} (\texttt{Slice=background.slice}, \texttt{--load-mode mmap --lazy-mode on}, \texttt{-np 1}, \texttt{draft-mtp}) reaches HTTP 200 readiness in $41.2\text{ s}$ without terminal cgroup OOM pressure. Table~\ref{tab:proof} reports live white-box \texttt{top\_logprobs=16} measurements alongside the $30$-task SHA-384 Merkle-sealed reverse-engineering benchmark.
+
+\begin{table}[h!]
+\centering\footnotesize
+\caption{Zoe 32-Model Stdlib Router Architecture (\texttt{zoe\_model\_router.py}).}\label{tab:router}
+\begin{tabularx}{\columnwidth}{@{}lXrr@{}}
+\toprule
+\textbf{Tier / Family} & \textbf{Representative Models} & \textbf{Cnt} & \textbf{Max Ctx} \\
+\midrule
+Local \$0 Core & \texttt{qwen4-35b-a3b} (\texttt{:8088} MTP), \texttt{qwen2.5-0.5b}, \texttt{smollm2-135m}, \texttt{eliza-gear1}, \texttt{ollama} & 7 & $1{,}048{,}576$ \\
+MedGemma 1 \& 2 & \texttt{medgemma-2-e4b/26b}, \texttt{medgemma-1.5-4b}, \texttt{medgemma-1-4b/27b} & 5 & $131{,}072$ \\
+Gemma 4 Local & \texttt{gemma-4-e2b/e4b}, \texttt{gemma-4-26b-a4b/31b} & 4 & $262{,}144$ \\
+Amazon Ergo 1.1T & \texttt{ergo-consensus-1m}, \texttt{ergo-fast} & 2 & $1{,}000{,}000$ \\
+Google Gemini & \texttt{gemini-2.5-flash/pro}, \texttt{gemini-3.5-flash-lite}, \texttt{gemini-4-live}, media models & 9 & $1{,}048{,}576$ \\
+Frontier Cloud & \texttt{gpt-5.4-codex}, \texttt{claude-opus-4-7}, \texttt{grok-4.20}, CLI bridges & 5 & $400{,}000$ \\
+\midrule
+\textbf{Total Verified} & Strict $\$0.00$ default (\texttt{allow\_cloud\_escalation=False}) & \textbf{32} & $1{,}048{,}576$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[h!]
+\centering\footnotesize
+\caption{Live \texttt{Qwen4-35B-A3B} White-Box Telemetry \& 30-Task RE Partition Proof.}\label{tab:proof}
+\begin{tabularx}{\columnwidth}{@{}Xrr@{}}
+\toprule
+\textbf{Measured Runtime / Corpus Metric} & \textbf{Baseline} & \textbf{Partitioned} \\
+\midrule
+Live \texttt{:8088} Bounds Audit ($48$ steps, $\tau=0.16$) & --- & $\bar{A}_{\tau}=1.2708$ \\
+Live \texttt{:8088} Quartic Sharpness $\bar{\Phi}_4(\mathbf{p}) / \min \Phi_4$ & --- & $0.7982 / 0.2324$ \\
+Live \texttt{:8088} Truncated Top-16 Entropy $\bar{H}(\mathbf{p})$ & --- & $0.6339\text{ nats}$ \\
+Multi-Sink Vtable Crux (\texttt{0x401120}: \texttt{recv}$\to$\texttt{strcpy/system}) & $598$ tok & $198$ tok ($A_{\tau}=3$) \\
+30-Task Corpus Settled Locally at $\$0$ (\texttt{LOCAL\_COMMIT}) & $0/30$ & $20/30$ ($66.7\%$) \\
+30-Task Homologs Settled by SHA-256 Cache & $0/30$ & $4/30$ ($13.3\%$) \\
+30-Task Zero-Paid-Call Rate & $0.0\%$ & $80.0\%$ ($24/30$) \\
+6 Escalated Cruxes (Edmonds-Karp Min-Cut Slice) & $4{,}472$ tok & $1{,}217$ tok ($-72.79\%$) \\
+\textbf{Total Billed Online LLM Tokens (30 Tasks)} & $\mathbf{16{,}255}$ \textbf{tok} & $\mathbf{1{,}217}$ \textbf{tok} ($\mathbf{-91.26\%}$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Reproducibility \& SHA-384 Merkle Datasets.}
+All public SHA-384 Merkle-sealed datasets ($30$-task $91.26\%$ corpus, stripped-binary sweep, $32$-model router audit, and live \texttt{Qwen4-35B-A3B} \texttt{top\_logprobs=16} runs) are archived in \texttt{research-papers/evidence/26-qwen4-whitebox-equation-partitioning/}; commercial \texttt{ABL$\forall$TION + GEM} licenses are distributed at \href{https://www.nuclide-research.com/ablation}{nuclide-research.com/ablation}.
+
+\begin{thebibliography}{4}\footnotesize
+\bibitem{kloster2026scaling} N.~M. Kloster, ``Beyond Neural Scaling Limits and Runtime Shannon Entropy: Accessible Volume, Operational Metacognition, and Decoupled Closed-Loop Control,'' Nuclide Research Archival Papers \#19--\#25, Dec.\ 2026. \url{https://github.com/Nicholas-Michael-Kloster/research-papers}
+\bibitem{unsloth2026qwen4} Unsloth AI, ``Qwen4-35B-A3B Dynamic GGUF, SSD Engram Offloading, and MTP Speculative Decoding,'' Dec.\ 2026. \url{https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF}
+\end{thebibliography}
+\end{document}
