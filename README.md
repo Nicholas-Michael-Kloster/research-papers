@@ -1,10 +1,7 @@
 # Autonomy, Accessible Volume, Operational Metacognition, and Zoe - Research Papers
 
 <p align="center">
-  <img src="https://img.shields.io/badge/monographs-%2301--%2339%20PDF%20%2B%20LaTeX-53A4C2?style=flat-square&labelColor=0E1012" alt="39 monographs PDF + LaTeX">
-  <img src="https://img.shields.io/badge/integrity-SHA256SUMS%20100%25%20OK-E9E3D3?style=flat-square&labelColor=0E1012" alt="SHA256SUMS 100% OK">
-  <img src="https://img.shields.io/badge/proofs-16%20SymPy%20Theorems-53A4C2?style=flat-square&labelColor=0E1012" alt="16 SymPy theorems">
-  <img src="https://img.shields.io/badge/corpus-39%2F39%20Portal%20Parity-2E6E86?style=flat-square&labelColor=0E1012" alt="39/39 portal parity">
+  <img src="https://komarev.com/ghpvc/?username=Ablation-Tool&color=grey" alt="Profile views">
 </p>
 
 A curated public collection of the March–December 2026 Autonomy, Accessible Volume, Operational Metacognition, Fuzzy-Trace Interpretability, Ambiguity Front-Loading, Constraint Is Freedom, Bicameral Operating System, and Zoe manuscripts by **Nicholas Michael Kloster** ([Nuclide Research](https://www.nuclide-research.com)).
