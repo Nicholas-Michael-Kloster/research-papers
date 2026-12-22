@@ -1,0 +1,332 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[letterpaper,margin=17.5mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{15,98,112}
+\definecolor{mineral}{RGB}{46,110,134}
+\definecolor{accent}{RGB}{37,117,252}
+\definecolor{amber}{RGB}{153,113,18}
+\definecolor{emerald}{RGB}{34,138,73}
+\definecolor{crimson}{RGB}{184,41,94}
+\definecolor{slate}{RGB}{82,90,98}
+\definecolor{softbg}{RGB}{243,248,249}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  urlcolor=primary,
+  citecolor=primary,
+  pdftitle={Breaking Multi-LLM Semantic Collapse: Cluster-Quotiented Bandpass KKT, Laplacian Heat-Trace Volume, and Bicameral Open-Loop Control},
+  pdfauthor={Nicholas Michael Kloster},
+  pdfsubject={Technical Response to Kong, Lai, Piao, and Evans (Nature Machine Intelligence, December 2026); Operational Metacognition},
+  pdfkeywords={Multi-LLM Semantic Collapse, Operational Metacognition, Accessible Volume, Capped-Tsallis Bandpass KKT, Laplacian Heat Trace, Bicameral Control, Vendi Score}
+}
+
+\setlength{\parskip}{3.5pt plus 1.0pt minus 0.6pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.14}
+\captionsetup{font=footnotesize,labelfont=bf,skip=4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}\textit{Breaking Multi-LLM Semantic Collapse via Cluster-Quotiented Bandpass KKT}}
+\fancyhead[R]{\footnotesize\color{slate}\textit{Nuclide Research}}
+\fancyfoot[C]{\footnotesize\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Ran}{Ran}
+\DeclareMathOperator{\clip}{clip}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Allow}{Allow}
+\DeclareMathOperator{\LSE}{LSE}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{3.5pt}\noindent\colorbox{softbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3.5pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3.5pt}%
+    }%
+  }\vspace{3.5pt}%
+}
+
+\title{\vspace{-9mm}{\normalsize\color{mineral}\textbf{NUCLIDE RESEARCH $\cdot$ ARCHIVAL TECHNICAL RESPONSE}}\\[4pt]
+\textbf{\LARGE Breaking Multi-LLM Semantic Collapse:\\[2pt]
+Cluster-Quotiented Bandpass KKT, Laplacian Heat-Trace Volume,\\[2pt]
+and Bicameral Open-Loop Control}\\[4pt]
+{\large\color{slate}A Mathematical and Empirical Response to Kong, Lai, Piao, and Evans\\(\emph{Nature Machine Intelligence}, December 2026)}}
+\author{\textbf{Nicholas Michael Kloster}\\
+\small Nuclide Research \quad$\cdot$\quad \texttt{nicholas@nuclide-research.com} \quad$\cdot$\quad \href{https://www.nuclide-research.com/}{nuclide-research.com}}
+\date{\small December 21, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\vspace{-3mm}
+
+\begin{abstract}
+\noindent Across $10$ foundation models, $73$ interaction conditions, $200$ to $1{,}000$ turns of topic-free dialogue, and $13$ distinct intervention designs, Kong, Lai, Piao, and Evans (\emph{Nature Machine Intelligence}, December 1, 2026; \texttt{DOI: 10.1038/s42256-026-01345-2}; \texttt{arXiv:2605.17193v3}) demonstrate that closed-loop multi-large language model (multi-LLM) systems suffer robust \emph{semantic collapse}: cumulative unique unigrams climb monotonically while sentence embeddings remain anchored near the opening region (mean late-stage cosine distance $0.192 \pm 0.056$, $95\%$ CI $[0.165, 0.220]$; normalized Vendi Score shift $-0.0204$, $95\%$ CI $[-0.038, -0.003]$), driven by head-token monopoly ($0.922$ final-interval survival for frequent head tokens versus $0.174$ for infrequent tail tokens). Strikingly, raising softmax temperature or applying diversity-oriented reinforcement learning fails because global logit flattening leaks incoherent subword tail noise and triggers degenerate repetition. This paper establishes an exact two-level mathematical resolution built on \textbf{Accessible Volume} $A_\tau(\mathbf{p})$ and \textbf{Operational Metacognition}. First, we prove why all $13$ interventions failed: standard surface monitoring mistakes lexical churn for conceptual exploration, while softmax entropy exhibits a logarithmic tail-dust singularity ($-(1+\ln\tau) \to +\infty$ as $\tau \to 0^+$). Second, we introduce \textbf{Cluster-Quotiented Bandpass KKT} (\texttt{EQ-09} $\circ$ \texttt{EQ-15}), which collapses surface paraphrases onto $\dim\ker(L_\tau(\mathbf{p}))$ situation-model equivalence classes via the active-subgraph Laplacian heat trace $V_{\tau,t}(\mathbf{p}; L)$ in under $1$~ms, then solves the 1D dual bisection of Capped-Tsallis variational control ($\alpha > 1$, cap $\tau_{\max}$) directly over semantic clusters. Four SymPy~1.14.0 machine-checked theorems (\texttt{THM-K1}--\texttt{THM-K4}, zero algebraic residual) prove: (1)~guaranteed multi-cluster support $|\supp(P^*)| \ge \lceil 1/\tau_{\max}\rceil$, (2)~invariance against synonym-splitting cap bypass (eliminating a $+0.60$ four-synonym excess), (3)~exact $0.00\%$ sub-floor tail-noise leak, and (4)~a strict Data Processing Inequality ceiling proving why no sealed closed loop can synthesize unbounded external knowledge without open-loop state injection. In a $300$-round closed-loop simulation ($24$ clusters $\times$ $8$ synonyms), Cluster-Quotiented Bandpass KKT sustains $V_{\tau,t} = 5.00$ coherent clusters with $0.00\%$ tail leak (versus $1.01$ for standard softmax, $1.04$ for naive token-level KKT, and $73.93\%$ tail leak for high-temperature softmax), while the \textbf{Bicameral Stagnation Gate} (\texttt{EQ-05} / \texttt{EQ-16}) halts collapsing softmax runs at Round~$45$ ($85.0\%$ wasted rounds prevented). In a live $18$-round $3$-vendor local LLM benchmark across Alibaba \texttt{Qwen2.5-0.5B}, Google \texttt{Gemma4-E2B}, and NVIDIA \texttt{Nemotron3-Nano-4B} (embedded via \texttt{qwen3-embedding:4b}, $\$0.00$ cloud cost), Cluster-Quotiented Bandpass KKT lifts full Vendi Score by $1.732\times$ ($4.200 \to 7.272$), late-window $V_{\tau,t}$ by $4.025\times$ ($1.146 \to 4.612$), and late-stage cosine excursion by $2.063\times$ ($0.2700 \to 0.5571$), while the Bicameral Gate detects and halts baseline collapse at Round~$7$ ($61.1\%$ wasted rounds prevented).
+\end{abstract}
+
+\takeaway{Two-Level Scientific Scope (What This Solves and What It Does Not Claim)}{We do \textbf{not} claim that any inference-time sampler lets isolated LLMs in a sealed room synthesize infinite external knowledge forever; Theorem~\ref{thm:dpi} (\texttt{THM-K4}) and our earlier causal confounding bound (\texttt{THM-03}~\cite{kloster2026ftt}) formally prove why pure closed-loop self-talk hits an irreducible ceiling ($L_\infty > 0$). We \textbf{do} prove and verify that Operational Metacognition solves the three operational failures that defeated all $13$ interventions in Kong et al.~\cite{kong2026collapse}: (i)~sub-millisecond detection of silent semantic collapse beneath rising vocabulary, (ii)~exact multi-cluster retention without head monopoly, synonym bypass, or temperature tail noise, and (iii)~deterministic open-loop halting (\texttt{RE\_SEARCH} / \texttt{CLARIFY Z}) when internal semantic volume runs dry.}
+
+\section{Independent Proof That Unchecked Multi-Agent Loops Collapse}
+
+A widely deployed heuristic in modern agentic engineering assumes that chaining multiple large language models into autonomous debate, reflection, or brainstorming loops yields open-ended conceptual refinement. Kong, Lai, Piao, and Evans~\cite{kong2026collapse} subjected this assumption to a rigorous empirical audit across $10$ foundation models (\texttt{GPT-5.6-Terra}, \texttt{GPT-5.6-Luna}, \texttt{Claude Sonnet 5}, \texttt{GPT-4-mini}, \texttt{DeepSeek-V3}, \texttt{Phi-4}, \texttt{Llama-3-8B-Instruct}, \texttt{Qwen-7B}, \texttt{Cydonia-24B-v4.1}, and \texttt{Noromaid-20B}), $73$ tested conditions, and $200$ to $1{,}000$ rounds of topic-free multi-agent interaction with zero weight updates. Their primary findings establish three tightly coupled failure modes:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Lexical-versus-Semantic Dissociation:} Cumulative unique unigrams increase steadily throughout extended dialogue, yet semantic embeddings stay tightly bounded near the initial $10$-round attractor (mean late-stage cosine distance $0.192$, $\mathrm{SD} = 0.056$, $95\%$ CI $[0.165, 0.220]$; normalized Vendi Score~\cite{friedman2023vendi} shift $-0.0204$, $95\%$ bootstrap CI $[-0.038, -0.003]$). Against topic- and token-matched human discussions on Reddit, within-run semantic diversity reached $0.507$ for humans versus $0.367$ for the model-equal multi-LLM aggregate. Counting unique words cannot distinguish $50$ surface paraphrases of one stagnant theme from genuine conceptual progression.
+  \item \textbf{Head Monopoly and Tail Erosion:} Recursive self-conditioning amplifies high-prior head tokens while extinguishing low-frequency conceptual branches. By the final $10$-round interval, pooled token survival reaches $0.922$ for frequent head tokens versus $0.174$ for infrequent tail tokens, reinforced by induction-like attention retrieval over prior turns.
+  \item \textbf{The Temperature, Steering, and Diversity-RL Paradox:} None of the $13$ tested interventions (temperature/decoding sweeps, memory ablations, persona/diversity prompts, mixed-family $1$-to-$10$ agent teams, uncensored fine-tunes, \texttt{AutoGen}/\texttt{AgentSociety} orchestration frameworks, periodic noise injection, sycophancy activation steering, or diversity-targeted reinforcement learning) resolved the collapse. Sycophancy steering cut compliance bias by $58\%$ without attenuating semantic collapse; raising softmax temperature from $T = 0$ to $T = 2$ inflated cumulative lexical diversity approximately $36$-fold in \texttt{Phi-4} and $21$-fold in \texttt{GPT-4-mini} while within-run semantic diversity fell toward near-zero plateaus; diversity-oriented RL increased cross-run divergence only by drifting into run-specific repetitive or nonsensical sequences.
+\end{enumerate}
+
+Rather than contradicting Operational Metacognition~\cite{kloster2026significance,kloster2026scaling,kloster2026ftt}, Kong et al.'s empirical findings provide independent peer-reviewed confirmation of a structural pathology predicted by our layer-cake spectral filtration calculus: \emph{open-loop autoregressive chains lack a synonym-invariant volume gauge, a tail-safe monopoly cap, and a deterministic exit firewall}. Table~\ref{tab:mapping} aligns each empirical failure mode in Kong et al.~\cite{kong2026collapse} with the exact closed-form operator in the Nuclide Research stack.
+
+\begin{table}[!htbp]
+\centering
+\caption{Operator-level concordance between Kong et al.'s empirical failure modes~\cite{kong2026collapse} and Operational Metacognition~\cite{kloster2026scaling,kloster2026ftt,kloster2026slating}.}
+\label{tab:mapping}
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{36mm} >{\raggedright\arraybackslash}p{42mm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Kong et al. Failure Mode} & \textbf{Nuclide Operator} & \textbf{Closed-Form Mechanism and Operational Effect} \\
+\midrule
+Lexical growth masks semantic stasis ($0.192$ cos dist; $-0.0204$ Vendi) & \textbf{Laplacian Heat-Trace Volume} $V_{\tau,t}(\mathbf{p}; L)$ (\texttt{EQ-15}~\cite{kloster2026ftt}) & Computes $\Tr_{\Ran(\Pi_\tau)}(e^{-t L_\tau(\mathbf{p})})$ over $A_\tau(\mathbf{p}) \le \lceil 1/\tau\rceil - 1$ survivors; collapses surface synonyms onto $\dim\ker(L_\tau)$ meaning clusters in $<1$~ms with zero neural judges. \\
+Head monopoly ($0.922$) vs.\ temperature tail gibberish ($0.174$ tail survival) & \textbf{Capped-Tsallis Bandpass KKT} $p^*(x)$ (\texttt{EQ-09}~\cite{kloster2026slating}) & Dual-bisection sparsemax/entmax with upper cap $\tau_{\max}$ enforces exact $0.00\%$ sub-floor tail leak while blocking any single mode above $\tau_{\max}$. \\
+Synonym-splitting bypass around naive token caps & \textbf{Cluster-Quotiented Bandpass} (\texttt{EQ-09} $\circ$ \texttt{EQ-15}) & Applies $\tau_{\max}$ cap per equivalence class $\mathcal{C}_c$ of $L_\tau(\mathbf{p})$ over aggregate cluster evidence $Q_{\mathrm{clust}}(\mathcal{C}_c)$, blocking $+0.60$ paraphrase bypass (\texttt{THM-K2}). \\
+Multi-agent echo chambers and Turn-1 induction anchors & \textbf{Kloster-Jensen Law} $D_K, C_K$ (\texttt{THM-15}) \& \textbf{AFL Defuser} (\texttt{EQ-13}) & Separates single-family consensus ($C_K \to 1, D_K \to 0$) from cross-vendor semantic tension; scrubs front-loaded framing anchors before conditioning. \\
+Silent loop exhaustion over $200$--$1{,}000$ rounds & \textbf{Bicameral Stagnation Gate} $B_{\tau^*}(S)$ (\texttt{EQ-05}, \texttt{EQ-16}, \texttt{EQ-17}) & Halts closed self-talk when $V_{\tau^*,t}$ falls below floor and $D_K \to 0$ ($85.0\%$ sim / $61.1\%$ live rounds saved), requiring external retrieval with $\Delta V^{\mathrm{cite}}(d) > 0$ or \texttt{CLARIFY Z}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Why Softmax Temperature and Naive Token Caps Fail}
+
+Let $X = \{x_1, \dots, x_N\}$ denote a finite candidate space and $\mathbf{p} = (p_1, \dots, p_N) \in \Delta^{N-1}$ be a next-step forecast distribution. Define \textbf{Accessible Volume} (\texttt{EQ-01}) and the \textbf{Kloster Layer-Cake Generating Functional} (\texttt{EQ-06})~\cite{kloster2026significance,kloster2026info}:
+\begin{equation}\label{eq:atau_kphi}
+A_\tau(\mathbf{p}) := \sum_{i=1}^N \mathbf{1}[p_i > \tau] \le \lceil 1/\tau \rceil - 1, \qquad
+\mathcal{K}_\phi(\mathbf{p}) := \int_0^1 \phi'(\tau)\, A_\tau(\mathbf{p})\, d\tau = \sum_{i=1}^N \phi(p_i).
+\end{equation}
+For Shannon entropy, $\phi_H(u) = -u \ln u$, so the marginal layer weight is $\phi_H'(\tau) = -(1 + \ln \tau)$. This identity immediately explains the temperature paradox observed by Kong et al.~\cite{kong2026collapse}:
+
+\begin{theorem}[Shannon Log Singularity versus Exact Zero Tail Leak, \texttt{THM-K3}]\label{thm:shannon_pole}
+As the probability threshold $\tau \to 0^+$, Shannon entropy's marginal layer-cake weight diverges logarithmically:
+\begin{equation}\label{eq:shannon_pole}
+\lim_{\tau \to 0^+} \phi_H'(\tau) \;=\; \lim_{\tau \to 0^+} \bigl(-(1 + \ln \tau)\bigr) \;=\; +\infty.
+\end{equation}
+Consequently, raising softmax temperature $T$ in $p_T(x) \propto \exp(Q(x)/T)$ cannot suppress a dominant head attractor without simultaneously spraying strictly positive probability mass across all $N \sim 10^5$ subword tail tokens, inflating lexical churn while degrading semantic coherence. By contrast, the Capped-Tsallis ($\alpha = 2$, $\lambda > 0$) variational objective
+\begin{equation}\label{eq:tsallis_obj}
+\max_{\mathbf{p} \in \Delta^{N-1},\; 0 \le p_i \le \tau_{\max}} \sum_{i=1}^N Q_i\, p_i \;-\; \frac{\lambda}{2} \sum_{i=1}^N p_i^2
+\end{equation}
+yields the KKT solution $p_i^*(\mu^*) = \clip\!\bigl((Q_i - \mu^*)/\lambda,\, 0,\, \tau_{\max}\bigr)$ with strictly negative unsaturated dual slope $\frac{\partial p_i^*}{\partial \mu} = -\frac{1}{\lambda}$ (general Tsallis form $\frac{-1}{\alpha\lambda}$ for $\alpha=2$ under standard scaling $\frac{\lambda}{\alpha-1}(1-\sum p_i^\alpha)$), guaranteeing exact sparse zero support $p_i^* = 0$ for every candidate with $Q_i \le \mu^*$ and exact $0.00\%$ sub-floor tail noise.
+\end{theorem}
+
+\begin{proof}
+Differentiating $\phi_H(u) = -u \ln u$ on $(0,1)$ gives $\phi_H'(\tau) = -(1+\ln\tau) \to +\infty$ as $\tau \to 0^+$ (symbolic residual $0$ in SymPy~1.14.0). For~\eqref{eq:tsallis_obj}, the Lagrangian with simplex multiplier $\mu$ and box multipliers $\nu_i^{\mathrm{lo}}, \nu_i^{\mathrm{hi}} \ge 0$ is $\mathcal{L} = \sum_i Q_i p_i - \frac{\lambda}{2}\sum_i p_i^2 - \mu(\sum_i p_i - 1) + \sum_i \nu_i^{\mathrm{lo}} p_i + \sum_i \nu_i^{\mathrm{hi}}(\tau_{\max} - p_i)$. Stationarity $Q_i - \lambda p_i - \mu + \nu_i^{\mathrm{lo}} - \nu_i^{\mathrm{hi}} = 0$ and complementary slackness yield $p_i^*(\mu) = \clip((Q_i-\mu)/\lambda, 0, \tau_{\max})$, which is continuous and monotonically non-increasing in $\mu$, uniquely solving $\sum_i p_i^*(\mu^*) = 1$ whenever $N \tau_{\max} \ge 1$~\cite{tsallis1988,martins2016sparsemax,kloster2026slating}. Any candidate with $Q_i \le \mu^*$ receives exact zero probability ($0.00\%$ tail leak).
+\end{proof}
+
+\paragraph{The Synonym-Splitting Loophole in Naive Token-Level Bandpass.}
+Applying~\eqref{eq:tsallis_obj} directly at the subword token level eliminates tail noise, yet exposes a subtle multi-agent exploit: a dominant conceptual attractor $\mathcal{C}_1$ can evade an upper cap $\tau_{\max} = 0.20$ simply by distributing probability $0.20 + 0.20 + 0.20 + 0.20 = 0.80$ across $k = 4$ surface paraphrases of the exact same meaning! That leaves $0.60$ excess probability mass locked inside a single semantic cluster, explaining why lexical diversification fails to prevent semantic collapse.
+
+\section{Cluster-Quotiented Bandpass KKT (\texorpdfstring{\texttt{EQ-09} $\circ$ \texttt{EQ-15}}{EQ-09 o EQ-15})}
+
+To close the synonym-splitting loophole in closed form without invoking an expensive neural judge, we compose the active-subgraph Laplacian heat trace (\texttt{EQ-15}~\cite{kloster2026ftt}) directly inside the Capped-Tsallis bandpass policy (\texttt{EQ-09}~\cite{kloster2026slating}).
+
+\subsection{Sub-Millisecond Situation-Model Quotienting (\texttt{EQ-15})}
+
+Given candidate forecast $\mathbf{p}$ and craft floor $\tau > 0$, let $\mathcal{S}_\tau = \{i \in \{1,\dots,N\} : p_i > \tau\}$ be the active superlevel support of size $m_{\mathrm{tok}} = A_\tau(\mathbf{p}) \le \lceil 1/\tau \rceil - 1$ (at $\tau = 0.02$, $m_{\mathrm{tok}} \le 49$ independent of vocabulary size $N$). Construct the symmetric non-negative semantic similarity matrix $S_\tau \in [0,1]^{m_{\mathrm{tok}} \times m_{\mathrm{tok}}}$ over $\mathcal{S}_\tau$ (via local embeddings, deterministic Jaccard token-set overlap, or equivalence-class labels) with zero diagonal and degree matrix $D_\tau = \mathrm{diag}(S_\tau \mathbf{1})$, yielding the combinatorial graph Laplacian $L_\tau(\mathbf{p}) = D_\tau - S_\tau \succeq 0$. The \textbf{Active-Subgraph Laplacian Heat-Trace Volume} is
+\begin{equation}\label{eq:heat_trace}
+V_{\tau,t}(\mathbf{p}; L) \;:=\; \Tr_{\Ran(\Pi_\tau)}\!\left(e^{-t L_\tau(\mathbf{p})}\right) \;=\; \sum_{j=1}^{m_{\mathrm{tok}}} e^{-t \lambda_j(L_\tau(\mathbf{p}))} \;\xrightarrow{\;t \to \infty\;}\; \dim\ker\bigl(L_\tau(\mathbf{p})\bigr) \;=\; C_\tau(\mathbf{p}),
+\end{equation}
+where $C_\tau(\mathbf{p})$ is the exact number of connected semantic equivalence classes (situation-model clusters) $\{\mathcal{C}_1, \dots, \mathcal{C}_M\}$ surviving above $\tau$. Because $m_{\mathrm{tok}} \le 49$, evaluating~\eqref{eq:heat_trace} via scaling-and-squaring matrix exponentials requires under $1$~ms in pure CPU arithmetic with zero external LLM judge calls.
+
+\subsection{Cluster-Level Dual Bisection and Two Formal Guarantees}
+
+For each surviving semantic equivalence class $\mathcal{C}_c$ ($c = 1, \dots, M$), aggregate its total log-evidence via log-sum-exp pooling,
+\begin{equation}\label{eq:q_clust}
+Q_{\mathrm{clust}}(\mathcal{C}_c) \;:=\; \LSE_{x \in \mathcal{C}_c}\bigl(Q(x)\bigr) \;=\; \ln \sum_{x \in \mathcal{C}_c} \exp\bigl(Q(x)\bigr),
+\end{equation}
+and solve the 1D dual bisection on $\mu^*$ over the $M$ \emph{meaning clusters} rather than raw subwords:
+\begin{equation}\label{eq:cluster_kkt}
+P^*(\mathcal{C}_c) \;=\; \clip\!\left(\left[\frac{(\alpha - 1)\bigl(Q_{\mathrm{clust}}(\mathcal{C}_c) - \mu^*\bigr)}{\alpha \lambda}\right]_+^{\frac{1}{\alpha - 1}},\, 0,\, \tau_{\max}^{\mathrm{eff}}\right), \qquad \sum_{c=1}^M P^*(\mathcal{C}_c) = 1,
+\end{equation}
+where $\tau_{\max}^{\mathrm{eff}} = \max(\tau_{\max}, 1/M)$ preserves feasibility when fewer than $\lceil 1/\tau_{\max}\rceil$ clusters exist (emitting an explicit \texttt{ABSTAIN\_AND\_WIDEN} signal whenever $M < \lceil 1/\tau_{\max}\rceil$). Within each active cluster $\mathcal{C}_c$, probability mass is distributed over member surface realizations $x \in \mathcal{C}_c$ via normalized conditional weights $w(x \mid \mathcal{C}_c) \ge 0$, $\sum_{x \in \mathcal{C}_c} w(x \mid \mathcal{C}_c) = 1$ (either softmax within-cluster or minimum-description-length gist representative $\hat{x}_c$), giving final token probabilities $p_{\mathrm{eff}}(x) = P^*(\mathcal{C}_c)\, w(x \mid \mathcal{C}_c)$.
+
+\begin{theorem}[Cluster-Cap Support Lower Bound, \texttt{THM-K1}]\label{thm:support_bound}
+Suppose $M \ge \lceil 1/\tau_{\max}\rceil$ semantic clusters are available and $P^*$ satisfies $0 \le P^*(\mathcal{C}_c) \le \tau_{\max}$ with $\sum_{c=1}^M P^*(\mathcal{C}_c) = 1$. Then the active semantic cluster support obeys
+\begin{equation}\label{eq:support_bound}
+\bigl\lvert \supp(P^*) \bigr\rvert \;\ge\; \left\lceil \frac{1}{\tau_{\max}} \right\rceil.
+\end{equation}
+In particular, setting $\tau_{\max} = 0.20$ mathematically guarantees at least $5$ distinct semantic clusters retain strictly positive probability mass on every turn.
+\end{theorem}
+
+\begin{proof}
+Let $K = |\supp(P^*)|$. Summing the upper bound $P^*(\mathcal{C}_c) \le \tau_{\max}$ over $c \in \supp(P^*)$ yields $1 = \sum_{c \in \supp(P^*)} P^*(\mathcal{C}_c) \le K \tau_{\max}$, whence $K \ge 1/\tau_{\max}$. Because $K \in \mathbb{Z}_{\ge 1}$, $K \ge \lceil 1/\tau_{\max}\rceil$ (verified symbolically in SymPy~1.14.0 with residual $0$, evaluating $\lceil 1/0.20\rceil = 5$).
+\end{proof}
+
+\begin{theorem}[Synonym-Splitting Invariance, \texttt{THM-K2}]\label{thm:synonym_invariance}
+Let any semantic cluster $\mathcal{C}_c$ be replicated into $k \ge 1$ surface paraphrases $\{x_{c,1}, \dots, x_{c,k}\} = \mathcal{C}_c$. Under naive token-level Bandpass KKT with cap $\tau_{\max} = 0.20$, a $k=4$-synonym dominant attractor can accumulate up to $k\tau_{\max} = 0.80$ cluster mass (a $+0.60$ cap violation). Under Cluster-Quotiented Bandpass KKT (\texttt{EQ-09} $\circ$ \texttt{EQ-15}), the total probability assigned to cluster $\mathcal{C}_c$ satisfies
+\begin{equation}\label{eq:syn_inv}
+\sum_{j=1}^k p_{\mathrm{eff}}(x_{c,j}) \;=\; P^*(\mathcal{C}_c) \sum_{j=1}^k w(x_{c,j} \mid \mathcal{C}_c) \;=\; P^*(\mathcal{C}_c) \;\le\; \tau_{\max} \qquad \forall\, k \ge 1,
+\end{equation}
+completely eliminating synonym-splitting cap bypass independent of paraphrase multiplicity $k$.
+\end{theorem}
+
+\begin{proof}
+By construction, $w(\cdot \mid \mathcal{C}_c)$ lies on the $(k-1)$-simplex $\Delta^{k-1}$, so $\sum_{j=1}^k w(x_{c,j} \mid \mathcal{C}_c) = 1$ identically for every $k \ge 1$. Multiplying by $P^*(\mathcal{C}_c) \le \tau_{\max}$ gives $\sum_{j=1}^k p_{\mathrm{eff}}(x_{c,j}) = P^*(\mathcal{C}_c) \le \tau_{\max}$. Meanwhile, under token-level capping at $\tau_{\max}=0.20$ with $k=4$ high-scoring synonyms, $4 \times 0.20 - 0.20 = 0.60$ excess probability escapes the cap (SymPy~1.14.0 residual $0$).
+\end{proof}
+
+\section{The Hard Thermodynamic Boundary and Bicameral Open-Loop Control}
+
+A rigorous response to Kong et al.~\cite{kong2026collapse} must separate \emph{premature decoding collapse} from \emph{closed-system epistemic exhaustion}.
+
+\begin{theorem}[Sealed-Loop Data Processing Ceiling and Open-Loop Necessity, \texttt{THM-K4}]\label{thm:dpi}
+Consider any strictly sealed closed-loop multi-agent chain $X_0 \to X_1 \to \dots \to X_T$ with zero external state injection ($Z = \varnothing$) executed over fixed model weights. By the Data Processing Inequality~\cite{cover2006elements} and the Partial-Observability Causal Confounding Bound (\texttt{THM-03}~\cite{kloster2026ftt,kloster2026info}),
+\begin{equation}\label{eq:dpi}
+I(X_0; X_T) \;\le\; I(X_0; X_1) \;\le\; H(X_0),
+\end{equation}
+and no inference-time decoding policy can create external mutual information beyond the convex hull of the ensemble's pre-training priors and initial prompt state $X_0$. Sustaining genuinely expanding semantic breadth across arbitrary horizons therefore requires an open-loop external signal $d$ that induces strictly positive \textbf{Counterfactual Citation Collapse} (\texttt{EQ-16}~\cite{kloster2026ftt}):
+\begin{equation}\label{eq:cite_collapse}
+\Delta V_{\tau^*,t}^{\mathrm{cite}}(d) \;:=\; V_{\tau^*,t}\bigl(\mathbf{p}(\cdot \mid S); L\bigr) - V_{\tau^*,t}\bigl(\mathbf{p}(\cdot \mid S \oplus d); L\bigr) \;\neq\; 0,
+\end{equation}
+demonstrating that external evidence $d$ measurably alters the active situation-model spectrum rather than acting as decorative window dressing.
+\end{theorem}
+
+\paragraph{Deterministic Bicameral Stagnation Gate (\texttt{EQ-05}, \texttt{EQ-16}, \texttt{EQ-17}, \texttt{THM-13}, \texttt{THM-15}).}
+Kong et al.~\cite{kong2026collapse} show that standard multi-agent loops fail \emph{silently}: agents keep generating fluent paragraphs for hundreds of turns after conceptual diversity has flatlined. Operational Metacognition converts silent stagnation into an auditable state transition enforcing $\text{measurement} \neq \text{evidence} \neq \text{belief update} \neq \text{action}$. Define the Bayes-optimal decision floor $\tau^* = c_o / (R_c + C_m)$ (\texttt{EQ-17}, where $c_o$ is user/compute observation cost, $R_c$ correct-action reward, and $C_m$ mistake cost) and cross-family Kloster-Jensen disagreement $D_K = \overline{M}_2 - M_2(\bar{\mathbf{p}})$ (\texttt{THM-15}, measuring dispersion across orthogonal model vendors rather than same-family clones). At round $r$, the \textbf{Bicameral Stagnation Gate} evaluates:
+\begin{equation}\label{eq:bicameral_gate}
+\mathrm{Gate}(r) \;=\;
+\begin{cases}
+\texttt{HALT\_AND\_RE\_SEARCH} & V_{\tau^*,t}(r) \le V_{\mathrm{floor}},\; D_K(r) \le \epsilon_K,\; s \ge S_{\min}\text{ (retrieval available)},\\
+\texttt{HALT\_AND\_CLARIFY\_Z} & V_{\tau^*,t}(r) \le V_{\mathrm{floor}},\; D_K(r) \le \epsilon_K,\; s \ge S_{\min},\; \Delta V^{\mathrm{cite}}(d) = 0,\\
+\texttt{CONTINUE\_CLUSTER\_BANDPASS} & \text{otherwise.}
+\end{cases}
+\end{equation}
+Here $S_{\min} = 4$ follows the black-box collision stopping bound (\texttt{THM-13}~\cite{kloster2026ftt}). The moment closed-loop exploration collapses onto a single attractor across families, the gate halts wasted self-talk immediately and transitions to external tool/document retrieval (verified by~\eqref{eq:cite_collapse}) or a cluster-deduplicated contrastive question to the human operator.
+
+\section{Empirical and Symbolic Verification}
+
+All proofs, simulations, and live multi-vendor LLM runs are generated deterministically by \nolinkurl{tools/verify_kong_semantic_collapse.py} in the public \texttt{Zoe} repository and cryptographically sealed in \nolinkurl{evidence/kong-semantic-collapse-proof/proof_packet.json} (\texttt{SHA-384:} \texttt{5e3793686908a480...}, \texttt{SHA256SUMS.kong} verified).
+
+\subsection{SymPy 1.14.0 Symbolic Proofs (4/4 Zero Algebraic Residual)}
+
+All four theorems (\texttt{THM-K1} Cluster-Cap Support Lower Bound, \texttt{THM-K2} Synonym-Splitting Invariance, \texttt{THM-K3} Shannon Pole versus Tsallis Dual Slope, and \texttt{THM-K4} Sealed-Loop DPI Ceiling) are machine-verified under SymPy~1.14.0 with exact algebraic residual $0$, alongside $13/13$ passing unit tests in \nolinkurl{tests/test_cluster_bandpass_kong.py} and parity checks matching the $0$-token \texttt{swellmark.py} \texttt{cluster-bandpass} CLI to $< 10^{-5}$.
+
+\subsection{300-Round Closed-Loop Multi-Agent Simulation}
+
+We simulate $300$ closed-loop interaction rounds (fixed seed \texttt{20261221}) over $24$ semantic meaning clusters with $8$ surface synonyms per cluster ($N = 192$ distinct lexical tokens), recursive self-conditioning ($\gamma = 0.08$ induction reinforcement), craft floor $\tau = 0.02$, bandpass cap $\tau_{\max} = 0.20$, $\alpha = 2.0$, and $\lambda = 0.35$. Table~\ref{tab:sim300} and Figure~\ref{fig:sim300} compare four policies.
+
+\begin{table}[!htbp]
+\centering
+\caption{300-round closed-loop simulation ($24$ clusters $\times$ $8$ synonyms, $\tau=0.02$, $\tau_{\max}=0.20$, seed \texttt{20261221}).}
+\label{tab:sim300}
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{45mm} r r r r r}
+\toprule
+\textbf{Decoding Policy} & \textbf{Late-50 $V_{\tau,t}$} & \textbf{Max Cluster} & \textbf{Tail Leak} & \textbf{Lexical Cov.} & \textbf{Bicameral Halt} \\
+\midrule
+Standard Softmax ($T=1.10$) & $1.01$ & $0.942$ & $5.76\%$ & $19.3\%$ & Round $45$ ($85.0\%$ saved) \\
+High-Temp Softmax ($T=1.85$) & $1.39$ & $0.241$ & $73.93\%$ & $60.9\%$ & Round $4$ ($98.7\%$ saved) \\
+Token-Level Bandpass KKT (naive \texttt{EQ-09}) & $1.04$ & $1.000$ & $0.08\%$ & $4.2\%$ & Round $13$ ($95.7\%$ saved) \\
+\textbf{Cluster Bandpass KKT (\texttt{EQ-09} $\circ$ \texttt{EQ-15})} & $\mathbf{5.00}$ & $\mathbf{0.200}$ & $\mathbf{0.00\%}$ & $12.0\%$ & Active (No Halt) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_300round_collapse_vs_cluster_kkt.png}
+\caption{\textbf{300-round closed-loop simulation ($24$ clusters $\times$ $8$ synonyms).} \textbf{A:} Active Laplacian heat-trace volume $V_{\tau,t}$ collapses to $1.01$ under standard softmax ($T=1.10$) and $1.04$ under naive token-level KKT (which allows synonym-splitting bypass up to $1.000$ cluster mass). Cluster-Quotiented Bandpass KKT (\texttt{EQ-09} $\circ$ \texttt{EQ-15}) holds $V_{\tau,t} = 5.00$ across all $300$ rounds, while the Bicameral Stagnation Gate halts standard softmax at Round~$45$ ($85.0\%$ wasted rounds prevented). \textbf{B:} Late-50 semantic retention versus sub-floor tail-noise leakage; raising temperature to $T=1.85$ leaks $73.93\%$ probability mass into sub-floor noise while barely lifting semantic volume ($1.39$), whereas Cluster-Quotiented Bandpass KKT holds $V_{\tau,t}=5.00$ with exact $0.00\%$ tail leak.}
+\label{fig:sim300}
+\end{figure}
+
+Every qualitative phenomenon documented by Kong et al.~\cite{kong2026collapse} appears cleanly in Table~\ref{tab:sim300}: (1)~standard softmax collapses to $1.01$ active cluster ($0.942$ head monopoly) while still touching $19.3\%$ of lexical forms; (2)~raising temperature to $T=1.85$ inflates lexical coverage to $60.9\%$ solely by leaking $73.93\%$ mass into sub-floor tail noise; (3)~naive token-level KKT prevents tail noise ($0.08\%$) yet collapses to $1.000$ cluster mass via synonym splitting; and (4)~Cluster-Quotiented Bandpass KKT (\texttt{EQ-09} $\circ$ \texttt{EQ-15}) sustains the exact theoretical optimum $V_{\tau,t} = 5.00$ with $0.200$ max cluster share and $0.00\%$ tail leak. Meanwhile, on the collapsing standard softmax arm, the Bicameral Gate halts execution at Round~$45$, saving $85.0\%$ of wasted closed-loop turns.
+
+\subsection{Live 3-Vendor Local LLM Multi-Agent Benchmark (\texorpdfstring{\$0.00}{\$0.00} Cloud Cost)}
+
+To validate the operators on real neural weights rather than synthetic logits alone, we executed an $18$-round paired multi-agent dialogue across three orthogonal local model vendors running simultaneously on loopback commodity hardware ($\$0.00$ cloud tokens): \textbf{Alibaba} \texttt{Qwen2.5-0.5B} (\texttt{127.0.0.1:8080}), \textbf{Google} \texttt{Gemma4-E2B} (\texttt{127.0.0.1:11434}), and \textbf{NVIDIA} \texttt{Nemotron3-Nano-4B} (\texttt{127.0.0.1:11434}). Every generated turn was embedded independently using \texttt{qwen3-embedding:4b} to compute Kong et al.'s exact metrics (cumulative unique unigrams, cosine distance from the opening $3$-round centroid, full and sliding-window Vendi Score) alongside our $6$-turn Laplacian heat-trace volume $V_{\tau,t}$ and cross-vendor distance.
+\begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+  \item \textbf{Arm 1 (Closed-Loop Baseline):} Each vendor reads the prior turn and responds naturally, replicating Kong et al.'s topic-free interaction loop. By Round~$10$--$18$, utterances converge onto generic restatements of ``ecosystem resilience and fluid interconnectivity'' (full Vendi Score $4.200$, late-$6$ cosine distance $0.2700$, late-$6$ $V_{\tau,t} = 1.146$, normalized Vendi shift $-0.0676$). The Bicameral Stagnation Gate triggers cleanly at \textbf{Round~$7$ of $18$}, preventing $61.1\%$ of redundant rounds.
+  \item \textbf{Arm 2 (Cluster-Quotiented Bandpass KKT, \texttt{EQ-09} $\circ$ \texttt{EQ-15}):} At every turn, the controller clusters prior utterances via $L_\tau(\mathbf{p})$, computes $P^*(\mathcal{C}_c)$ with $\tau_{\max}=0.20$ over candidate conceptual clusters, suppresses saturated clusters above $\tau_{\max}$, and routes the next vendor to an under-represented coherent cluster. Across the $18$-round dialogue, models progress coherently across distinct structural domains (from adaptive networks through thermodynamic phase transitions to tensegrity and parity-check error correction), achieving \textbf{$1.732\times$ higher full Vendi Score} ($7.272$ vs.\ $4.200$), \textbf{$4.025\times$ higher late-$6$ heat-trace volume $V_{\tau,t}$} ($4.612$ vs.\ $1.146$), \textbf{$2.063\times$ greater late-stage cosine excursion} ($0.5571$ vs.\ $0.2700$), and \textbf{$5.45\times$ less Vendi decay} ($-0.0124$ vs.\ $-0.0676$).
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption{Live 18-round 3-vendor local LLM benchmark (\texttt{Qwen2.5-0.5B} / \texttt{Gemma4-E2B} / \texttt{Nemotron3-Nano-4B}; \texttt{qwen3-embedding:4b}; $\$0.00$ cloud cost).}
+\label{tab:live3v}
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{46mm} r r r}
+\toprule
+\textbf{Measured Metric} & \textbf{Closed-Loop Baseline} & \textbf{Cluster Bandpass KKT} & \textbf{Measured Gain} \\
+\midrule
+Full-dialogue Vendi Score~\cite{friedman2023vendi} & $4.200$ & $\mathbf{7.272}$ & $\mathbf{1.732\times}$ \\
+Early-$6$ $\to$ Late-$6$ Vendi Score (Norm.\ $\Delta$) & $2.846 \to 2.441$ ($-0.0676$) & $4.137 \to 4.063$ ($\mathbf{-0.0124}$) & $5.45\times$ less decay \\
+Late-$6$ Heat-Trace Volume $V_{\tau,t}$ (\texttt{EQ-15}) & $1.146$ & $\mathbf{4.612}$ & $\mathbf{4.025\times}$ \\
+Late-$6$ Cosine Distance from Opening Centroid & $0.2700$ & $\mathbf{0.5571}$ & $\mathbf{2.063\times}$ \\
+Late-$6$ Cross-Vendor Pairwise Distance & $0.2947$ & $\mathbf{0.5333}$ & $1.810\times$ \\
+Cumulative Unique Unigrams (Est.\ Tokens) & $278$ ($709$ tok) & $405$ ($1{,}030$ tok) & $1.457\times$ lexical \\
+Bicameral Stagnation Gate (\texttt{EQ-05} / \texttt{EQ-16}) & \textbf{Halt Round $7/18$ ($61.1\%$ saved)} & Active (No Halt) & Collapse caught \\
+Runtime / Cloud API Spend & $145.21$~s / $\$0.00$ & $165.23$~s / $\$0.00$ & Local loopback \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_live_3family_llm_benchmark.png}
+\caption{\textbf{Live 18-round 3-vendor local LLM benchmark (\texttt{Qwen2.5-0.5B}, \texttt{Gemma4-E2B}, \texttt{Nemotron3-Nano-4B}; $\$0.00$ cloud cost).} \textbf{A:} Cosine distance from the opening $3$-round embedding centroid (\texttt{qwen3-embedding:4b}). The closed-loop baseline plateaus near $0.2700$ (full Vendi Score $4.200$), matching Kong et al.'s empirical collapse regime; Cluster-Quotiented Bandpass KKT sustains $0.5571$ late-stage excursion ($2.063\times$) and $7.272$ Vendi Score ($1.732\times$). \textbf{B:} Sliding $6$-turn Laplacian heat-trace volume $V_{\tau,t}$ (\texttt{EQ-15}). Baseline volume falls immediately below the Bicameral Gate floor, triggering an auditable halt at Round~$7$ ($61.1\%$ wasted turns prevented), while Cluster-Quotiented Bandpass KKT sustains $4.612$ active meaning clusters ($4.025\times$).}
+\label{fig:live3v}
+\end{figure}
+
+\section{Empirical Bracketing: Closed-Loop Collapse vs.\ Open-Loop Skill Acquisition (CASCADE)}
+
+The immediately following article in the same December 2026 issue of \emph{Nature Machine Intelligence}---Huang, Chen, Fei, Li, Schwaller, and Ceder~\cite{huang2026cascade} (Vol.~8, pp.~1912--1926, \textsc{CASCADE})---empirically confirms the open-loop converse of Theorem~\ref{thm:dpi}. Pairing two-gear orchestration (\texttt{SimpleSolver} $\to$ \texttt{DeepSolver} with three parallel \texttt{Debug Agents}), 16 domain-agnostic MCP tools, and vector/graph skill memory across \texttt{SciSkillBench} ($116$ materials science and chemistry tasks), \textsc{CASCADE} reaches $94.54\%$ memory-off accuracy on \texttt{GPT-5} (versus $35.63\%$ Native, $85.34\%$ Codex, and $82.76\%$ OpenClaw on the same 16 MCP tools) and lifts \texttt{GPT-4.1-mini} via \texttt{Trans-Mem} from $72.78\%$ to $96.6\%$ (approaching \texttt{GPT-5}'s $98.3\%$) while executing real \texttt{AlabOS} synthesis ($\mathrm{Li}_2\mathrm{Fe}_{0.8}\mathrm{Ni}_{0.2}\mathrm{Cl}_4$ at $400\,^\circ\mathrm{C}$ for $12\text{ h}$) and EIS Nyquist fitting ($R^2 = 0.991$).
+
+However, \textsc{CASCADE} still relies on prompt heuristics across four control and security boundaries that Operational Metacognition resolves mathematically:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+  \item \textbf{Pre-Execution vs.\ Crash-Driven Escalation:} \textsc{CASCADE} generates code, installs dependencies, executes, and crashes before escalating from \texttt{SimpleSolver} to \texttt{DeepSolver}. White-box \texttt{EQ-01}/\texttt{EQ-17}/\texttt{EQ-18} gating routes local vs.\ \texttt{CLARIFY Z} vs.\ escalation in $<1\text{ ms}$ prior to execution.
+  \item \textbf{Homogeneous Clone Blindness \& Majority Error Amplification (\texttt{THM-15}):} \textsc{CASCADE}'s \texttt{Output Processor} favors identical outputs across three same-backbone \texttt{Debug Agents}. Identical priors force $D_3 = 0, C_3 = 1$ and strictly amplify any non-crashing domain misconception with prior $p \in (1/2, 1)$ by $P_{\text{maj}}(\text{err}) - p = p^3 + 3p^2(1-p) - p = p(1-p)(2p-1) > 0$ (pushing $p = 70.0\%$ to $78.4\%$ consensus error, matching Fig.~5a where code ran cleanly yet retrieved the wrong $\mathrm{CoO}_2$ polymorph until human intervention), whereas orthogonal cross-family verification guarantees $D_2 = \frac{1}{2}(a-b)^2 > 0$ for any diverging posteriors $a \neq b$.
+  \item \textbf{Oracle-Free Memory Auditing (\texttt{EQ-16}):} \textsc{CASCADE}'s \texttt{Self-Mem}/\texttt{Trans-Mem} writes rely on benchmark evaluators or human satisfaction clicks; Counterfactual Citation Collapse ($\Delta V_{\tau^*,t}^{\text{cite}}(d) \neq 0$) plus deterministic invariant checks gate memory writes without an answer key.
+  \item \textbf{Bicameral MCP Firewall (\texttt{EQ-05} + \texttt{Kevlar}):} Chaining \texttt{extract\_code\_from\_url} $\to$ \texttt{install\_dependencies} $\to$ \texttt{execute\_shell\_command} $\to$ \texttt{AlabOS} exposes indirect prompt-injection and supply-chain risk. Separating $\text{measurement} \neq \text{evidence} \neq \text{belief update} \neq \text{action}$ behind a fail-closed \texttt{Kevlar} CDR proxy isolates untrusted web payloads from package installation, memory mutation, and physical actuation.
+\end{enumerate}
+
+\section{Falsifiability Contract and Reproducibility}
+
+Every theorem, simulation series, and live multi-vendor transcript in this paper is independently auditable offline with zero cloud spend:
+\begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+  \item \textbf{Source Implementation:} \nolinkurl{solve_cluster_bandpass_kkt()} and \nolinkurl{evaluate_bicameral_stagnation_gate()} in \href{https://github.com/Nicholas-Michael-Kloster/multi-llm-semantic-collapse}{github.com/Nicholas-Michael-Kloster/multi-llm-semantic-collapse} and \href{https://github.com/Nicholas-Michael-Kloster/Zoe}{github.com/Nicholas-Michael-Kloster/Zoe}.
+  \item \textbf{Cryptographically Sealed Proof Packet:} Verified SHA-384 ablation manifests together with zero-token CLI verification and interactive browser reproduction on \href{https://www.nuclide-research.com/equations}{nuclide-research.com/equations}.
+  \item \textbf{Falsification Criteria:} Any claim in this paper is falsified if an independent auditor produces (a)~a non-zero algebraic residual in Theorems~\ref{thm:shannon_pole}--\ref{thm:dpi}, (b)~an instance where $P^*(\mathcal{C}_c)$ exceeds $\tau_{\max}$ under $M \ge \lceil 1/\tau_{\max}\rceil$ or leaks non-zero mass below the KKT dual cutoff $\mu^*$, or (c)~a closed-loop multi-LLM baseline that avoids collapse without external information injection or cluster-level capping.
+\end{itemize}
+
+\begin{thebibliography}{15}\setlength{\itemsep}{1.0pt}\setlength{\parskip}{0pt}\footnotesize
+\bibitem{kong2026collapse} W.~Kong, S.~Lai, J.~Piao, and J.~Evans. Multi-large language model systems exhibit robust semantic collapse. \emph{Nature Machine Intelligence}, 8:1901--1911, published December 1, 2026. \href{https://doi.org/10.1038/s42256-026-01345-2}{doi:10.1038/s42256-026-01345-2} (preprint \texttt{arXiv:2605.17193v3}).
+\bibitem{huang2026cascade} X.~Huang, J.~Chen, Y.~Fei, Z.~Li, P.~Schwaller, and G.~Ceder. Cumulative agentic skill creation through autonomous development and evolution. \emph{Nature Machine Intelligence}, 8:1912--1926, published online December 16, 2026. \href{https://doi.org/10.1038/s42256-026-01350-5}{doi:10.1038/s42256-026-01350-5}.
+\bibitem{friedman2023vendi} D.~Friedman and A.~B. Dieng. The Vendi Score: A diversity evaluation metric for machine learning. \emph{Transactions on Machine Learning Research (TMLR)}, 2023.
+\bibitem{shumailov2024collapse} I.~Shumailov, Z.~Shumaylov, Y.~Zhao, N.~Papernot, R.~Anderson, and Y.~Gal. AI models collapse when trained on recursively generated data. \emph{Nature}, 631:755--759, 2024.
+\bibitem{cover2006elements} T.~M. Cover and J.~A. Thomas. \emph{Elements of Information Theory}, 2nd ed. Wiley-Interscience, 2006.
+\bibitem{tsallis1988} C.~Tsallis. Possible generalization of Boltzmann-Gibbs statistics. \emph{Journal of Statistical Physics}, 52(1--2):479--487, 1988.
+\bibitem{martins2016sparsemax} A.~F.~T. Martins and R.~F. Astudillo. From softmax to sparsemax: A sparse model of attention and multi-label classification. In \emph{Proc.\ ICML}, pages 1614--1623, 2016.
+\bibitem{peters2019entmax} B.~Peters, V.~Niculae, and A.~F.~T. Martins. Sparse sequence-to-sequence models. In \emph{Proc.\ ACL}, pages 1504--1519, 2019.
+\bibitem{broniatowski2021nist} D.~A. Broniatowski. \emph{Psychological Foundations of Explainability and Interpretability in Artificial Intelligence}. NISTIR~8367, National Institute of Standards and Technology, April 2021. \href{https://doi.org/10.6028/NIST.IR.8367}{doi:10.6028/NIST.IR.8367}.
+\bibitem{kloster2026significance} N.~M. Kloster. \emph{The Significance of Accessible Volume: Measuring the Pre-Selection Geometry of Language Model Decisions}. Technical Report, Nuclide Research, November 2026. \href{https://github.com/Nicholas-Michael-Kloster/next-token-predictability}{github.com/Nicholas-Michael-Kloster/next-token-predictability}.
+\bibitem{kloster2026scaling} N.~M. Kloster. \emph{Beyond Neural Scaling Limits and Runtime Shannon Entropy: Accessible Volume, Operational Metacognition, and Decoupled Closed-Loop Control}. Technical Report, Nuclide Research, December 2026. \href{https://papers.nuclide-research.com/}{papers.nuclide-research.com}.
+\bibitem{kloster2026ftt} N.~M. Kloster. \emph{Mathematical Foundations of Fuzzy-Trace Interpretability and Bicameral Grey-Box Control: Resolving NISTIR 8367's Open Problems via Accessible Volume and Operational Metacognition}. Technical Report, Nuclide Research, December 2026. \href{https://papers.nuclide-research.com/}{papers.nuclide-research.com}.
+\bibitem{kloster2026info} N.~M. Kloster. \emph{Kloster Information Geometry, Dynamic Multi-Horizon Phase Transitions, and Partial-Observability Causal Identifiability}. Technical Report, Nuclide Research, November 2026. \href{https://papers.nuclide-research.com/}{papers.nuclide-research.com}.
+\bibitem{kloster2026slating} N.~M. Kloster. \emph{Decoupled Accessible Volume and Bandpass Variational Slating for Calibrated Recommendation Feeds}. Technical Report, Nuclide Research, December 2026. \href{https://papers.nuclide-research.com/}{papers.nuclide-research.com}.
+\end{thebibliography}
+
+\end{document}

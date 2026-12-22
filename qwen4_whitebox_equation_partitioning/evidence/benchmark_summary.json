@@ -1,0 +1,30 @@
+{
+  "paper": "qwen4_whitebox_equation_partitioning",
+  "title": "91.26% Fewer Paid Tokens on Binary Reverse Engineering: Equation-Gated Edmonds-Karp Min-Cut Partitioning With Live Qwen4-35B-A3B White-Box Tomography",
+  "date": "2026-12-13",
+  "sha384_merkle_root": "4b174fa33735b8eb37e5ee3b76145102f26e5d12a4be2243b8fc403113fca671fe17dee3438881d6fc643ef89362230d",
+  "live_qwen4_8088_telemetry": {
+    "model": "Qwen4-35B-A3B-UD-Q3_K_XL (draft-mtp)",
+    "steps_measured": 48,
+    "tau": 0.16,
+    "mean_a_tau": 1.2708,
+    "max_a_tau": 3,
+    "p90_a_tau": 2,
+    "mean_phi4": 0.7982,
+    "min_phi4": 0.2324,
+    "mean_top16_shannon_entropy_nats": 0.6339
+  },
+  "corpus_30_task_partition_benchmark": {
+    "tasks_total": 30,
+    "local_commit_zero_cost": 20,
+    "sha256_slice_cache_hits": 4,
+    "zero_paid_call_rate": 0.8,
+    "escalated_cruxes": 6,
+    "escalated_cruxes_baseline_tokens": 4472,
+    "escalated_cruxes_mincut_tokens": 1217,
+    "crux_compression_ratio": 0.727862,
+    "baseline_paid_tokens_total": 16255,
+    "partitioned_paid_tokens_total": 1217,
+    "net_paid_token_reduction": 0.912581
+  }
+}

@@ -1,0 +1,133 @@
+\documentclass[10.5pt,letterpaper]{article}
+\usepackage[letterpaper,top=16.5mm,bottom=17.5mm,left=17.5mm,right=17.5mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{15,76,92}
+\definecolor{accent}{RGB}{29,112,136}
+\definecolor{crimson}{RGB}{168,36,60}
+\definecolor{emerald}{RGB}{30,126,78}
+\definecolor{slate}{RGB}{75,89,100}
+\definecolor{softbg}{RGB}{243,247,249}
+
+\setlength{\parskip}{4.8pt plus 1.2pt minus 0.8pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+\captionsetup{font=footnotesize,labelfont=bf,skip=4pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{4pt}\noindent\colorbox{softbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3.5pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3.5pt}%
+    }%
+  }\vspace{4pt}%
+}
+
+\hypersetup{
+  colorlinks=true, linkcolor=primary, urlcolor=primary, citecolor=primary,
+  pdftitle={Why LLMs Panic When They Know the Answer: The 150,000-Token Shannon Entropy Bug},
+  pdfauthor={Nicholas Michael Kloster}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}\textit{Artificial Intelligence Edition --- Fixing 150k-Token Entropy \& Open-Loop Hallucinations}}
+\fancyhead[R]{\footnotesize\color{slate}\textit{Nuclide Research}}
+\fancyfoot[C]{\footnotesize\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-10mm}{\normalsize\color{accent}\textbf{NUCLIDE RESEARCH $\cdot$ ARTIFICIAL INTELLIGENCE \& ML EDITION}}\\[3pt]
+\textbf{\LARGE Why LLMs Panic When They Know the Answer:\\[-1pt]
+\large The 150,000-Token Shannon Entropy Bug and Closed-Loop Operational Metacognition}}
+\author{\textbf{Nicholas Michael Kloster} \quad$\cdot$\quad Nuclide Research \quad$\cdot$\quad \href{https://www.nuclide-research.com/}{nuclide-research.com}}
+\date{\vspace{-2mm}\footnotesize December 12, 2026 \quad$\cdot$\quad Companion AI Systems Brief to Canonical Monograph Papers \#19--\#21}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\vspace{-4mm}
+
+\takeaway{Why Your Confidence Router Is Firing False Alarms}{Modern LLMs predict over $50{,}257$ to $151{,}936$ subword tokens. Even when a model puts $65\%$ probability on the exact right answer, softmax routinely leaks $15\%$--$35\%$ residual dust across $100{,}000+$ near-zero tail tokens. Because Shannon entropy $H(\mathbf{p}) = -\sum p_i \ln p_i$ multiplies near-zero probabilities by $-\ln p_i \to +\infty$, it scores a \textbf{65\% clear winner ($4.68$~nats) as $4.26\times$ more confused than a $33\%/33\%/33\%$ dead tie ($1.10$~nats)}. Replacing open-loop Shannon triggers with polynomial spectral bounds (\texttt{EQ-18}) and $7$-equation closed-loop Operational Metacognition raises \$0 local routing from $\mathbf{17.0\% \to 79.0\%}$ and cuts blind wrong commits $\mathbf{10.5\times}$ ($42.2\% \to 4.0\%$).}
+
+\section{The Pretraining Scaling Wall and the Open-Loop Guessing Trap}
+
+Under Kaplan and Chinchilla neural scaling laws~\cite{kaplan2020,hoffmann2022}, multiplying pretraining compute by $10\times$ reduces cross-entropy loss by only $10.87\%$ ($10^{-0.050} \approx 0.8913$) above an irreducible natural-language ambiguity floor $L_{\infty} > 0$. Because underspecified user prompts, valid paraphrases, and unattached private documents live inside $L_{\infty} > 0$, no amount of pretraining compute can stop a single-pass open-loop decoder ($\mathrm{Coverage} = 1.0$) from guessing blindly when latent intent $Z$ is missing.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_ai_1.png}
+  \caption{\textbf{Breaking Below $L_{\infty}$ Without $10\times$ Pretraining Compute.} (a)~Open-loop pretraining loss asymptotes to $L_{\infty} > 0$, whereas selective closed-loop gating (\texttt{EXECUTE} / \texttt{CLARIFY} / \texttt{RE\_SEARCH} / \texttt{ABSTAIN} / \texttt{BLOCK}) drives committed action error below the open-loop floor. (b)~On $100$ live \texttt{Qwen2.5-0.5B} ($151{,}936$-vocab) prompts, fixing Shannon tail blowup lifts \$0 local handling from $17\%$ to $79\%$.}
+  \label{fig:a1}
+\end{figure}
+
+Operational Metacognition closes the inference control loop without claiming sentience or AGI, enforcing one strict architectural firewall across every token, RAG passage, and tool call:
+\begin{equation}
+\text{measurement} \;\neq\; \text{evidence} \;\neq\; \text{belief update} \;\neq\; \text{action}.
+\end{equation}
+
+\section{Three Bugs Broken in Standard LLM Confidence Pipelines}
+
+\paragraph{Bug 1: Truncated Top-20 API Logprobs Leave Shannon Entropy Unbounded.}
+Production inference servers (\texttt{vLLM}, \texttt{llama.cpp}, OpenAI-compatible APIs) return only Top-$K$ ($K \le 20$) token logprobs out of $N = 151{,}936$ tokens. With unseen tail mass $\varepsilon_K = 1 - \sum_{i=1}^K p_{(i)}$, Shannon's unseen tail entropy spans $[0, \varepsilon_K \ln(N - K)]$---an ambiguity wide enough to flip routing thresholds arbitrarily. By contrast, quartic spectral sharpness $\lVert\mathbf{p}\rVert_4 = (\sum_{i=1}^N p_i^4)^{1/4}$ suppresses uniform tail dust at $O(N^{-3})$ ($1.50 \times 10^{-17}$ at $N = 100{,}001$) and admits exact deterministic bounds from Top-$K$ logprobs (\texttt{EQ-18}, $p_{\max} = \min(p_{(K)}, \varepsilon_K)$, $q = \lfloor\varepsilon_K/p_{\max}\rfloor$, $r = \varepsilon_K - q p_{\max}$):
+\begin{equation}
+\left(\sum_{i=1}^K p_{(i)}^4 + \frac{\varepsilon_K^4}{(N - K)^3}\right)^{\!1/4}
+\;\le\; \lVert\mathbf{p}\rVert_4 \;\le\;
+\left(\sum_{i=1}^K p_{(i)}^4 + q\,p_{\max}^4 + r^4\right)^{\!1/4}.
+\end{equation}
+On live \texttt{Qwen2.5-0.5B} Top-$20$ logprobs (\emph{``What port does HTTPS use by default?''}), \texttt{EQ-18} locks all $151{,}936$ tokens into $\mathbf{[0.5457, 0.5457]}$ (interval width $< 10^{-4}$) in $20$ multiply-adds.
+
+\paragraph{Bug 2: Synonym Splitting and Self-Judging LLM Echo Chambers.}
+Token-level metrics panic when a model splits mass across equivalent surface strings (\texttt{"443"}, \texttt{"Port 443"}, \texttt{"`443`"}). Calling a secondary LLM judge adds $500$--$2{,}000$~ms, and allowing a model to judge its own draft creates a fatal echo chamber: in our preserved live failure trace (\texttt{03\_FAILURE\_self\_judging\_echo\_chamber\_fignon.log}), \texttt{Qwen2.5-3B} generated an incorrect 1987 Tour de France winner and scored its own answer at $\mathbf{0.95}$ confidence! Operational Metacognition fixes both in $< 1$~ms:
+\begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+  \item \textbf{Active-Subgraph Heat-Trace Deduplication (\texttt{EQ-15}):} Builds a lightweight similarity Laplacian $L_{\tau}$ strictly on the $\le \lceil 1/\tau\rceil - 1$ active survivors above $\tau$; $V_{\tau, t} = \operatorname{Tr}(e^{-t L_{\tau}})$ collapses surface paraphrases into one semantic cluster with zero LLM judge calls.
+  \item \textbf{Cross-Family Brier Coherence (\texttt{THM-15}) \& Judge Independence:} Pairs independent model families (\texttt{Qwen2.5} + \texttt{IBM Granite-3.1-MoE}) so echo-chamber coherence $C_K$ separates genuine cross-family consensus from correlated hallucinations.
+\end{itemize}
+
+\paragraph{Bug 3: Decorative RAG Citations and Missing-Document Hallucinations.}
+When asked \emph{``What is the exact total on the receipt I didn't attach?''}, standard decoders confidently emit modal priors (\texttt{"\$1,000"}) with high token probability. Our Citation-Collapse Auditor (\texttt{EQ-16}) checks both non-empty source provenance and positive volume collapse $\Delta V_{\tau, t}^{\mathrm{cite}}(d) = V_{\tau, t}(\mathbf{p}_{\text{no-src}}) - V_{\tau, t}(\mathbf{p}_{\text{with-src}}(d)) > 0$, vetoing unattached-document traps in $\mathbf{0.06\text{ ms}}$ and $\mathbf{0}$ generated tokens.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_ai_2.png}
+  \caption{\textbf{Closed-Loop Ablation \& Sub-Watermark Tail Elimination.} (a)~Across $3{,}000$ noisy trials spanning six failure modes (S1--S6), coupling all $7$ equations lifts routing accuracy from $31.20\%$ to $93.20\%$ and cuts unsafe blind commits from $42.20\%$ to $4.00\%$. (b)~Decoupled Capped-Tsallis Bandpass KKT decoding (\texttt{EQ-09}) eliminates softmax tail leakage ($0.00\%$ across $99/99$ tests in $0.31$~ms) without distorting pretraining calibration ($\mathrm{ECE} = 0.0100$).}
+  \label{fig:a2}
+\end{figure}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Head-to-head comparison against standard AI routing, uncertainty, and guardrail stacks.}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{35mm} r >{\raggedright\arraybackslash}p{29mm} >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Runtime Method} & \textbf{Overhead} & \textbf{150k-Tail Safe?} & \textbf{Key Operational Limitation Solved} \\
+    \midrule
+    Raw Shannon Entropy $H(\mathbf{p})$ & $\sim 1.8\text{ ms}$ & \textcolor{crimson}{\textbf{No ($4.26\times$ flip)}} & Blows up on subword tail dust; unbounded under Top-$20$ API truncation. \\
+    Semantic Entropy (5--10 draws) & $1{,}500\text{ ms}+$ & Partial (sample) & Multiplies token latency/cost $5\times$--$10\times$; no action firewall or $0$-tok RAG veto. \\
+    RouteLLM (Trained Classifier) & $15$--$25\text{ ms}$ & N/A (prompt only) & Inspects prompt text before inference; blind to mid-generation token splits. \\
+    NeMo / Guardrails AI & $400\text{ ms}+$ & No & Relies on secondary LLM prompts susceptible to correlated echo chambers. \\
+    \textbf{Operational Metacognition} & $\mathbf{< 0.2\text{ ms}}$ & \textcolor{emerald}{\textbf{Yes (\texttt{EQ-18})}} & Exact Top-$20$ bounds, $<1$~ms synonym heat trace, $S_{\min}=4$ batch stop, $0$-dep. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Drop-In Open-Source Code \& Canonical Citation.}
+Run the complete $0$-dependency Python/C99/Rust stack in \href{https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate}{github.com/Nicholas-Michael-Kloster/zoe-metacog-gate} (\texttt{GPL-3.0}) and cite Canonical Archival Papers~\#19--\#21 in \href{https://github.com/Nicholas-Michael-Kloster/research-papers}{github.com/Nicholas-Michael-Kloster/research-papers}~\cite{kloster2026canonical}.
+
+\begin{thebibliography}{4}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\footnotesize
+\bibitem{kaplan2020} J.~Kaplan \emph{et~al.}, ``Scaling laws for neural language models,'' \emph{arXiv:2001.08361}, 2020.
+\bibitem{hoffmann2022} J.~Hoffmann \emph{et~al.}, ``Training compute-optimal large language models,'' \emph{NeurIPS}, vol.~35, pp.~30016--30030, 2022.
+\bibitem{kloster2026canonical} N.~M. Kloster, ``Beyond neural scaling limits and runtime Shannon entropy: Accessible volume, operational metacognition, and decoupled closed-loop control,'' \emph{Nuclide Research Canonical Archival Series (\#19--\#21)}, Dec.~2026. \url{https://www.nuclide-research.com/}
+\end{thebibliography}
+
+\end{document}

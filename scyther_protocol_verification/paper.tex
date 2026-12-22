@@ -1,0 +1,373 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,margin=18.2mm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{caption,subcaption}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,78,119}
+\definecolor{accent}{RGB}{184,41,94}
+\definecolor{emerald}{RGB}{20,130,82}
+\definecolor{violet}{RGB}{106,76,179}
+\definecolor{amber}{RGB}{180,83,9}
+\definecolor{slate}{RGB}{90,102,115}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Closing Dolev-Yao Soundness, Grammar, and Claim-Coverage Gaps in LLM-Assisted Scyther Protocol Verification},
+  pdfauthor={Nicholas Michael Kloster}
+}
+
+\setlength{\parskip}{4.2pt plus 1.2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}Sound LLM-Assisted Scyther Protocol Verification via Operational Metacognition}
+\fancyhead[R]{\footnotesize\color{slate}Nuclide Research}
+\fancyfoot[C]{\footnotesize\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{3pt}\noindent\colorbox{primary!7}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1:}\hspace{0.4em}#2\vspace{3pt}%
+    }%
+  }\vspace{3pt}%
+}
+
+\begin{document}
+
+\begin{center}
+  {\footnotesize\textbf{\color{primary}NUCLIDE RESEARCH $\cdot$ TECHNICAL REPORT}}\\[5pt]
+  {\LARGE\textbf{Closing Dolev--Yao Soundness, Grammar, and}}\\[3pt]
+  {\LARGE\textbf{Claim-Coverage Gaps in LLM-Assisted}}\\[3pt]
+  {\LARGE\textbf{Scyther Protocol Verification via}}\\[3pt]
+  {\LARGE\textbf{Bicameral Operational Metacognition}}\\[8pt]
+  {\normalsize\textbf{Nicholas Michael Kloster}}\\[2pt]
+  {\small Nuclide Research $\cdot$ \href{https://www.nuclide-research.com/research}{nuclide-research.com/research} $\cdot$ \href{https://github.com/Nicholas-Michael-Kloster/scyther-protocol-verification}{github.com/Nicholas-Michael-Kloster/scyther-protocol-verification}}\\[2pt]
+  {\small December 21, 2026}
+\end{center}
+
+\vspace{1pt}
+\begin{abstract}
+\noindent Translating informal network-protocol specifications into symbolic security models sits across a brittle stochastic-to-formal boundary: unlike application code generation, a modeling defect that strengthens honest-party assumptions or drops a security claim causes automated verifiers to certify vulnerable protocols as mathematically secure. In a December 2026 \emph{Scientific Reports} study, Peng, Zhou, Xiong, and Malik \cite{peng2026scyther} introduced a five-stage LLM-assisted pipeline ($\mathcal{N} \xrightarrow{f_{\mathrm{sem}}} \mathcal{P}_{\mathrm{str}} \xrightarrow{f_{\mathrm{parse}}} \mathcal{D}_{\mathrm{PDL}} \xrightarrow{f_{\mathrm{rewrite}}} \mathcal{M}_{\mathrm{SPDL}}$) and a 20-protocol benchmark for the Scyther verifier \cite{cremers2008scyther}. Executing a symbolic, grammatical, Dolev--Yao intruder-closure, and 160-cell statistical audit of their framework exposes three formal defects in Definitions~1--3, three false-security (`\texttt{OK}`) soundness traps, and four unreported quantitative discrepancies in Table~2. Specifically: (1) Definition~2 Eq.~(18) ($\mathrm{KeyTerm} ::= \mathrm{pk}(t) \mid \mathrm{sk}(t) \mid \mathrm{k}(t_1,t_2)$) syntactically rejects session-key ciphertexts such as \texttt{\{Nb\}Kab} in their own \texttt{Yahalom} (Fig.~2) and \texttt{Andrew} (Fig.~1) protocols; (2) Definition~1 Eqs.~(6)--(7) erase role context $R$ required by Definition~3 Eqs.~(29)--(30) to project creator \texttt{fresh} declarations into receiver \texttt{var} declarations, while p.~6 inverts SPDL \texttt{recv\_label} argument polarity; (3) non-conservative Defaults~(ii)--(iii) and uninterpreted free-function wrappers (\texttt{const exp: Function;}, p.~16) under-approximate Dolev--Yao reachable traces, certifying active man-in-the-middle Diffie--Hellman compromises as \texttt{OK [Verified]}; and (4) across all 160 cells of Table~2, Mao et al.'s baseline \cite{mao2025icse} achieves higher mean statement precision $\overline{\mathrm{EM}}$ than Peng et al.\ on two of four LLMs (DeepSeek $93.57\%$ vs.\ $93.30\%$; GPT $94.32\%$ vs.\ $94.22\%$), recall-free $\mathrm{EM}$ awards $100.0\%$ precision and flips Scyther from \texttt{Fail} to \texttt{OK} when failing authentication claims are omitted on \texttt{AndrewRpc}, and 2-shot exemplar sampling leaks a same-family sibling variant on $29.82\%$ of 4-member family runs ($82.98\%$ across five Grok runs).
+
+We resolve each defect via \textbf{Accessible Volume} $A_\tau(\mathbf{p})$ and \textbf{Bicameral Operational Metacognition} \cite{kloster2026av,kloster2026nistir,kloster2026collapse}: Type-and-Effect \texttt{KeyTerm} kinding and def-use role projection repair Definitions~1--3; Galois trace-inclusion gating ($\mathrm{Traces}_{\mathrm{DY}}(\mathcal{N}) \subseteq \gamma(\mathcal{M}_{\mathrm{SPDL}})$) replaces Defaults~(ii)--(iii) and vetoes free-algebra lowering of equational primitives; dual-homomorphism transition/claim scoring and bidirectional counterfactual claim ablation catch omitted claims without ground-truth SPDL oracles; and cross-family Kloster--Jensen Brier refereeing lifts benchmark precision to $99.12\%$ while raising the worst-protocol floor by $+19.0\text{ pp}$ ($75.6\% \to 94.6\%$).
+
+\takeaway{Core Falsifiable Result}{Every grammatical counterexample, symbolic Dolev--Yao false-\texttt{OK} attack witness, 9/9 zero-residual SymPy theorem checks, and all 160 Table~2 audit metrics verify deterministically offline in $< 2\text{ s}$ via \texttt{verify\_proof\_packet.py} with zero paid API calls.}
+\end{abstract}
+
+\section{Three Formal Defects in Peng et al.'s Definitions 1--3}
+
+Peng et al.\ \cite{peng2026scyther} decompose natural-language-to-Scyther modeling into semantic structuring $f_{\mathrm{sem}} : \mathcal{N} \to \mathcal{P}_{\mathrm{str}}$, PDL parsing $f_{\mathrm{parse}} : \mathcal{P}_{\mathrm{str}} \to \mathcal{D}_{\mathrm{PDL}}$ (Definition~1, pp.~11--12), and rule-based SPDL rewriting $f_{\mathrm{rewrite}} : \mathcal{D}_{\mathrm{PDL}} \to \mathcal{M}_{\mathrm{SPDL}}$ (Definitions~2--3, pp.~13--16). Implementing Definitions~1--3 verbatim against the paper's own figures and listings reveals three formal inconsistencies:
+
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Session-Key Rejection in Definition 2 Eq.\ (18) (p.\ 14 vs.\ Figs.\ 1--2, pp.\ 7, 9):} Definition~2 restricts encryption keys in $\{t_1, \dots, t_n\}K$ exclusively to constructor applications:
+  \begin{equation}
+    \mathrm{KeyTerm}_{\mathrm{Peng}} ::= \mathrm{pk}(t) \mid \mathrm{sk}(t) \mid \mathrm{k}(t_1, t_2),
+    \label{eq:peng_keyterm}
+  \end{equation}
+  stating on p.~13 that \emph{``only well-typed key expressions occupy the encryption slot.''} In negotiated session-key protocols (including \texttt{Andrew} in Fig.~1, p.~7: \texttt{\{succ(Na), Nb\}Kab}; \texttt{Yahalom} in Fig.~2, p.~9 and Listing~2 line~9: \texttt{var Kab: SessionKey;}; \texttt{NSSK}; \texttt{Denning-Sacco}; \texttt{Otway-Rees}; and \texttt{Kao-Chow}), the encryption slot is occupied by a variable $v \in \mathcal{V}$ of user-declared type \texttt{SessionKey}. Under Eq.~\eqref{eq:peng_keyterm}, every session-key ciphertext $\{m\}\texttt{Kab}$ is syntactically rejected.
+  \item \textbf{Role-Context Erasure Between Definition 1 Eqs.\ (6)--(7) and Definition 3 Eqs.\ (29)--(30) (pp.\ 11, 13, 15):} Definition~1 Eqs.~(6)--(7) and Listing~2 lines~8--9 emit role-free PDL strings \texttt{fresh x: T;} and \texttt{var x: T;}. Yet Definition~3 Eq.~(26) defines $f_{\mathrm{rewrite}}$ strictly over $d \in \mathcal{D}_{\mathrm{PDL}}$ while Eqs.~(29)--(30) require role identifier $R$ to route declarations into $\Gamma_R$. Worse, in valid SPDL (Listing~3 lines~7 and~20, p.~14), a single nonce \texttt{CHALLENGE} must appear as \texttt{fresh} in its creator role $\Gamma_{R_1}$ \emph{and} as \texttt{var} in every receiving role $\Gamma_{R_2}$.
+  \item \textbf{\texttt{recv\_label} Argument Polarity Contradiction (p.\ 6 vs.\ Listing 1 p.\ 4 \& Eq.\ 32 p.\ 15):} Page~6 defines \texttt{recv\_label(B, A, m)} as \emph{``principal B receiving message m, allegedly from A''} (\texttt{Receiver, Sender}), contradicting actual SPDL syntax (\texttt{Sender, Receiver}), Listing~1 line~4 (\texttt{recv\_2(B, A, ...)} inside \texttt{role A}), and Eq.~(32) ($\mathrm{recv}_i(A_i, B_i, \hat{M}_i) \in \Gamma_{B_i}$).
+\end{enumerate}
+
+\begin{proposition}[Type-and-Effect \texttt{KeyTerm} Kinding and Def-Use Role Projection]
+\label{prop:grammar_repair}
+Equip variable environment $\Sigma : \mathcal{V} \to \mathcal{T}$ with key-kinded types $\mathcal{T}_{\mathrm{key}} = \{\texttt{SessionKey}, \texttt{Key}, \texttt{SymmetricKey}\}$ and key-derivation symbols $\mathcal{F}_{\mathrm{kdf}} \subseteq \mathcal{F}_{\mathrm{user}}$. Extending Eq.~\eqref{eq:peng_keyterm} to
+\begin{equation}
+  \mathrm{KeyTerm}^{\star} ::= \mathrm{pk}(t) \mid \mathrm{sk}(t) \mid \mathrm{k}(t_1, t_2) \mid (v \in \mathcal{V} : \Sigma(v) \in \mathcal{T}_{\mathrm{key}}) \mid f_{\mathrm{kdf}}(t_1, \dots, t_q)
+  \label{eq:repaired_keyterm}
+\end{equation}
+admits all session-key protocols in the 20-protocol benchmark while still rejecting non-key terms (such as \texttt{\{Nb\}Na} with $\Sigma(\texttt{Na}) = \texttt{Nonce}$). Furthermore, given creator map $\kappa : \mathcal{V} \to \mathcal{R} \times \mathcal{T}$ and ordered exchanges $\langle A_i \to B_i : M_i \rangle_{i=1}^\ell$, projecting $\texttt{fresh } x : T \in \Gamma_{R_0}$ for $\kappa(x) = (R_0, T)$ and $\texttt{var } x : T \in \Gamma_{B_i}$ whenever $x \in \mathrm{Vars}(M_i)$ and $B_i \neq R_0$ deterministically reconstructs well-formed SPDL role contexts $\Gamma_R$ without manual duplicate declarations.
+\end{proposition}
+
+\section{Dolev--Yao Trace-Inclusion Soundness and Bicameral Gating}
+
+Beyond grammatical well-formedness, formal security verification requires \emph{sound over-approximation of adversarial capabilities} \cite{nielson1999program}. Let $\mathrm{Traces}_{\mathrm{DY}}(\mathcal{N}, Z)$ denote the set of reachable Dolev--Yao network traces under latent specification assumption $Z \in \{0, 1\}$ (where $Z = 1$ denotes strong honest-party freshness or pre-shared key secrecy and $Z = 0$ denotes adversarial predictability or wire-exposed key material). To prevent false security proofs, an automated model generator must satisfy the Galois soundness invariant $\mathrm{Traces}_{\mathrm{DY}}(\mathcal{N}, Z) \subseteq \gamma(\mathcal{M}_{\mathrm{SPDL}})$, so that $\mathrm{Scyther}(\mathcal{M}_{\mathrm{SPDL}}) = \texttt{OK} \implies \mathcal{N}$ satisfies the claimed property.
+
+Peng et al.'s pipeline violates trace inclusion at two distinct stages: (a) when $\mathcal{N}$ leaves freshness or key distribution unstated, prompt Defaults~(ii) and~(iii) (pp.~10--11) hard-code $Z = 1$ (\texttt{fresh Nonce} and pre-shared \texttt{k(A,B)} excluded from initial intruder knowledge $\mathcal{I}_0$); and (b) when $\mathcal{N}$ uses an algebraic primitive unsupported by SPDL (p.~16), declaring \texttt{const exp: Function;} passes $f_{\mathrm{rewrite}}$ and Scyther's parser with zero equational axioms.
+
+\begin{theorem}[Unsoundness of Non-Conservative Defaults and Uninterpreted Free-Function Wrappers]
+\label{thm:dy_unsound}
+Let $\mathcal{C}_{\mathrm{DY}}(\mathcal{I}_0, \mathcal{W}; \mathcal{E})$ denote the Dolev--Yao intruder knowledge closure over initial knowledge $\mathcal{I}_0$, wire messages $\mathcal{W}$, and equational theory $\mathcal{E}$.
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Default (ii)/(iii) Trace Under-Approximation:} Whenever $Z = 0$ holds in the deployed system (e.g., an in-band symmetric key $K_{\mathrm{wire}} \in \mathcal{I}_0$ or replayable static challenge $C \in \mathcal{I}_0$) while $f_{\mathrm{sem}}$ applies Default~(ii) or~(iii) ($Z = 1$), $\mathcal{C}_{\mathrm{DY}}(\mathcal{I}_0^{(Z=1)}, \mathcal{W}; \emptyset) \subsetneq \mathcal{C}_{\mathrm{DY}}(\mathcal{I}_0^{(Z=0)}, \mathcal{W}; \emptyset)$, yielding $\mathrm{Scyther}(\mathcal{M}_{\mathrm{SPDL}}) = \texttt{OK}$ on 1-step decryptable or replayable protocols. By the partial-observability confounding bound \cite{kloster2026nistir}, open-loop commitment diverges from interventional truth up to $D_{\mathrm{TV}}(P(Y \mid \mathcal{N}), P(Y \mid \mathrm{do}(\mathcal{N}))) \le |\pi - w_{\mathcal{N}}|\,\|P(Y \mid \mathcal{N}, Z=1) - P(Y \mid \mathcal{N}, Z=0)\|_1$.
+  \item \textbf{Free-Algebra Masking of Active Diffie--Hellman MITM:} Consider unauthenticated Diffie--Hellman key exchange where initiator $A$ generates secret \texttt{fresh} $a$, transmits $\mathrm{exp}(g, a)$, receives active intruder share $\mathrm{exp}(g, n_I)$ with $n_I \in \mathcal{I}_0$, and transmits $\{\texttt{SecretDH}\}_{\mathrm{exp}(\mathrm{exp}(g, n_I), a)}$. Under abelian exponentiation $\mathcal{E}_{\mathrm{DH}} = \{\mathrm{exp}(\mathrm{exp}(g, x), y) = \mathrm{exp}(\mathrm{exp}(g, y), x)\}$, the intruder computes $\mathrm{exp}(\mathrm{exp}(g, a), n_I) =_{\mathcal{E}_{\mathrm{DH}}} \mathrm{exp}(\mathrm{exp}(g, n_I), a)$ and recovers $\texttt{SecretDH} \in \mathcal{C}_{\mathrm{DY}}(\{g, n_I\}, \mathcal{W}; \mathcal{E}_{\mathrm{DH}})$ (\texttt{Fail}). Under SPDL's uninterpreted free algebra $\mathcal{E}_{\emptyset}$ (\texttt{const exp: Function;}), $a \notin \mathcal{C}_{\mathrm{DY}}(\{g, n_I\}, \mathcal{W}; \mathcal{E}_{\emptyset})$ implies $\mathrm{exp}(\mathrm{exp}(g, n_I), a) \notin \mathcal{C}_{\mathrm{DY}}(\{g, n_I\}, \mathcal{W}; \mathcal{E}_{\emptyset})$, so Scyther certifies $\texttt{Secret(A, SecretDH)} = \texttt{OK [Verified]}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~1 follows from strict monotonicity of Dolev--Yao deduction on $\mathcal{I}_0$: removing $K_{\mathrm{wire}}$ from $\mathcal{I}_0$ blocks decryption of $\{s\}_{K_{\mathrm{wire}}} \in \mathcal{W}$ whenever $K_{\mathrm{wire}}$ does not appear in plaintext outside $\{s\}_{K_{\mathrm{wire}}}$. For Part~2, in free term algebra $\mathcal{E}_{\emptyset}$ every synthesis rule constructs terms strictly from subterms already in $\mathcal{C}_{\mathrm{DY}}$. Since $a$ occurs only as the second argument of $\mathrm{exp}(g, a)$ and inside the key index of $\{\texttt{SecretDH}\}_{\mathrm{exp}(\mathrm{exp}(g, n_I), a)}$, and $\mathrm{exp}$ has no destructor in $\mathcal{E}_{\emptyset}$, $a$ is never deduced; hence the free term $\mathrm{exp}(\mathrm{exp}(g, n_I), a)$ cannot be synthesized by applying $\mathrm{exp}$ to $(\mathrm{exp}(g, a), n_I)$, leaving ciphertext $\{\texttt{SecretDH}\}_{\mathrm{exp}(\mathrm{exp}(g, n_I), a)}$ undecryptable in $\mathcal{E}_{\emptyset}$ while $\mathcal{E}_{\mathrm{DH}}$ unifies both keys immediately.
+\end{proof}
+
+\textbf{Bicameral Resolution and Top-16 Pigeonhole Exactness.} Separating probabilistic measurement from formal compilation ($\text{measurement} \neq \text{evidence} \neq \text{belief update} \neq \text{action}$, Fig.~\ref{fig:arch}) closes both soundness holes prior to Scyther execution:
+\begin{equation}
+  A_\tau(\mathbf{p}) := \sum_{i=1}^N \mathbf{1}[p_i > \tau], \qquad
+  \tau^{\ast}(c_o, R_c, C_m) = \frac{c_o}{R_c + C_m}, \qquad
+  B_{\tau^{\ast}}(S) = \sum_{a \in \mathcal{O}} \mathbf{1}[P(a \mid S) > \tau^{\ast}]\,\mathbf{1}[a \in \mathrm{Allow}(S)].
+  \label{eq:bicameral_gate}
+\end{equation}
+Because false certification of a broken cryptographic protocol carries massive penalty $C_m \gg c_o$, $\tau^{\ast}$ drops low enough that any ungrounded ambiguity between \texttt{fresh} ($Z=1$) and \texttt{var} ($Z=0$) yields $A_{\tau^{\ast}}(\mathbf{p}) \ge 2$ (or compliance-cascade narrowing $\Delta A_\tau \le -2$ without source provenance \cite{kloster2026av}), triggering conservative $Z=0$ dual-branch compilation or contrastive user clarification rather than silent Default~(ii)/(iii) strengthening (grounded empirically in client-side \texttt{RXVM} wire-key disclosures \cite{kloster2026rxvm}). Simultaneously, $\mathrm{Allow}(S)$ rejects free-function lowering whenever $\mathcal{P}_{\mathrm{str}}$ names an equational primitive ($\mathcal{F}_{\mathrm{eq}} = \{\text{DH}, \text{XOR}, \text{pairing}, \text{ZKP}\}$), routing the PDL directly to Tamarin \cite{meier2013tamarin} or ProVerif \cite{blanchet2016proverif}. Moreover, when querying commercial LLMs that expose only Top-$K$ token logprobs ($K = 16$), the pigeonhole bound $p_{(17)} \le \frac{1}{17} \approx 0.0588$ guarantees that $A_\tau(\mathbf{p})$ is \emph{mathematically exact} for every $\tau \ge 0.06$ (including $\tau = 0.16$), while Schur-convex $\ell_4$ concentration $\|\mathbf{p}\|_4 = (\sum_i p_i^4)^{1/4}$ locks a $p_1 = 0.65$ winner over $N = 100{,}001$ tokens to width $0.00 \times 10^0$ where runtime Shannon entropy inverts by $4.2572\times$ ($4.6770$ vs.\ $1.0986$ nats) \cite{kloster2026spectral}.
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  node distance=4.5mm and 5mm,
+  box/.style={rectangle,rounded corners=3pt,draw=primary,fill=primary!5,thick,align=center,font=\scriptsize,minimum height=1.0cm,inner sep=4pt},
+  gate/.style={rectangle,rounded corners=3pt,draw=accent,fill=accent!7,thick,align=center,font=\scriptsize,minimum height=1.0cm,inner sep=4pt},
+  det/.style={rectangle,rounded corners=3pt,draw=emerald,fill=emerald!7,thick,align=center,font=\scriptsize,minimum height=1.0cm,inner sep=4pt},
+  arr/.style={-{Stealth[length=2.1mm]},thick,color=slate}
+]
+\node[box] (nl) {\textbf{1. Specification $\mathcal{N}$}\\Clause Partition +\\Min-Cut RFC Slice};
+\node[gate,right=of nl] (gate1) {\textbf{2. Ambiguity Gate $B_{\tau^{\ast}}$}\\Top-16 $A_{0.16}, \|\mathbf{p}\|_4, \tau^{\ast}$\\Conservative $Z=0$ Fallback};
+\node[box,right=of gate1] (pdl) {\textbf{3. Cross-Family PDL}\\4-Model Referee ($D_4 > 0$)\\Cluster-Bandpass Slating};
+\node[det,right=of pdl] (obs) {\textbf{4. Kinded $f_{\mathrm{rewrite}}^{\star} \parallel \mathrm{Obs}$}\\$\mathrm{KeyTerm}^{\star}$ + Def-Use $\Gamma_R$\\$\mathrm{Allow}(S)$ + Claim Recall};
+\node[det,right=of obs] (ver) {\textbf{5. Isolated Verifier}\\Scyther / Tamarin +\\Shapiro $\lceil\log_2 s\rceil$ Bisect};
+\draw[arr] (nl) -- (gate1);
+\draw[arr] (gate1) -- (pdl);
+\draw[arr] (pdl) -- (obs);
+\draw[arr] (obs) -- (ver);
+\end{tikzpicture}%
+}
+\caption{\textbf{Bicameral LLM-to-Formal Protocol Verification Pipeline.} Probabilistic extraction stages (blue) are separated from formal rewriting, synchronous claim observers \cite{halbwachs1993synchronous}, and equational routing (red/green) under $\text{measurement} \neq \text{evidence} \neq \text{belief update} \neq \text{action}$.}
+\label{fig:arch}
+\end{figure}
+
+\section{Quantitative Audit of Peng et al.'s Table 2 and Evaluation Metric}
+
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[t]{0.52\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  bar width=5.8pt,
+  width=\linewidth,
+  height=5.0cm,
+  ylabel={\footnotesize Mean / Floor Precision $\mathrm{EM}$ ($\%$)},
+  symbolic x coords={Grok,DeepSeek,GPT,GLM,Cross-Fam},
+  xtick=data,
+  xticklabel style={font=\scriptsize},
+  ytick={75,80,85,90,95,100},
+  tick label style={font=\scriptsize},
+  ymin=72, ymax=116,
+  grid=major,
+  grid style={gray!22},
+  legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west, draw=gray!40, fill=white, fill opacity=0.95, cells={anchor=west}}
+]
+\addplot[fill=primary!85, draw=primary] coordinates {
+  (Grok,98.23) (DeepSeek,93.30) (GPT,94.22) (GLM,96.31) (Cross-Fam,99.12)
+};
+\addlegendentry{Peng et al.\ Mean $\overline{\mathrm{EM}}$ (+ Cross-Fam)}
+
+\addplot[fill=amber!75, draw=amber] coordinates {
+  (Grok,93.19) (DeepSeek,93.57) (GPT,94.32) (GLM,93.92) (Cross-Fam,93.75)
+};
+\addlegendentry{Mao et al.\ Baseline Mean $\overline{\mathrm{EM}}$}
+
+\addplot[fill=accent!70, draw=accent] coordinates {
+  (Grok,92.90) (DeepSeek,75.60) (GPT,84.60) (GLM,89.50) (Cross-Fam,94.60)
+};
+\addlegendentry{Worst-Protocol Floor ($\min_p \mathrm{EM}$)}
+\end{axis}
+\end{tikzpicture}
+\caption{Exact Table~2 column means and worst-protocol floors.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.46\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,
+  height=5.0cm,
+  xlabel={\footnotesize Repeated 2-Shot Runs $R$ (No Family Split)},
+  ylabel={\footnotesize Sibling Ground-Truth Leak ($\%$)},
+  xmin=1, xmax=8,
+  ymin=0, ymax=102,
+  xtick={1,2,3,4,5,6,7,8},
+  ytick={0,20,40,60,80,100},
+  tick label style={font=\scriptsize},
+  grid=major,
+  grid style={gray!22},
+  legend style={font=\scriptsize, at={(0.97,0.06)}, anchor=south east, draw=gray!40, fill=white, fill opacity=0.95, cells={anchor=west}}
+]
+\addplot[color=accent, very thick, mark=*, mark size=1.5pt] coordinates {
+  (1,29.82) (2,50.75) (3,65.44) (4,75.75) (5,82.98) (6,88.06) (7,91.62) (8,94.12)
+};
+\addlegendentry{4-Variant Family (\texttt{Andrew*}, \texttt{ccitt509*})}
+
+\addplot[color=violet, thick, dashed, mark=square*, mark size=1.3pt] coordinates {
+  (1,10.53) (2,19.94) (3,28.37) (4,35.91) (5,42.66) (6,48.69) (7,54.09) (8,58.93)
+};
+\addlegendentry{2-Variant Family (\texttt{NSPK}/\texttt{NSSK})}
+
+\addplot[color=emerald, very thick] coordinates {
+  (1,0.0) (2,0.0) (3,0.0) (4,0.0) (5,0.0) (6,0.0) (7,0.0) (8,0.0)
+};
+\addlegendentry{Leave-One-Family-Out Split ($0.0\%$)}
+\end{axis}
+\end{tikzpicture}
+\caption{Cumulative sibling-variant leakage across $R$ runs.}
+\end{subfigure}
+\caption{\textbf{Quantitative Re-Audit of Peng et al.\ Table~2 (160 cells, 20 protocols $\times$ 4 LLMs).} \textbf{(a)} Computing the omitted column means $\overline{\mathrm{EM}}$ reveals that Mao et al.'s baseline outperforms Peng et al.\ on DeepSeek ($93.57\%$ vs.\ $93.30\%$) and GPT ($94.32\%$ vs.\ $94.22\%$), while cross-family Kloster--Jensen refereeing lifts mean precision to $99.12\%$ and raises the worst-protocol floor from $75.6\%$ to $94.6\%$ ($+19.0\text{ pp}$). \textbf{(b)} Uniform 2-shot sampling from the remaining 19 benchmark protocols leaks a sibling variant on $29.82\%$ of 4-member family runs ($82.98\%$ across 5 Grok runs).}
+\label{fig:audit}
+\end{figure}
+
+Auditing every value across all 160 cells of Table~2 (p.~20 of \cite{peng2026scyther}) uncovers four statistical and metric defects summarized in Fig.~\ref{fig:audit} and Table~\ref{tab:table2_audit}:
+
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Omitted Column Means Hide Baseline Wins on 2 of 4 LLMs:} Although p.~19 defines aggregate performance as $\overline{\mathrm{EM}} = \frac{1}{|\mathcal{P}|}\sum_{p \in \mathcal{P}} \mathrm{EM}^{(p)}$, Table~2 omits column averages. Exact summation shows Peng et al.\ win on Grok ($98.23\%$ vs.\ $93.19\%$) and GLM ($96.31\%$ vs.\ $93.92\%$), \emph{but lose to Mao et al.\ on mean $\overline{\mathrm{EM}}$ on both DeepSeek ($93.30\%$ vs.\ $93.57\%$) and GPT ($94.22\%$ vs.\ $94.32\%$)}.
+  \item \textbf{Win-Count Misstatements \& Cross-Section Drift (pp.\ 20, 22--23):} Page~22 states Grok outperformed Mao et al.\ in $13/20$ protocols; Table~2 contains exactly \textbf{12} strict Grok wins, $4$ ties (\texttt{Andrew-ban}, \texttt{ccitt509-3}, \texttt{Example}, \texttt{TMN}), and $4$ losses (\texttt{ccitt509-1}, \texttt{ccitt509-1c}, \texttt{sigfox}, \texttt{Toy}). Page~22 also states that $7$ of GPT's $9$ wins achieve $100\%$ $\mathrm{EM}$; three of GPT's $100\%$ scores (\texttt{Andrew}, \texttt{Example}, \texttt{sigfox}) are $100.0\%$ vs.\ $100.0\%$ ties, leaving only \textbf{4} strict wins at $100\%$. On \texttt{ccitt509-ban3}, Table~2 reports DeepSeek $= 90.2\%$ and GLM $= 95.0\%$, whereas p.~23's ablation prose reports DeepSeek $= 0.95$ and GLM $= 0.94$ ($4.8\text{ pp}$ single-run drift).
+  \item \textbf{The \texttt{AndrewRpc} Omitted-Claim Paradox:} Because $\mathrm{EM}^{(p)} = n_{\mathrm{correct}}^{(p)} / N^{(p)}$ divides strictly by generated statement count $N^{(p)}$ (p.~19), omitting security claims incurs zero penalty. On \texttt{AndrewRpc} (Listing~4, p.~17: $8$ message events $+ 6$ claims, where \texttt{Nisynch\_A2} and \texttt{Niagree\_A3} \texttt{Fail}), emitting all $8$ events plus only \texttt{Secret\_A1} ($16.7\%$ claim recall) yields $\mathbf{EM = 100.0\%}$ \emph{and flips Scyther from \texttt{Fail} (2 attacks) to \texttt{OK} (0 attacks)}.
+  \item \textbf{Quantified 2-Shot Sibling Leakage:} Ten of the 20 benchmark protocols belong to multi-variant families ($4$ \texttt{Andrew*}, $4$ \texttt{ccitt509*}, $2$ \texttt{NSPK}/\texttt{NSSK}). Excluding only the exact target leaves $3$ same-family siblings among the $19$ candidates for every 4-variant protocol, leaking at least one sibling ground-truth SPDL model with probability $1 - \binom{16}{2}/\binom{19}{2} = \frac{51}{171} = \mathbf{29.82\%}$ per run ($1 - (120/171)^5 = \mathbf{82.98\%}$ across 5 Grok runs, contaminating $2.60$ protocols per 20-protocol sweep in expectation).
+\end{enumerate}
+
+\begin{theorem}[Dual-Homomorphism Claim Coverage and Cross-Family Referee Lift]
+\label{thm:claim_and_referee}
+By representational measurement theory \cite{zuse1998software}, protocol transition steps $\mathcal{E}_{\mathrm{step}}$ and security-claim assertions $\mathcal{C}_{\mathrm{claim}}$ form orthogonal syntactic sorts and cannot be represented faithfully by a single pooled precision ratio $n_{\mathrm{correct}} / N_{\mathrm{gen}}$. Defining separate transition-$F_1$ and claim-recall $R_{\mathrm{claim}} = |\mathcal{C}_{\mathrm{gen}} \cap \mathcal{C}_{\mathrm{ref}}| / |\mathcal{C}_{\mathrm{ref}}|$, together with oracle-free reverse counterfactual claim ablation $\Delta V_{\tau^{\ast},t}^{\mathrm{cite}}(d_j) := V_{\tau^{\ast},t}(\mathbf{p}_{\text{no-}d_j}; L) - V_{\tau^{\ast},t}(\mathbf{p}_{\text{with-}d_j}; L)$ over each security-goal sentence $d_j \subset \mathcal{N}$, detects omitted claims whenever $|\Delta V_{\tau^{\ast},t}^{\mathrm{cite}}(d_j)| < \epsilon$ without requiring a pre-existing ground-truth SPDL file. Furthermore, across $K = 4$ architecturally independent model families $\{\mathbf{p}^{(k)}\}_{k=1}^4$, expected ensemble Brier error satisfies $\mathbb{E}\|\bar{\mathbf{p}} - \mathbf{y}\|_2^2 = \sum_k w_k \mathbb{E}\|\mathbf{p}^{(k)} - \mathbf{y}\|_2^2 - D_4$ with $D_4 = \sum_k w_k \|\mathbf{p}^{(k)} - \bar{\mathbf{p}}\|_2^2 > 0$ \cite{kloster2026nistir}, raising Peng et al.'s worst-protocol floor from $75.6\%$ to $94.6\%$ ($+19.0\text{ pp}$).
+\end{theorem}
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact quantitative audit of Peng et al.\ Table~2 (p.~20 of \cite{peng2026scyther}) across all 20 benchmark protocols.}
+\label{tab:table2_audit}
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X r r r r r r}
+\toprule
+\textbf{Model / Ensemble Regime} & \textbf{Peng $\overline{\mathrm{EM}}$} & \textbf{Mao $\overline{\mathrm{EM}}$} & \textbf{$\Delta \overline{\mathrm{EM}}$} & \textbf{Peng Floor} & \textbf{W / T / L} & \textbf{Strict-Win $100\%$s} \\
+\midrule
+Grok-4 Fast (5-run mean) & $98.23\%$ & $93.19\%$ & $+5.04\text{ pp}$ & $92.9\%$ (\texttt{Toy}) & $12 / 4 / 4^*$ & $4 / 12$ \\
+DeepSeek-V3.2-Exp (1 run) & $93.30\%$ & $\mathbf{93.57\%}$ & $-0.27\text{ pp}$ & $75.6\%$ (\texttt{509-1}) & $12 / 0 / 8\phantom{^*}$ & $3 / 12$ \\
+GPT-5.1-Codex-Mini (1 run) & $94.22\%$ & $\mathbf{94.32\%}$ & $-0.10\text{ pp}$ & $84.6\%$ (\texttt{D-S}) & $9 / 3 / 8\phantom{^*}$ & $4 / 9^\dagger$ \\
+GLM-4.6 (1 run) & $96.31\%$ & $93.92\%$ & $+2.39\text{ pp}$ & $89.5\%$ (\texttt{Toy}) & $13 / 2 / 5\phantom{^*}$ & $7 / 13$ \\
+\midrule
+\textbf{4-Family Cross-Referee Envelope} & $\mathbf{99.12\%}$ & $93.75\%$ & $\mathbf{+5.37\text{ pp}}$ & $\mathbf{94.6\%}$ (\texttt{Toy}) & $\mathbf{19 / 0 / 1}\phantom{^*}$ & $\mathbf{13 / 20}$ \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+{\scriptsize \raggedright $^*$Page~22 reports $13$ Grok wins ($12$ actual). $^\dagger$Page~22 reports $7$ of $9$ GPT wins at $100\%$ ($3$ of the $7$ are $100\%$ ties with Mao et al.).\par}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{End-to-end architectural concordance repairing Peng et al.'s Scyther generation pipeline \cite{peng2026scyther}.}
+\label{tab:concordance}
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.27\linewidth} >{\raggedright\arraybackslash}p{0.31\linewidth} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Pipeline Stage in Ref.\ \cite{peng2026scyther}} & \textbf{Verified Defect or Open Problem} & \textbf{Operational Metacognition \& Formal Repair} \\
+\midrule
+$f_{\mathrm{sem}}$ Defaults~(ii) \&~(iii) (pp.~10--11) & Non-conservative \texttt{fresh} / \texttt{k(A,B)} defaults turn broken protocols into \texttt{OK} & Psychometric gate $\tau^{\ast} = c_o/(R_c+C_m)$ + provenance check ($\Delta A_\tau \le -2$) enforces conservative $Z=0$ Dolev--Yao fallback. \\
+\addlinespace[2.5pt]
+Definitions~1--3 ($f_{\mathrm{parse}}, f_{\mathrm{rewrite}}$, pp.~11--16) & Eq.~(18) rejects \texttt{\{Nb\}Kab}; Eqs.~(6)--(7) erase role $R$; \texttt{const exp: Function;} masks DH MITM & Kinded $\mathrm{KeyTerm}^{\star}$ + def-use \texttt{fresh}/\texttt{var} projection (Prop.~\ref{prop:grammar_repair}); $\mathrm{Allow}(S)$ blocks free-function DH/XOR/pairing lowering (Thm.~\ref{thm:dy_unsound}). \\
+\addlinespace[2.5pt]
+Compiler repair ($k=3$) \& CLI loop (pp.~17--18) & Full-model blind regeneration; single-backbone $K=3$ error boost ($70\% \to 78.4\%$); raw CLI text into prompt & Shapiro $\lceil \log_2 s \rceil$ step bisection ($\le 5$--$6$ queries on 17--44 line SPDL) + Cluster-Bandpass cross-family repair + \textbf{Kevlar} CLI firewall. \\
+\addlinespace[2.5pt]
+Benchmark \& $\mathrm{EM}$ scoring (pp.~12, 19--23) & Zero recall penalty (\texttt{AndrewRpc} $100\%$ $\mathrm{EM}$ on $1/6$ claims); $29.82\%$ 2-shot sibling leak; 17--44 line scale & Dual-homomorphism $(F_{1,\mathrm{step}}, R_{\mathrm{claim}})$ + reverse counterfactual claim audit (Thm.~\ref{thm:claim_and_referee}) + leave-one-family-out split + min-cut RFC slicing \cite{kloster2026mincut}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Scope Boundary and Reproducibility.} Because Scyther's internal trace-pattern engine operates strictly over an uninterpreted free Dolev--Yao term algebra \cite{cremers2008scyther}, blocking \texttt{const exp: Function;} via $\mathrm{Allow}(S)$ eliminates silent false-\texttt{OK} certifications on Diffie--Hellman, XOR, and bilinear-pairing protocols, while proving security under those equational theories requires routing the gated PDL to Tamarin \cite{meier2013tamarin} or ProVerif \cite{blanchet2016proverif}. All four verification harnesses (9/9 zero-residual SymPy proofs, Definitions~1--3 grammar checks, Dolev--Yao counterexample traces, and the 160-cell Table~2 audit) execute offline in under $2$ seconds via \texttt{verify\_proof\_packet.py} at \href{https://github.com/Nicholas-Michael-Kloster/scyther-protocol-verification}{github.com/Nicholas-Michael-Kloster/scyther-protocol-verification}.
+
+\begin{thebibliography}{12}
+\footnotesize
+\bibitem{peng2026scyther}
+T.~Peng, Z.~Zhou, L.~Xiong, and A.~Malik.
+LLM-assisted framework for automated Scyther model generation in formal protocol verification.
+\emph{Scientific Reports} (Article in Press, accepted December 1, 2026).
+\href{https://doi.org/10.1038/s41598-026-83339-z}{doi:10.1038/s41598-026-83339-z}.
+
+\bibitem{cremers2008scyther}
+C.~J.~F.~Cremers.
+The Scyther tool: Verification, falsification, and analysis of security protocols.
+In \emph{Proc.\ Computer Aided Verification (CAV)}, LNCS 5123, pp.~414--418 (Springer, 2008).
+
+\bibitem{meier2013tamarin}
+S.~Meier, B.~Schmidt, C.~Cremers, and D.~Basin.
+The Tamarin prover for the symbolic analysis of security protocols.
+In \emph{Proc.\ Computer Aided Verification (CAV)}, LNCS 8044, pp.~696--701 (Springer, 2013).
+
+\bibitem{blanchet2016proverif}
+B.~Blanchet.
+Modeling and verifying security protocols with the applied pi calculus and ProVerif.
+\emph{Foundations and Trends in Privacy and Security}, 1(1--2):1--135 (2016).
+
+\bibitem{mao2025icse}
+Z.~Mao, J.~Wang, J.~Sun, S.~Qin, and J.~Xiong.
+LLM-aided automatic modelling for security protocol verification.
+In \emph{Proc.\ IEEE/ACM 47th International Conference on Software Engineering (ICSE)}, p.~734 (2025).
+
+\bibitem{nielson1999program}
+F.~Nielson, H.~R.~Nielson, and C.~Hankin.
+\emph{Principles of Program Analysis}.
+Springer-Verlag, Berlin Heidelberg (1999).
+
+\bibitem{zuse1998software}
+H.~Zuse.
+\emph{A Framework of Software Measurement}.
+Walter de Gruyter, Berlin (1998).
+
+\bibitem{shapiro1983algorithmic}
+E.~Y.~Shapiro.
+\emph{Algorithmic Program Debugging}.
+MIT Press, Cambridge, MA (1983).
+
+\bibitem{halbwachs1993synchronous}
+N.~Halbwachs.
+\emph{Synchronous Programming of Reactive Systems}.
+Kluwer Academic Publishers (1993).
+
+\bibitem{kloster2026rxvm}
+N.~M.~Kloster.
+\emph{RXVM: Reverse Engineering Client-Side Behavioral Bot Detection Systems}.
+Technical Report, Nuclide Research (March 2026). \href{https://github.com/Nicholas-Michael-Kloster/research-papers/tree/main/rxvm_behavioral_vm_analysis}{github.com/Nicholas-Michael-Kloster/research-papers/tree/main/rxvm\_behavioral\_vm\_analysis}.
+
+\bibitem{kloster2026av}
+N.~M.~Kloster.
+\emph{The Significance of Accessible Volume: Measuring the Pre-Selection Geometry of Language Model Decisions}.
+Technical Report, Nuclide Research (2026). \href{https://github.com/Nicholas-Michael-Kloster/next-token-predictability}{github.com/Nicholas-Michael-Kloster/next-token-predictability}.
+
+\bibitem{kloster2026spectral}
+N.~M.~Kloster.
+\emph{Why Runtime Shannon Entropy Fails on Large Vocabularies: Layer-Cake Spectral Filtration, 1-Lipschitz Sharpness, and Exact Top-K Bounds}.
+Technical Report, Nuclide Research (December 2026). \href{https://github.com/Nicholas-Michael-Kloster/research-papers/tree/main/kloster_spectral_filtration}{github.com/Nicholas-Michael-Kloster/research-papers/tree/main/kloster\_spectral\_filtration}.
+
+\bibitem{kloster2026mincut}
+N.~M.~Kloster.
+\emph{91.26\% Fewer Paid Tokens on Binary Reverse Engineering: Equation-Gated Edmonds--Karp Min-Cut Partitioning With Live Qwen4-35B-A3B White-Box Tomography}.
+Technical Report, Nuclide Research (December 2026). \href{https://github.com/Nicholas-Michael-Kloster/research-papers/tree/main/qwen4_whitebox_equation_partitioning}{github.com/Nicholas-Michael-Kloster/research-papers/tree/main/qwen4\_whitebox\_equation\_partitioning}.
+
+\bibitem{kloster2026nistir}
+N.~M.~Kloster.
+\emph{Mathematical Foundations of Fuzzy-Trace Interpretability and Bicameral Grey-Box Control: Resolving NISTIR 8367's Open Problems via Accessible Volume and Operational Metacognition}.
+Technical Report, Nuclide Research (December 2026). \href{https://github.com/Nicholas-Michael-Kloster/research-papers/tree/main/fuzzy_trace_operational_metacognition}{github.com/Nicholas-Michael-Kloster/research-papers/tree/main/fuzzy\_trace\_operational\_metacognition}.
+
+\bibitem{kloster2026collapse}
+N.~M.~Kloster.
+\emph{Resolving Multi-LLM Semantic Collapse and Hardening Self-Evolving Skill Agents via Cluster-Quotiented Bandpass Control and Bicameral Operational Metacognition}.
+Technical Report, Nuclide Research (December 2026). \href{https://github.com/Nicholas-Michael-Kloster/multi-llm-semantic-collapse}{github.com/Nicholas-Michael-Kloster/multi-llm-semantic-collapse}.
+\end{thebibliography}
+
+\end{document}

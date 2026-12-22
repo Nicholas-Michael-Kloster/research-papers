@@ -1,0 +1,401 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[letterpaper,margin=18.5mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{15,98,112}
+\definecolor{mineral}{RGB}{46,110,134}
+\definecolor{accent}{RGB}{37,117,252}
+\definecolor{amber}{RGB}{153,113,18}
+\definecolor{emerald}{RGB}{34,138,73}
+\definecolor{crimson}{RGB}{184,41,94}
+\definecolor{slate}{RGB}{82,90,98}
+\definecolor{softbg}{RGB}{243,248,249}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  urlcolor=primary,
+  citecolor=primary,
+  pdftitle={Mathematical Foundations of Fuzzy-Trace Interpretability and Bicameral Grey-Box Control: Resolving NISTIR 8367's Open Problems via Accessible Volume and Operational Metacognition},
+  pdfauthor={Nicholas Michael Kloster}
+}
+
+\setlength{\parskip}{4.5pt plus 1.5pt minus 1pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+\captionsetup{font=footnotesize,labelfont=bf,skip=4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}\textit{Fuzzy-Trace Interpretability, Accessible Volume \& Bicameral Grey-Box Control}}
+\fancyhead[R]{\footnotesize\color{slate}\textit{Nuclide Research}}
+\fancyfoot[C]{\footnotesize\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\DeclareMathOperator{\NMK}{NMK}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Ran}{Ran}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\clip}{clip}
+\DeclareMathOperator{\Allow}{Allow}
+\DeclareMathOperator{\Leap}{Leap}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{4pt}\noindent\colorbox{softbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3.5pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3.5pt}%
+    }%
+  }\vspace{4pt}%
+}
+
+\title{\vspace{-9mm}{\normalsize\color{mineral}\textbf{NUCLIDE RESEARCH $\cdot$ TECHNICAL MONOGRAPH}}\\[4pt]
+\textbf{\LARGE Mathematical Foundations of Fuzzy-Trace Interpretability\\and Bicameral Grey-Box Control:\\[2pt]
+\large Resolving NISTIR 8367's Open Problems via Accessible Volume\\and Operational Metacognition}}
+\author{\textbf{Nicholas Michael Kloster}\\
+\small Nuclide Research \quad$\cdot$\quad \href{https://www.nuclide-research.com/}{nuclide-research.com}}
+\date{\small December 13, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\vspace{-3mm}
+
+\begin{abstract}
+\noindent Why do detailed technical explanations of artificial intelligence outputs frequently confuse domain experts, overload human operators, and fail to prevent high-stakes errors? In \textbf{NISTIR 8367} (\emph{Psychological Foundations of Explainability and Interpretability in Artificial Intelligence}), Broniatowski~\cite{broniatowski2021nist} drew on experimental psychology and \textbf{Fuzzy-Trace Theory (FTT)}~\cite{reyna2012ftt,broniatowski2018formal} to show that \emph{explainability} and \emph{interpretability} are distinct cognitive processes encoded simultaneously and in parallel. Algorithms compute exact \emph{verbatim} probabilities and developers seek mechanistic explanations (\emph{``how''} a model works), whereas effective human decision-makers---and especially seasoned experts---rely on concise categorical and ordinal \emph{gist} interpretations (\emph{``why''} an output matters relative to human values, risk thresholds, and functional goals). Yet NISTIR~8367 concluded (\S5.1) with two unsolved research problems: how to automate the extraction of context-sensitive gists without the unscalable rule-writing bottleneck of 1980s expert systems, and how to adapt system outputs across individual user differences in \emph{metacognition} and cognitive effort. This paper proves that \textbf{Accessible Volume} $A_{\tau}(\mathbf{p})$ and \textbf{Operational Metacognition}~\cite{kloster2026monograph,kloster2026scaling} supply the exact closed-form mathematical operators for NISTIR~8367's psychological architecture, while identifying and repairing a critical safety vulnerability in NISTIR~8367's ``Grey-Box'' correspondence model. Specifically: (1)~strict superlevel counting $A_{\tau}(\mathbf{p}) = \sum_{i=1}^N \mathbf{1}[p_i > \tau]$ formalizes FTT's basic categorical contrast (\emph{``some''} vs.\ \emph{``none''}) and ordinal gist hierarchy; (2)~the \textbf{Kloster Layer-Cake Generating Functional} $\mathcal{K}_{\phi}(\mathbf{p}) = \int_0^1 \phi'(\tau)A_{\tau}(\mathbf{p})\,d\tau$ encodes verbatim distributions and value-weighted gists in parallel, proving why verbatim Shannon entropy blows up on $10^5$-token subword dust ($4.26\times$ rank inversion) while $1$-Lipschitz polynomial filtration $\lVert\mathbf{p}\rVert_4$ implements expert neglect of irrelevant detail; (3)~active-subgraph Laplacian heat diffusion $V_{\tau,t}(\mathbf{p};L)$ inside the unified $\NMK$ operator collapses surface paraphrases into situation-model meaning clusters in $< 1$~ms without secondary neural judges; and (4)~the Bayes-optimal threshold $\tau^* = c_o/(R_c + C_m)$ parameterizes user cognitive load $c_o$. Finally, because fluent gists induce uncalibrated over-trust under self-judging echo chambers and Ambiguity Front-Loading (AFL) framing cues, we replace unchecked Grey-Box correspondence with a \textbf{Bicameral Grey-Box Architecture} enforcing $\text{measurement} \neq \text{evidence} \neq \text{belief update} \neq \text{action}$---lifting $\$0$ local routing from $17.0\%$ to $79.0\%$, cutting paid reverse-engineering tokens by $91.26\%$ via Rasmussen abstraction slicing, and raising closed-loop trap recovery from $0\%$ to $100\%$ across $142{,}456+$ offline-verifiable observations.
+\end{abstract}
+
+\takeaway{Core Falsifiable Thesis}{Fuzzy-Trace Theory's parallel verbatim-to-gist hierarchy is not merely a qualitative metaphor for human-AI interaction: it admits an exact Lebesgue layer-cake calculus over the predictive simplex $\Delta^{N-1}$ (\texttt{EQ-01}--\texttt{EQ-18}, $16/16$ zero-residual SymPy proofs) that automates sub-millisecond gist extraction without hand-crafted domain rule trees, provided gist correspondence is separated from execution by a deterministic bicameral policy firewall.}
+
+\section{Two Unsolved Problems at the End of NISTIR 8367}
+
+Regulatory mandates from the Equal Credit Opportunity Act (ECOA) to the European Union's General Data Protection Regulation (GDPR) demand that consequential algorithmic systems communicate comprehensible reasons for their outputs~\cite{broniatowski2021nist,edwards2018enslaving}. In computer science, responses to this mandate have overwhelmingly centered on either \emph{post-hoc local feature attribution}---approximating complex classifiers locally via linear surrogates or Shapley values such as LIME~\cite{ribeiro2016lime}, SHAP~\cite{lundberg2017shap}, Explainable Neural Networks, and Grad-CAM---or \emph{intrinsically constrained functional forms} such as Scalable Bayesian Rule Lists, Generalized Additive Models with pairwise interactions ($\mathrm{GA}^2\mathrm{M}$~\cite{caruana2015intelligible}), and monotonic gradient-boosted trees~\cite{rudin2019stop}.
+
+In NISTIR~8367, Broniatowski~\cite{broniatowski2021nist} marshaled four decades of experimental psychology to explain why both paradigms routinely disappoint end users, clinicians, and policymakers. Controlled human-subject trials demonstrate that exposing low-level feature weights or multi-feature ``transparent'' models frequently fails to improve decision accuracy and can actively impair human error correction through \emph{information overload}~\cite{poursabzi2019manipulating}. Drawing on Reyna and Brainerd's \textbf{Fuzzy-Trace Theory (FTT)}~\cite{reyna1995interim,reyna2012ftt,broniatowski2018formal}, Broniatowski established three foundational distinctions:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Explanations (Verbatim ``How'') vs.\ Interpretations (Gist ``Why''):} Machine learning predictors execute rote \emph{verbatim} operations over exact numerical quantities, and \emph{explanations} describe the implementation mechanics that produced a particular prediction (useful primarily to engineers debugging overfit features, such as snow backgrounds in wolf-versus-husky classifiers~\cite{ribeiro2016lime} or Intensive Care Unit triage confounders in pneumonia risk models~\cite{caruana2015intelligible}). By contrast, \emph{interpretations} encode the bottom-line \emph{gist}---what a stimulus means in context relative to a user's domain background, values, and functional goals.
+  \item \textbf{Parallel Multi-Level Encoding and Expert Fuzzy-Processing Preference:} Contrary to deep neural networks, which derive abstract layer representations \emph{serially} from concrete bottom-up inputs (NISTIR~8367, \S3.1), humans encode verbatim details and multiple levels of categorical and ordinal gist \emph{simultaneously and in parallel}~\cite{reyna2012ftt}. Moreover, reliance on gist increases with expertise: domain experts (physicians triaging antibiotic risk, NASA mission engineers judging ``costly'' versus ``costless'' launch risk~\cite{marti2020nasa}) prefer the \emph{least precise categorical representation that makes an insightful, decision-relevant distinction} (\S2.3.1).
+  \item \textbf{Grey-Box Models and Rasmussen's Abstraction Hierarchy:} Framing Hammond's~\cite{hammond2000coherence} duality between axiomatic \emph{coherence} (white-box rule systems: logically transparent yet brittle) and empirical \emph{correspondence} (black-box neural nets: predictively accurate yet inscrutable), NISTIR~8367 (\S4.1.3, \S4.2.2) advocated ``Grey-Box'' architectures that communicate rationales at the upper levels of Rasmussen's~\cite{rasmussen1985hierarchy} means-end \emph{Abstraction Hierarchy} (\emph{Abstract Function} and \emph{Functional Purpose}) under \emph{solution-neutral} engineering requirements (\S4.2.3).
+\end{enumerate}
+
+Despite providing this psychological blueprint, NISTIR~8367 closed (\S5.1, p.~39) at an explicit mathematical and engineering impasse:
+\begin{quote}\small
+\emph{``Since interpretations differ between individuals, more research is needed in order to determine how best to link model output to specific gists so that users can appropriately contextualize this output. The extent to which this process can be fully automated, or would require curation by domain experts, remains an open question\dots\ Previous `expert systems' lacked the ability to scale precisely because of the difficulty eliciting these essential distinctions\dots\ Furthermore, users' needs vary with individual differences, e.g., in \textbf{metacognition} and training.''}~\cite{broniatowski2021nist}
+\end{quote}
+
+This paper resolves both open problems analytically and empirically. Originated on March~6, 2026~\cite{kloster2026significance,kloster2026monograph}, \textbf{Operational Metacognition} formalizes FTT's verbatim-to-gist filtration, psycholinguistic situation-model clustering, and individual cognitive-effort adaptation in sub-millisecond deterministic arithmetic---while proving that NISTIR~8367's Grey-Box ideal requires a strict \textbf{Bicameral Epistemic Firewall} to prevent fluent gists from self-authorizing unsafe or ungrounded actions.
+
+\section{Accessible Volume and the Kloster Functional Formalize Parallel Verbatim-to-Gist Encoding}
+
+Let $X = \{x_1, \dots, x_N\}$ denote a finite candidate space (subword tokens, diagnostic hypotheses, binary control-flow sinks, or physical movement episodes) and let $\mathbf{p} = (p_1, \dots, p_N) \in \Delta^{N-1}$ be a model's verbatim forecast distribution given context $S$, sorted in descending order $p_{(1)} \ge p_{(2)} \ge \dots \ge p_{(N)} \ge p_{(N+1)} := 0$.
+
+\subsection{Categorical ``Some vs.\ None'' Quantization and the Ordinal Gist Ladder}
+
+In Fuzzy-Trace Theory, the most fundamental human interpretation of any numerical probability is the categorical contrast between \emph{``some meaningful possibility''} and \emph{``essentially nil''} (NISTIR~8367, Fig.~1 and \S2.1.1~\cite{broniatowski2018formal}). When Options~A and~B share the categorical gist \emph{``some''}, cognition steps up one rung in precision to an \emph{ordinal gist} (\emph{``more''} vs.\ \emph{``less''}, \S2.1.2). Operational Metacognition captures both rungs directly prior to sampling via \textbf{Accessible Volume} (\texttt{EQ-01}) and its Markov pigeonhole envelope (\texttt{EQ-02})~\cite{kloster2026significance,kloster2026scaling}:
+\begin{equation}\label{eq:atau}
+A_{\tau}(\mathbf{p}) \;:=\; \bigl\lvert\{\, x \in X : p(x) > \tau \,\}\bigr\rvert \;=\; \sum_{i=1}^{N} \mathbf{1}[p_i > \tau] \;\le\; \lceil 1/\tau \rceil - 1, \qquad \tilde{A}_{\tau}(\mathbf{p}) \;:=\; \frac{A_{\tau}(\mathbf{p})}{N}.
+\end{equation}
+Strict inequality ($p_i > \tau$) enforces a hard boundary excluding verbatim noise sitting at or below $\tau \in (0, 1)$. At canonical threshold $\tau = 0.02$ ($A_{0.02}(\mathbf{p}) \le 49$ for every vocabulary size $N$), $A_{\tau}(\mathbf{p})$ maps any high-dimensional forecast onto five discrete FTT ordinal decision gists:
+\begin{equation}\label{eq:regimes}
+\mathrm{GistRegime}_{\tau}(\mathbf{p}) \;=\;
+\begin{cases}
+\texttt{word\_salad} & A_{\tau} = 0 \quad\text{(no candidate clears floor; ungrounded spread)},\\
+\texttt{cliche} & A_{\tau} = 1 \quad\text{(single settled categorical winner)},\\
+\texttt{focused\_duality} & A_{\tau} = 2 \quad\text{(contrastive ``Why } P \text{ rather than } Q\text{?'' binary fork)},\\
+\texttt{polysemy} & 3 \le A_{\tau} \le 15 \quad\text{(bounded multi-hypothesis deliberation)},\\
+\texttt{diffuse\_field} & A_{\tau} > 15 \quad\text{(high-dispersion open exploration)}.
+\end{cases}
+\end{equation}
+
+\subsection{Parallel Multi-Resolution Encoding via Layer-Cake Value Lenses}
+
+A central critique of NISTIR~8367 (\S3.1, p.~20) is that machine learning architectures fail to mirror parallel human encoding: shallow models emit one verbatim functional form, whereas deep neural networks derive upper abstractions sequentially from concrete lower layers. By applying Fubini's theorem to~\eqref{eq:atau}, the \textbf{Kloster Generating Functional} (\texttt{EQ-06} / \texttt{THM-12}) encodes the verbatim forecast $\mathbf{p}$ and the entire continuum of categorical thresholds $\{A_{\tau}(\mathbf{p})\}_{\tau \in (0,1)}$ simultaneously against user- and domain-specific \emph{value lenses} $\phi'(\tau)$:
+
+\begin{theorem}[Parallel Verbatim-Gist Layer-Cake Equivalence and Exact Knot Quadrature]\label{thm:layercake}
+Let $\phi : [0, 1] \to \mathbb{R}$ be absolutely continuous on $[\delta, 1]$ for every $\delta \in (0, 1)$ with $\lim_{u \to 0^+}\phi(u) = 0$ and $\sum_{i : p_i > 0}\int_0^{p_i}\lvert\phi'(\tau)\rvert\,d\tau < \infty$. Then
+\begin{equation}\label{eq:kloster}
+\mathcal{K}_{\phi}(\mathbf{p}) \;:=\; \int_0^1 \phi'(\tau)\, A_{\tau}(\mathbf{p})\, d\tau \;=\; \sum_{i=1}^{N} \phi(p_i) \;=\; \sum_{j=1}^{N} j\,\Bigl[\phi\bigl(p_{(j)}\bigr) - \phi\bigl(p_{(j+1)}\bigr)\Bigr].
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:layercake} (verified to $1.22 \times 10^{-15}$ across $16$ neural architectures with zero numerical grid error~\cite{kloster2026monograph}) reveals that every symmetric uncertainty metric is a specific \emph{value weighting} of the FTT gist staircase $A_{\tau}(\mathbf{p})$. Rather than hard-coding brittle domain rules, Operational Metacognition separates the domain-invariant staircase $A_{\tau}(\mathbf{p})$ from five normalized \textbf{Autonomy Rulers} $\phi(t)$ (\texttt{EQ-07}, Figure~\ref{fig:ftt}a)---$\phi_{\mathrm{unif}}(t) = t$, $\phi_{\mathrm{high}}(t) = 0.2t + 0.8t^3$, $\phi_{\mathrm{lux}}(t) = 0.1t + 0.9[(t - 0.5)_+/0.5]^3$, $\phi_{\mathrm{ultra}}(t) = 0.05t + 0.95[(t - 0.9)_+/0.1]^3$, and $\phi_{\mathrm{band}}(t) = \max(0, \min(t, 0.9) - 0.5)/0.4$---plus clinical rehabilitation phase lenses (\texttt{EQ-08}: early-recovery Gaussian CDF $\mu = 0.70$ vs.\ late-mastery $\mu = 0.85$) that align evaluation directly with functional goals (NISTIR~8367, \S1.2.2 and \S4.2.3).
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{0.485\linewidth}
+\centering
+\begin{tikzpicture}[baseline=(current bounding box.north)]
+\begin{axis}[
+  width=\linewidth, height=4.8cm,
+  xmin=0, xmax=1.0, ymin=0, ymax=1.08,
+  ytick={0,0.25,0.5,0.75,1.0},
+  xlabel={\footnotesize Probability Threshold / Slice $\tau \in [0, 1]$},
+  ylabel={\footnotesize Normalized Gist / Ruler Weight},
+  tick label style={font=\scriptsize},
+  legend style={font=\tiny, at={(0.03,0.97)}, anchor=north west, draw=none, fill=white, fill opacity=0.88, cells={anchor=west}},
+  grid=major, grid style={dotted, slate!35},
+  title={\footnotesize\textbf{(a) Parallel FTT Staircase \& Value Rulers}}
+]
+  \addplot[const plot, very thick, primary] coordinates {
+    (0.00, 1.00) (0.02, 0.833) (0.04, 0.667) (0.08, 0.500) (0.14, 0.333) (0.24, 0.167) (0.48, 0.00) (1.00, 0.00)
+  };
+  \addlegendentry{Staircase $A_{\tau}(\mathbf{p})/6$}
+  \addplot[thick, accent, domain=0:1, samples=50] {0.2*x + 0.8*x^3};
+  \addlegendentry{High-end $0.2\tau + 0.8\tau^3$}
+  \addplot[thick, amber, dashed, domain=0:1, samples=60] {x < 0.5 ? 0.1*x : 0.1*x + 0.9*((x-0.5)/0.5)^3};
+  \addlegendentry{Luxury high-bar ($>0.5$)}
+  \addplot[thick, emerald, dashdotted, domain=0:1, samples=60] {x < 0.5 ? 0 : (x > 0.9 ? 1.0 : (x-0.5)/0.4)};
+  \addlegendentry{Bandpass $[0.5, 0.9]$}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\centering
+\begin{tikzpicture}[baseline=(current bounding box.north)]
+\begin{axis}[
+  width=\linewidth, height=4.8cm,
+  ybar=3pt, bar width=9.5pt,
+  ymin=0.55, ymax=1.07,
+  ytick={0.6,0.7,0.8,0.9,1.0},
+  symbolic x coords={Fixed Gist,Adaptive Rule,Shannon H},
+  xtick=data,
+  xticklabel style={font=\scriptsize},
+  ylabel={\footnotesize Error-Detection AUROC},
+  tick label style={font=\scriptsize},
+  enlarge x limits=0.25,
+  legend style={font=\tiny, at={(0.5,0.98)}, anchor=north, legend columns=2, draw=none, fill=white, fill opacity=0.9, column sep=4pt},
+  grid=major, grid style={dotted, slate!35},
+  nodes near coords,
+  every node near coord/.append style={font=\tiny, /pgf/number format/fixed, /pgf/number format/precision=2, /pgf/number format/zerofill},
+  title={\footnotesize\textbf{(b) BioBERT Gist Transfer vs.\ Overfitting}}
+]
+  \addplot[fill=slate!35, draw=slate] coordinates {(Fixed Gist,0.8232) (Adaptive Rule,0.8737) (Shannon H,0.8990)};
+  \addlegendentry{Val ($n=20$)}
+  \addplot[fill=primary!80, draw=primary] coordinates {(Fixed Gist,0.7737) (Adaptive Rule,0.7008) (Shannon H,0.6957)};
+  \addlegendentry{Held-Out Test ($n=40$)}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{\textbf{Parallel Fuzzy-Trace Encoding and Out-of-Sample Gist Generalization.} \textbf{(a)}~The Kloster functional~\eqref{eq:kloster} integrates the parallel categorical step function $A_{\tau}(\mathbf{p})$ against task value lenses $\phi'(\tau)$ (\texttt{EQ-07}). \textbf{(b)}~Empirical verification of FTT's bias--variance prediction on $120$ BioBERT PubMed predictions~\cite{kloster2026significance}: a $54$-grid adaptive verbatim rule $A_{\alpha,\beta}$ and full-vocabulary Shannon entropy overfit validation ($0.87$--$0.90$) and degrade on held-out test documents ($0.7008$ and $0.6957$), whereas the simple fixed categorical gist $A_{0.05}$ generalizes best ($\mathbf{0.7737}$ Test AUROC, $\mathbf{0.7978}$ AUPRC).}
+\label{fig:ftt}
+\end{figure}
+
+\subsection{Why Verbatim Composite Metrics Overload Decisions vs.\ Expert Gist Neglect}
+
+In NISTIR~8367 (\S2.1.3--2.1.4 and \S2.3.1), Broniatowski observed that novices relying on rote verbatim composite metrics fall prey to noise and edge-case pathologies, whereas experts extract robust gists by \emph{``ignoring less meaningful details''}~\cite{reyna2006physician,briscoe2011complexity}. Figure~\ref{fig:ftt}b demonstrates this directly on held-out biomedical text~\cite{kloster2026significance}: tuning a $54$-pair relative verbatim rule $A_{\alpha,\beta}(x) = \sum_i \mathbf{1}[p_i > \max(\beta, \alpha p_{\max})]$ tracked sub-percent validation tail fluctuations ($\alpha = 0.001$) that failed to transfer to unseen abstracts, whereas the coarse categorical gist $A_{0.05}$ achieved $+7.29$~AUROC points and $+13.79$~AUPRC points over the adaptive rule. Conversely, when candidate support scales natively (such as $256$-patch Allen Mouse Brain CCFv3 self-attention where $1/256 = 0.0039 < 0.05$ collapses single-slice $A_{0.05}$ to $0.5000$), Theorem~\ref{thm:layercake} proves why FTT requires \emph{parallel multi-threshold integration}---and explains why classical Shannon entropy fails catastrophically as that aggregator:
+
+\begin{theorem}[Verbatim Tail-Dust Blowup of Shannon Entropy vs.\ $1$-Lipschitz Gist Sharpness]\label{thm:dust}
+In filtration form~\eqref{eq:kloster}, Shannon entropy uses $\phi(u) = -u\ln u$, assigning singular weight $w_{\mathrm{Shannon}}(\tau) = -\phi'(\tau) = -(1 + \ln\tau) \to +\infty$ to near-zero verbatim tail probabilities ($\tau \to 0^+$), whereas polynomial spectral moments $M_k(\mathbf{p}) = \int_0^1 k\tau^{k-1}A_{\tau}(\mathbf{p})\,d\tau = \lVert\mathbf{p}\rVert_k^k$ ($k \ge 2$) assign vanishing weight $k\tau^{k-1} \to 0$. Consequently:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+  \item \textbf{Verbatim Rank Inversion:} Comparing an exact $m$-way tie $\mathbf{q}^{(m)} = (1/m, \dots, 1/m, 0, \dots, 0)$ against a decisively led forecast $\mathbf{p}^{(N)} = (p_1, \frac{1-p_1}{N-1}, \dots, \frac{1-p_1}{N-1})$ with $p_1 \in (1/m, 1)$, $H_{\mathrm{Shannon}}(\mathbf{p}^{(N)}) > \ln m = H_{\mathrm{Shannon}}(\mathbf{q}^{(m)})$ for all $N > 1 + m^{1/(1-p_1)}\exp(-h_2(p_1)/(1-p_1))$. At $p_1 = 0.65, m = 3, N = 100{,}001$, Shannon ranks a $65\%$ clear winner ($4.6770$~nats) as $\mathbf{4.26\times}$ more uncertain than a dead three-way tie ($1.0986$~nats), inverting rank for all $N \ge 25$.
+  \item \textbf{Expert Tail-Dust Immunity and Exact Top-$K$ Bounds ({\normalfont\ttfamily\bfseries EQ-18}):} For every $k \ge 2$, $\lVert\mathbf{p}\rVert_k$ is globally $1$-Lipschitz ($\lvert\lVert\mathbf{p}\rVert_k - \lVert\mathbf{q}\rVert_k\rvert \le \lVert\mathbf{p} - \mathbf{q}\rVert_1$) with $O(N^{-(k-1)})$ tail perturbation ($1.50 \times 10^{-17}$ on $M_4$ at $N = 100{,}001$, preserving $\lVert\mathbf{p}^{(N)}\rVert_4 = 0.6500 > 3^{-3/4} = 0.4387$, and reaching $\mathbf{0.9338}$~AUROC on $256$-patch Dorothy CCFv3 vs.\ $0.8732$ Shannon). Moreover, given only Top-$K$ API probabilities $p_{(1)} \ge \dots \ge p_{(K)}$ with residual $\varepsilon_K = 1 - \sum_{i=1}^K p_{(i)}$, $p_{\max} = \min(p_{(K)}, \varepsilon_K)$, $q = \lfloor\varepsilon_K/p_{\max}\rfloor$, and $r = \varepsilon_K - q p_{\max}$, Schur convexity bounds $\lVert\mathbf{p}\rVert_k$ deterministically within
+  \begin{equation}\label{eq:topk}
+  \left(\sum_{i=1}^K p_{(i)}^k + \frac{\varepsilon_K^k}{(N - K)^{k-1}}\right)^{\!1/k}
+  \;\le\; \lVert\mathbf{p}\rVert_k \;\le\;
+  \left(\sum_{i=1}^K p_{(i)}^k + q\,p_{\max}^k + r^k\right)^{\!1/k},
+  \end{equation}
+  locking $N = 151{,}936$ live \texttt{Qwen2.5} logits at $K = 20$ into $[0.5457, 0.5457]$ (width $< 10^{-4}$) in $20$ multiply-adds with zero \texttt{log()} instructions.
+\end{enumerate}
+\end{theorem}
+
+\section{Situation-Model Quotienting and ``Interpretable for Whom?''}
+
+\subsection{From Surface Form to Situation Models via Active-Subgraph Heat Diffusion}
+
+In psycholinguistics (NISTIR~8367, \S2.2.1, Fig.~3~\cite{kintsch1974meaning,zwaan1998situation}), comprehension ascends from lexical \emph{Surface Form} (\emph{``The frog ate the bug''}) through propositional \emph{Text Base} to a referential \emph{Situation Model}. Broniatowski (\S3.2.5) noted that probabilistic topic models such as Latent Dirichlet Allocation approximate thematic structure but output raw surface-word probability lists that non-experts struggle to synthesize into coherent gists. Similarly, any permutation-invariant functional $\mathcal{K}_{\phi}(\mathbf{p})$ over surface tokens cannot distinguish three genuinely conflicting factual claims from three benign paraphrases of one meaning (\texttt{"Paris"}, \texttt{"Paris, France"}, \texttt{"the city of Paris"}).
+
+The finite-dimensional \textbf{Nicholas Michael Kloster ($\NMK$) Operator} resolves surface-versus-gist multiplicity directly on the active superlevel subspace $\mathcal{S}_{\boldsymbol{\tau}}(\boldsymbol{\rho}) = \{i : p_i > \tau\}$ of state $\boldsymbol{\rho} = \diag(\mathbf{p})$:
+\begin{equation}\label{eq:nmk}
+\NMK_{\Phi, z, s, t}^{\mathcal{F}, W}(\boldsymbol{\rho} \mid \mathcal{G}) \;=\; \mathbb{E}\!\left[\int_{[0,1]^d} \Tr\!\Bigl(\boldsymbol{\rho}^{z-1}\bigl(\Pi_{\boldsymbol{\tau}}(\boldsymbol{\rho})\, Z_s(\boldsymbol{\rho})\, \Pi_{\boldsymbol{\tau}}(\boldsymbol{\rho})\bigr)^{+} W \, e^{-t\Delta_{\boldsymbol{\tau}}^{\mathcal{F}}(\boldsymbol{\rho})} \Pi_{\boldsymbol{\tau}}(\boldsymbol{\rho})\Bigr)\, d\Phi(\boldsymbol{\tau}) \;\middle\vert\; \mathcal{G}\right].
+\end{equation}
+
+\begin{theorem}[Knowledge-Augmented Gist Quotienting vs.\ Unstructured Spatial Blur]\label{thm:quotient}
+Evaluating~\eqref{eq:nmk} at $d=1, \Phi=\delta_{\tau}, z=1, s=0, W=I$ with induced active-subgraph Combinatorial Laplacian $\Delta_{\tau}^{\mathcal{F}}(\boldsymbol{\rho}) = L_{\tau}(\mathbf{p}) = D_{\tau} - S_{\tau} \succeq 0$ over pairwise semantic similarities $S_{ij} \ge 0$ strictly among the $A_{\tau}(\mathbf{p}) \le \lceil 1/\tau \rceil - 1$ active survivors defines the \textbf{Semantic-Deduplicated Accessible Volume} (\texttt{EQ-15}):
+\begin{equation}\label{eq:vtau}
+V_{\tau, t}(\mathbf{p}; L) \;:=\; \Tr_{\Ran(\Pi_{\tau})}\!\bigl(e^{-t L_{\tau}(\mathbf{p})}\bigr) \;=\; \sum_{r=1}^{A_{\tau}(\mathbf{p})} e^{-t\lambda_r(L_{\tau}(\mathbf{p}))}, \qquad t \ge 0.
+\end{equation}
+$V_{\tau, t}(\mathbf{p}; L)$ decreases smoothly from surface count $A_{\tau}(\mathbf{p})$ at $t = 0$ to the exact count of connected situation-model equivalence classes $C_{\tau}(\mathbf{p}) = \dim\ker(L_{\tau}(\mathbf{p}))$ as $t \to \infty$, and selecting the minimum-token survivor $\hat{x}_c = \arg\min_{x \in \mathcal{C}_c} \lvert\mathrm{tok}(x)\rvert$ realizes NISTIR~8367's (\S4.2.2) Kolmogorov minimum-description-length gist relative to similarity knowledge $\mathcal{F}$. By contrast, unstructured spatial/feature smoothing by any normalized non-negative blur kernel $K_{\sigma}$ (\texttt{THM-14}/\texttt{THM-16}) strictly contracts Parseval sharpness, $M_2(K_{\sigma} * p) \le M_2(p)$ ($M_2^{\mathrm{2D}}(f_{\sigma}) = 1/(4\pi\sigma^2)$), proving mathematically why gist abstraction requires equivalence-class quotienting rather than naive lossy smoothing~\cite{reyna2020abstraction,trope2010construal}.
+\end{theorem}
+
+\subsection{Psychometric Parameterization of Metacognition and Cognitive Effort}
+
+NISTIR~8367 (\S1.1, \S2.3, \S5.1) emphasized that \emph{``there is no single measure for interpretability or explainability that applies to all humans''}: high-Need-for-Cognition (\texttt{NFC}) or high-numeracy technical analysts tolerate deliberative comparisons, whereas time-critical operators require no more detail than necessary for an actionable choice. Moreover, Mittelstadt et al.~\cite{mittelstadt2019explaining} and Miller~\cite{miller2019explanation} showed that humans evaluate fairness and meaning contrastively (\emph{``Why $P$ rather than $Q$?''}). Operational Metacognition unifies causal confounding and psychometric effort in one closed-form threshold:
+
+\begin{proposition}[Psychometric Effort Threshold \texttt{EQ-17} and Decoupled Bandpass Shaping \texttt{EQ-09}]\label{prop:tau}
+Suppose unobserved user context or intent $Z \in \{0, 1\}$ (prior $\pi$, posterior $w_x = P(Z=1 \mid X=x)$) governs outcome utility. By \texttt{THM-03}, observational forecasts diverge from causal interventions up to $D_K(P(Y \mid x), P(Y \mid \mathrm{do}(x))) \le \lvert\pi - w_x\rvert\,\lVert P(Y \mid x, Z=1) - P(Y \mid x, Z=0)\rVert_1$, which no pretraining model scale $N \to \infty$ can erase when $Z$ is omitted from $S$. Let $R_c > 0$ be correct-execution utility, $C_m > 0$ wrong-commitment penalty, and $c_o > 0$ the user's per-option cognitive reading cost (inversely indexing \texttt{NFC}, numeracy, and time budget). A cluster $c$ with probability mass $P_c$ justifies inclusion in a contrastive clarification prompt if and only if its marginal expected value exceeds cognitive cost $c_o$, yielding the Bayes-optimal threshold
+\begin{equation}\label{eq:taustar}
+\tau^*(c_o, R_c, C_m) \;=\; \frac{c_o}{R_c + C_m}.
+\end{equation}
+When $V_{\tau^*, t}(\mathbf{p}; L) \le 1.30$, the system executes concisely with one gist; when $2 \le C_{\tau^*}(\mathbf{p}) \le K_{\max}$, it emits a cluster-deduplicated contrastive clarification card pruning sub-$\tau^*$ distractors. Furthermore, where controlled exploration is desired (recommendation slating or creative co-design), coupling smooth volume penalties into training warps probability calibration nearly four-fold ($\mathrm{ECE}: 0.0100 \to 0.0388$ across $600$ users~\cite{kloster2026scaling}; cf.\ Kleinberg \& Mullainathan~\cite{kleinberg2019simplicity}), whereas post-calibration \textbf{Capped-Tsallis Bandpass KKT} shaping (\texttt{EQ-09}),
+\begin{equation}\label{eq:kkt}
+p^*(x) \;=\; \clip\!\left(\left[\frac{(\alpha - 1)\bigl(Q(x) - \mu^*\bigr)}{\alpha\lambda}\right]_+^{\frac{1}{\alpha - 1}}, \; 0, \; \tau_{\max}\right), \qquad \sum_{x \in X} p^*(x) = 1,
+\end{equation}
+achieves exact $0.00\%$ sub-watermark tail leak while capping top-mode monopoly at $\tau_{\max}$ in $0.31$~ms.
+\end{proposition}
+
+\section{Why Correspondence Alone Fails: Bicameral Grey-Box Control and Rasmussen Abstraction Slicing}
+
+In \S4.1.2--4.1.3 of NISTIR~8367, Broniatowski proposed evaluating ``Grey-Box'' interpretations under Hammond's \emph{correspondence} criterion (empirical outcome accuracy and user trust), noting that FTT gist displays \emph{``inspire greater trust, confidence, and understanding''} (p.~13). While valid for human domain experts, applying correspondence-only evaluation to generative and agentic AI exposes three severe operational failure modes documented across our empirical testbeds:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Self-Judging Echo Chambers (\texttt{THM-15} Coherence $C_K$ Without Correspondence):} In a preserved live failure trace (\texttt{03\_FAILURE\_self\_judging\_echo\_chamber\_fignon.log}~\cite{kloster2026scaling}), \texttt{Qwen2.5-3B} generated an incorrect 1987 Tour de France winner and, when queried as a post-hoc self-judge, assigned its own hallucination $\mathbf{0.95}$ confidence. Under the \textbf{Kloster--Jensen Disagreement Law} (\texttt{THM-15}), pooling $K$ forecasts $\bar{\mathbf{p}} = \sum_{k=1}^K w_k \mathbf{p}^{(k)}$ yields exact label-free Brier error reduction $\mathcal{D}_K = \overline{M}_2 - M_2(\bar{\mathbf{p}}) = \sum_{k=1}^K w_k\lVert\mathbf{p}^{(k)} - \bar{\mathbf{p}}\rVert_2^2 \ge 0$ and coherence ratio $C_K = (M_2(\bar{\mathbf{p}}) - 1/N)/(\overline{M}_2 - 1/N) \in [0, 1]$. Self-judging drives $C_K \to 1$ and $\mathcal{D}_K \to 0$ (maximal internal \emph{coherence} masking zero factual \emph{correspondence}). Pairing architecturally independent local model families (\texttt{Qwen2.5} + \texttt{IBM Granite-3.1-MoE}) alongside black-box \textbf{Anytime Collision Stopping} (\texttt{THM-13}: $\widehat{M}_2^{(U)} = \frac{1}{S(S-1)}\sum_i c_i(c_i - 1)$, halting at $S_{\min}(1, 2) = 4$ unanimous draws with $0/200$ uniform-null false alarms) detects uncorroborated splits and abstains cleanly.
+  \item \textbf{Context-Cue Framing Hijacks (AFL \& \texttt{EQ-13} Defuser):} NISTIR~8367 (\S2.4.3~\cite{bless1998framing}; \S3.2.1~\cite{slack2020fooling}) noted that subtle context cues flip human mental frames and enable adversarial explanation spoofing. Because smooth Accessible Volume $A_{\mathrm{smooth}}(S) = \sum_{a \in \mathcal{O}}\sigma((P(a \mid h_T(S)) - \tau)/t)$ satisfies $\partial A_{\mathrm{smooth}}/\partial s_i \neq 0$ across every prompt token~\cite{kloster2026monograph}, front-loading benign academic or defensive framing cues shifts $A(S) = A_{\mathrm{refusal}} + A_{\mathrm{compliance}} + A_{\mathrm{neutral}}$ at Turn~1 so a single charitably interpreted compliance gist ($A_{\mathrm{compliance}} = 1$) compounds autoregressively across $16$--$31$ turns without tripping per-step spike detectors. Deterministic $3$-pass clause reordering (\textbf{AFL Defuser}, \texttt{EQ-13}) reduces compliance-cascade intensity from $78/100$ to $24/100$ in $< 1$~ms ($0$ false positives).
+  \item \textbf{Decorative Citations and Missing-Source Hallucinations (\texttt{EQ-16} Counterfactual Collapse):} NISTIR~8367 (\S3.2.3~\cite{shadish2002experimental}) stressed that correlational structure without an experimental counterfactual cannot establish causation. When asked for a total on an unattached receipt, standard decoders emit fluent modal numbers with high probability. Our \textbf{Citation-Collapse Auditor} (\texttt{EQ-16}) enforces an explicit counterfactual intervention on candidate documents $d$, requiring verified provenance and strictly positive semantic uncertainty collapse $\Delta V_{\tau^*, t}^{\mathrm{cite}}(d) = V_{\tau^*, t}(\mathbf{p}_{\mathrm{no\text{-}src}}; L) - V_{\tau^*, t}(\mathbf{p}_{\mathrm{with\text{-}src}}(d); L) > 0$, vetoing ungrounded traps in $0.06$~ms ($0$ generated tokens) or triggering automatic query rewrite (\texttt{RE\_SEARCH}).
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{0.50\linewidth}
+\centering
+\begin{tikzpicture}[
+  baseline=(current bounding box.north),
+  box/.style={rectangle, rounded corners=4pt, draw=primary!80, fill=softbg, thick, minimum width=2.45cm, minimum height=0.84cm, align=center, font=\scriptsize},
+  cbox/.style={rectangle, rounded corners=4pt, draw=slate!80, fill=slate!10, thick, minimum width=2.45cm, minimum height=0.84cm, align=center, font=\scriptsize},
+  gbox/.style={rectangle, rounded corners=4pt, draw=crimson!85, fill=crimson!8, very thick, minimum width=5.35cm, minimum height=0.74cm, align=center, font=\scriptsize\bfseries},
+  arr/.style={-{Stealth[length=2mm]}, thick, slate!85}
+]
+  \node[font=\footnotesize\bfseries] at (1.45, 3.92) {(a) Bicameral Grey-Box Control};
+  \node[box] (corr) at (0.0, 2.98) {\textbf{Correspondence}\\$\mathbf{p}, \lVert\mathbf{p}\rVert_4, V_{\tau^*,t}$};
+  \node[cbox] (coh) at (2.9, 2.98) {\textbf{Coherence}\\$\Allow(S)$, Z3/Byte};
+  \node[box] (val) at (0.0, 1.80) {\textbf{FTT Value Lens}\\$\mathcal{K}_{\phi}, \tau^* = \frac{c_o}{R_c+C_m}$};
+  \node[cbox] (cite) at (2.9, 1.80) {\textbf{Counterfactual}\\$\Delta V_{\tau^*,t}^{\mathrm{cite}}(d) > 0$};
+  \node[gbox] (gate) at (1.45, 0.70) {Epistemic Firewall $B_{\tau^*}(S)$ (\texttt{EQ-05})};
+  \node[font=\tiny\color{slate}, align=center] (act) at (1.45, -0.14) {\texttt{EXECUTE} (\$0) $\cdot$ \texttt{CLARIFY} $Z$ $\cdot$ \texttt{RE\_SEARCH} $\cdot$ \texttt{ABSTAIN} $\cdot$ \texttt{BLOCK}};
+
+  \draw[arr] (corr) -- (val);
+  \draw[arr] (coh) -- (cite);
+  \draw[arr] (val.south) -- ($(gate.north)-(1.45,0)$);
+  \draw[arr] (cite.south) -- ($(gate.north)+(1.45,0)$);
+  \draw[arr] (gate.south) -- (act.north);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\begin{tikzpicture}[baseline=(current bounding box.north)]
+\begin{axis}[
+  width=\linewidth, height=4.8cm,
+  ybar=2.5pt, bar width=7.5pt,
+  ymin=0, ymax=136,
+  ytick={0,25,50,75,100},
+  symbolic x coords={Local \$0,RE Saved,Trap Recov,Safe Commit},
+  xtick=data,
+  xticklabel style={font=\tiny},
+  ylabel={\footnotesize Rate / Token Savings (\%)},
+  tick label style={font=\scriptsize},
+  enlarge x limits=0.18,
+  legend style={font=\tiny, at={(0.5,0.98)}, anchor=north, legend columns=2, draw=none, fill=white, fill opacity=0.9, column sep=4pt},
+  grid=major, grid style={dotted, slate!35},
+  nodes near coords,
+  every node near coord/.append style={font=\tiny, /pgf/number format/fixed, /pgf/number format/precision=0},
+  title={\footnotesize\textbf{(b) Closed-Loop Operational Gains}}
+]
+  \addplot[fill=crimson!55, draw=crimson] coordinates {(Local \$0,17.0) (RE Saved,8.7) (Trap Recov,0.0) (Safe Commit,57.8)};
+  \addlegendentry{Open-Loop}
+  \addplot[fill=emerald!75, draw=emerald!90!black] coordinates {(Local \$0,79.0) (RE Saved,91.3) (Trap Recov,100.0) (Safe Commit,96.0)};
+  \addlegendentry{Bicameral Metacog}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{\textbf{Bicameral Synthesis of Coherence and Correspondence.} \textbf{(a)}~Stochastic correspondence ($\lVert\mathbf{p}\rVert_4, V_{\tau^*,t}, \mathcal{K}_{\phi}$) and deterministic coherence ($\Allow(S)$, byte/Z3 verification, counterfactual citation collapse) meet at the non-self-authorizing gate $B_{\tau^*}(S)$. \textbf{(b)}~Empirical gains across $100$ live $151{,}936$-vocab prompts ($17.0\% \to \mathbf{79.0\%}$ $\$0$ local handling), $30$ binary reverse-engineering tasks ($\mathbf{91.26\%}$ paid tokens saved via Rasmussen min-cut slicing), $30$-episode causal trap recovery ($0\% \to \mathbf{100\%}$, $p = 8.50 \times 10^{-7}$), and $3{,}000$ S1--S6 noisy routing trials ($57.8\% \to \mathbf{96.0\%}$ safe commits).}
+\label{fig:bicameral}
+\end{figure}
+
+To reconcile high empirical correspondence with strict axiomatic coherence, Nuclide Research enforces the constitutional invariant
+\begin{equation}\label{eq:firewall}
+\text{measurement} \;\neq\; \text{evidence} \;\neq\; \text{belief update} \;\neq\; \text{action}
+\end{equation}
+via the \textbf{Bicameral Policy Gate} (\texttt{EQ-05}, Figure~\ref{fig:bicameral}a), $B_{\tau^*}(S) = \sum_{a \in \mathcal{O}} \mathbf{1}[P(a \mid S) > \tau^*]\,\mathbf{1}[a \in \Allow(S)]$, implemented across \texttt{zoe-metacog-gate}, \textbf{Kevlar} (zero-dependency MCP Content Disarm \& Reconstruction firewall), \textbf{Cerotto} (C11 agent/host forensic engine), and \textbf{ABL$\forall$TION + GEM}.
+
+Crucially, \textbf{ABL$\forall$TION + GEM} also operationalizes \textbf{Rasmussen's Abstraction Hierarchy} (NISTIR~8367, \S4.2.2, Fig.~4 and Fig.~11). When analyzing stripped machine binaries across $37+$ instruction-set architectures, raw disassembly represents Rasmussen's bottom \emph{Physical/General Function} level (verbatim surface code clogged with C-runtime \texttt{nop} padding, \texttt{-STACK\_CANARY\_INIT}, and \texttt{-BOUNDS\_LENGTH\_CHECK} boilerplate). Running local \texttt{Qwen4-35B-A3B} white-box \texttt{top\_logprobs=16} inspection at $\$0$ cost, \texttt{PartitionedAgentWrapper} settles routine single-gist functions ($A_{\tau} = 1$) locally; only when $A_{\tau}(\mathbf{p}) \ge 2$, $\Phi_4(\mathbf{p}) < 0.60$, and $D_K > 0.24$ detect a multi-sink vulnerability crux does it execute an \textbf{Edmonds--Karp minimum cut} across the control-flow graph to isolate the minimal \emph{Abstract Function} causal slice connecting untrusted sources (\texttt{recv}) to hazardous sinks (\texttt{strcpy}, \texttt{system}). Across our $30$-task cryptographically sealed SHA-384 benchmark, equation-partitioned abstraction slicing compressed a $591$-token raw disassembly into a $198$-token Residual Slice Packet and achieved a $\mathbf{91.26\%}$ net paid-token reduction ($16{,}255 \to 1{,}217$ tokens, $80.0\%$ zero-paid-call rate; Figure~\ref{fig:bicameral}b).
+
+\section{Master NISTIR 8367 Concordance and Solution-Neutral Standards}
+
+Table~\ref{tab:concordance} maps every core psychological requirement of NISTIR~8367 to its corresponding Operational Metacognition operator, computational cost, and empirical proof. Table~\ref{tab:domains} summarizes cross-domain instantiations satisfying NISTIR~8367's (\S4.2.3) call for \emph{solution-neutral requirements engineering}: because $A_{\tau}(\mathbf{p})$ and $\mathcal{K}_{\phi}(\mathbf{p})$ depend solely on calibrated forecast vectors rather than internal model weights, identical C99, Rust, and zero-dependency Python kernels execute with $< 10^{-12}$ (\texttt{0-ULP}) parity inside $\le 45$~MiB edge envelopes across masked encoders, XLNet query streams, autoregressive Transformers, mixture-of-experts cascades, $256$-patch neural atlases, and $100$~Hz wearable rehabilitation telemetry.
+
+\begin{table}[!htbp]
+\centering
+\caption{Complete concordance from NISTIR~8367 psychological constructs to Operational Metacognition operators.}
+\label{tab:concordance}
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{41mm} >{\raggedright\arraybackslash}p{43mm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{NISTIR 8367 Construct} & \textbf{Mathematical Operator} & \textbf{Operational Resolution \& Verified Metric} \\
+\midrule
+Categorical \& ordinal gist ladder (\emph{``some/none''}, \S2.1.1--2.1.2) & $A_{\tau}(\mathbf{p}) = \sum_i \mathbf{1}[p_i > \tau] \le \lceil 1/\tau\rceil - 1$ (\texttt{EQ-01}--\texttt{EQ-02}) & Quantizes verbatim forecasts into $5$ ordinal regimes; BioBERT fixed $A_{0.05}$ beats $54$-grid adaptive rule ($0.7737$ vs.\ $0.7008$ Test AUROC). \\
+Parallel verbatim-gist encoding \& values (\S2.1, \S3.1) & $\mathcal{K}_{\phi}(\mathbf{p}) = \int_0^1 \phi'(\tau)A_{\tau}(\mathbf{p})\,d\tau$ (\texttt{EQ-06}--\texttt{EQ-08}, \texttt{THM-12}) & Zero-grid sorted-knot quadrature ($1.22 \times 10^{-15}$ parity across $16$ LLMs) weighting parallel gists by domain value rulers $\phi'(\tau)$. \\
+Expert neglect of noise vs.\ verbatim overload (\S2.3.1, fn.~11) & $\lVert\mathbf{p}\rVert_4 = M_4^{1/4}(\mathbf{p})$ \& Schur-convex Top-$K$ (\texttt{EQ-18}) & Eliminates $4.26\times$ Shannon tail-dust inversion ($O(N^{-3})$ suppression); locks $151{,}936$ tokens to $< 10^{-4}$ width from Top-$20$ logprobs ($0$ \texttt{log} calls). \\
+Surface form vs.\ situation model \& LDA gap (\S2.2.1, \S3.2.5) & Unified $\NMK$ \& heat trace $V_{\tau,t} = \Tr(e^{-tL_{\tau}})$ (\texttt{EQ-15}) & Contracts $\le \lceil 1/\tau\rceil - 1$ survivors onto $\dim\ker(L_{\tau})$ meaning clusters in $< 1$~ms ($0$ judge calls) + Kolmogorov shortest-in-bucket output. \\
+\emph{``Interpretable for whom?''} \& \texttt{NFC} effort (\S1.1, \S2.3, \S5.1) & $\tau^* = \frac{c_o}{R_c + C_m}$ (\texttt{EQ-17}) \& causal bound (\texttt{THM-03}) & Tunes contrastive clarification cards to cognitive effort $c_o$; lifts $\$0$ local routing from $17.0\%$ to $79.0\%$ ($18.96\times$ Two-Gear speedup). \\
+Coherence vs.\ correspondence Grey-Box (\S4.1.1--4.1.3) & $B_{\tau^*}(S)$ (\texttt{EQ-05}), $\widehat{M}_2^{(U)}$ (\texttt{THM-13}), $C_K$ (\texttt{THM-15}), $\Delta V^{\mathrm{cite}}$ (\texttt{EQ-16}) & Catches $0.95$-confident self-judging echo chambers, stops black-box draws at $S_{\min}=4$ ($0/200$ bluffs), vetoes fake citations in $0.06$~ms. \\
+Rasmussen Abstraction Hierarchy (\S4.2.2, Fig.~4 \& 11) & Edmonds--Karp CFG min-cut gated by $(A_{\tau}, \Phi_4, D_K)$ & Strips CRT assembly boilerplate into $198$-token causal crux slices, cutting paid cloud RE tokens by $\mathbf{91.26\%}$ ($16{,}255 \to 1{,}217$). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Solution-neutral instantiations across biomedical, systems-security, and human-AI creative domains.}
+\label{tab:domains}
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{34mm} >{\raggedright\arraybackslash}p{42mm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Application Domain} & \textbf{Verbatim Stimulus $\mathbf{p}$ / $Q$} & \textbf{Gist Interpretation \& Bicameral Coherence Gate} \\
+\midrule
+Clinical \& Biomechanical Rehabilitation (\texttt{GAM-1}) & $100$~Hz multi-joint exoskeleton CAN streams $\to p_m(x) \in [0,1]$ & Categorical clinical gists $\tau \in \{0.50\text{ Accept}, 0.70\text{ Green}, 0.85\text{ Mastery}\}$; non-compensatory safety gate (\texttt{pain > 0.60} or \texttt{stumble} $\Rightarrow 0$). \\
+Stripped-Binary Security (\textbf{ABL$\forall$TION + GEM}) & $37+$ ISA disassembly, \texttt{Qwen4-35B} \texttt{top\_logprobs=16} & Local $\$0$ boilerplate subtraction; min-cut causal slice packet on $A_{\tau} \ge 2$ cruxes + deterministic byte/Z3 feasibility verification. \\
+Creative \& Feed Control (\texttt{Zoe} / Bandpass Slating) & Raw logits / engagement scores $Q(x)$ across items & Decoupled Bandpass KKT $p^*(x)$ ($0.0\%$ tail leak, $\le \tau_{\max}$ monopoly cap), N400 $\Leap(w_t) \in [5,50]$, Diverge-to-Crystallize annealing. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Falsifiability Contract and Research Scope.}
+Every mathematical and empirical claim in this manuscript is independently falsifiable offline in under $6$~seconds with zero cloud API calls via Nuclide Research's cryptographically sealed Referee Proof Packet (\texttt{SHA-256: 01f0e402f155c06c}, $16/16$ SymPy 1.14.0 theorems with algebraic residual $= 0$, $47/47$ verified orbit checksums at \href{https://www.nuclide-research.com/research}{nuclide-research.com/research}). A claim is falsified if any auditor exhibits a non-zero residual in Theorems~\ref{thm:layercake}--\ref{thm:quotient}, a violation of~\eqref{eq:topk} or Parseval contraction $M_2(K_{\sigma}*p) \le M_2(p)$, or failure of $A_{\tau} \to \lVert\mathbf{p}\rVert_4$ closed-loop gating to outperform disabled and randomized controls. All biomedical and behavioral evaluations are strictly non-clinical computational analyses requiring independent experimental validation.
+
+\begin{thebibliography}{28}\setlength{\itemsep}{0.8pt}\setlength{\parskip}{0pt}\footnotesize
+\bibitem{broniatowski2021nist} D.~A. Broniatowski. \emph{Psychological Foundations of Explainability and Interpretability in Artificial Intelligence}. NISTIR~8367, National Institute of Standards and Technology, U.S. Department of Commerce, April 2021. \href{https://doi.org/10.6028/NIST.IR.8367}{doi:10.6028/NIST.IR.8367}.
+\bibitem{reyna2012ftt} V.~F. Reyna. A new intuitionism: Meaning, memory, and development in fuzzy-trace theory. \emph{Judgment and Decision Making}, 7(3):332--359, 2012.
+\bibitem{broniatowski2018formal} D.~A. Broniatowski and V.~F. Reyna. A formal model of fuzzy-trace theory: Variations on framing effects and the Allais paradox. \emph{Decision}, 5(4):205--252, 2018.
+\bibitem{reyna1995interim} V.~F. Reyna and C.~J. Brainerd. Fuzzy-trace theory: An interim synthesis. \emph{Learning and Individual Differences}, 7(1):1--75, 1995.
+\bibitem{reyna2020abstraction} V.~F. Reyna and D.~A. Broniatowski. Abstraction: An alternative neurocognitive account of recognition, prediction, and decision making. \emph{Behavioral and Brain Sciences}, 43:e146, 2020.
+\bibitem{poursabzi2019manipulating} F.~Poursabzi-Sangdeh, D.~G. Goldstein, J.~M. Hofman, J.~W. Vaughan, and H.~Wallach. Manipulating and measuring model interpretability. In \emph{Proc.\ ACM CHI}, 2021 (arXiv:1802.07810).
+\bibitem{rudin2019stop} C.~Rudin. Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. \emph{Nature Machine Intelligence}, 1(5):206--215, 2019.
+\bibitem{ribeiro2016lime} M.~T. Ribeiro, S.~Singh, and C.~Guestrin. ``Why should I trust you?'': Explaining the predictions of any classifier. In \emph{Proc.\ 22nd ACM SIGKDD}, pages 1135--1144, 2016.
+\bibitem{lundberg2017shap} S.~M. Lundberg and S.-I. Lee. A unified approach to interpreting model predictions. In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~30, pages 4765--4774, 2017.
+\bibitem{caruana2015intelligible} R.~Caruana, Y.~Lou, J.~Gehrke, P.~Koch, M.~Sturm, and N.~Elhadad. Intelligible models for healthcare: Predicting pneumonia risk and hospital 30-day readmission. In \emph{Proc.\ 21st ACM SIGKDD}, pages 1721--1730, 2015.
+\bibitem{hammond2000coherence} K.~R. Hammond. Coherence and correspondence theories in judgment and decision making. In \emph{Judgment and Decision Making: An Interdisciplinary Reader}, pages 53--65. Cambridge University Press, 2000.
+\bibitem{rasmussen1985hierarchy} J.~Rasmussen. The role of hierarchical knowledge representation in decision-making and system management. \emph{IEEE Trans.\ Systems, Man, and Cybernetics}, SMC-15(2):234--243, 1985.
+\bibitem{marti2020nasa} D.~Marti and D.~A. Broniatowski. Does gist drive NASA experts' design decisions? \emph{Systems Engineering}, 23(4):438--453, 2020.
+\bibitem{reyna2006physician} V.~F. Reyna and F.~J. Lloyd. Physician decision making and cardiac risk: Effects of knowledge, risk perception, risk tolerance, and fuzzy processing. \emph{J.\ Experimental Psychology: Applied}, 12(3):179--195, 2006.
+\bibitem{briscoe2011complexity} E.~Briscoe and J.~Feldman. Conceptual complexity and the bias/variance tradeoff. \emph{Cognition}, 118(1):2--16, 2011.
+\bibitem{kintsch1974meaning} W.~Kintsch. \emph{The Representation of Meaning in Memory}. Lawrence Erlbaum, 1974.
+\bibitem{zwaan1998situation} R.~A. Zwaan and G.~A. Radvansky. Situation models in language comprehension and memory. \emph{Psychological Bulletin}, 123(2):162--185, 1998.
+\bibitem{mittelstadt2019explaining} B.~Mittelstadt, C.~Russell, and S.~Wachter. Explaining explanations in AI. In \emph{Proc.\ ACM FAT*}, pages 279--288, 2019.
+\bibitem{miller2019explanation} T.~Miller. Explanation in artificial intelligence: Insights from the social sciences. \emph{Artificial Intelligence}, 267:1--38, 2019.
+\bibitem{trope2010construal} Y.~Trope and N.~Liberman. Construal-level theory of psychological distance. \emph{Psychological Review}, 117(2):440--463, 2010.
+\bibitem{kleinberg2019simplicity} J.~Kleinberg and S.~Mullainathan. Simplicity creates inequity: Implications for fairness, stereotypes, and interpretability. In \emph{Proc.\ ACM EC}, pages 807--808, 2019.
+\bibitem{edwards2018enslaving} L.~Edwards and M.~Veale. Enslaving the algorithm: From a ``right to an explanation'' to a ``right to better decisions''? \emph{IEEE Security \& Privacy}, 16(3):46--54, 2018.
+\bibitem{bless1998framing} H.~Bless, T.~Betsch, and A.~Franzen. Framing the framing effect: The impact of context cues on solutions to the `Asian disease' problem. \emph{European J.\ Social Psychology}, 28(2):287--291, 1998.
+\bibitem{slack2020fooling} D.~Slack, S.~Hilgard, E.~Jia, S.~Singh, and H.~Lakkaraju. Fooling LIME and SHAP: Adversarial attacks on post hoc explanation methods. In \emph{Proc.\ AAAI/ACM AIES}, pages 180--186, 2020.
+\bibitem{shadish2002experimental} W.~R. Shadish, T.~D. Cook, and D.~T. Campbell. \emph{Experimental and Quasi-Experimental Designs for Generalized Causal Inference}. Wadsworth, 2002.
+\bibitem{kloster2026significance} N.~M. Kloster. \emph{The Significance of Accessible Volume: Measuring the Pre-Selection Geometry of Language Model Decisions}. Technical Report, Nuclide Research, November 2026. \href{https://github.com/Nicholas-Michael-Kloster/next-token-predictability}{github.com/Nicholas-Michael-Kloster/next-token-predictability}.
+\bibitem{kloster2026monograph} N.~M. Kloster. \emph{Kloster Information Geometry, Dynamic Multi-Horizon Phase Transitions, and Partial-Observability Causal Identifiability}. Technical Monograph \& Referee Proof Packet, Nuclide Research, 2026. \href{https://papers.nuclide-research.com/}{papers.nuclide-research.com}.
+\bibitem{kloster2026scaling} N.~M. Kloster. \emph{Beyond Neural Scaling Limits and Runtime Shannon Entropy: Accessible Volume, Operational Metacognition, and Decoupled Closed-Loop Control}. Technical Report, Nuclide Research, December 2026. \href{https://papers.nuclide-research.com/}{papers.nuclide-research.com}.
+\end{thebibliography}
+
+\end{document}

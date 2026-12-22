@@ -1,0 +1,128 @@
+\documentclass[10.5pt,letterpaper]{article}
+\usepackage[letterpaper,top=16.5mm,bottom=17.5mm,left=17.5mm,right=17.5mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{15,76,92}
+\definecolor{accent}{RGB}{29,112,136}
+\definecolor{crimson}{RGB}{168,36,60}
+\definecolor{emerald}{RGB}{30,126,78}
+\definecolor{slate}{RGB}{75,89,100}
+\definecolor{softbg}{RGB}{243,247,249}
+
+\setlength{\parskip}{4.8pt plus 1.2pt minus 0.8pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+\captionsetup{font=footnotesize,labelfont=bf,skip=4pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{4pt}\noindent\colorbox{softbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3.5pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3.5pt}%
+    }%
+  }\vspace{4pt}%
+}
+
+\hypersetup{
+  colorlinks=true, linkcolor=primary, urlcolor=primary, citecolor=primary,
+  pdftitle={Compression Entropy Is Not Measurement Certainty: Phase Transitions and Tail Noise},
+  pdfauthor={Nicholas Michael Kloster}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}\textit{Empirical Science Edition --- Statistical Thermodynamics, Brain Attention \& Negative Controls}}
+\fancyhead[R]{\footnotesize\color{slate}\textit{Nuclide Research}}
+\fancyfoot[C]{\footnotesize\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-10mm}{\normalsize\color{accent}\textbf{NUCLIDE RESEARCH $\cdot$ EMPIRICAL SCIENCE \& BIOPHYSICS EDITION}}\\[3pt]
+\textbf{\LARGE Compression Entropy Is Not Measurement Certainty:\\[-1pt]
+\large Phase Transitions and Tail Noise Across Neural, Attention, and Biomedical Fields}}
+\author{\textbf{Nicholas Michael Kloster} \quad$\cdot$\quad Nuclide Research \quad$\cdot$\quad \href{https://www.nuclide-research.com/}{nuclide-research.com}}
+\date{\vspace{-2mm}\footnotesize December 12, 2026 \quad$\cdot$\quad Companion Scientific Brief Across $142{,}456+$ Multi-Domain Observations}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\vspace{-4mm}
+
+\takeaway{Core Scientific Finding}{In physical imaging, spatial brain atlases, and high-dimensional neural fields, normalized intensity and probability maps carry nonzero background floor noise across hundreds to $1.5 \times 10^5$ states. Because Boltzmann--Shannon entropy integrates superlevel state breadth $A_{\tau}(\mathbf{p})$ against a logarithmically divergent low-amplitude weight $-(1 + \ln\tau) \to +\infty$, background radiation and Zipfian tail modes dominate the integral---inverting certainty rankings by up to $4.26\times$. Across $\mathbf{142{,}456+}$ real observations and $\mathbf{16}$ neural architectures, polynomial spectral filtrations ($\lVert\mathbf{p}\rVert_2, \lVert\mathbf{p}\rVert_4$) uncover a sharp Zipfian heat-capacity phase peak ($C(\beta^{\ast}) = 22.81$) and improve error/structure AUROC by $\mathbf{+6.06\text{ points}}$ on $256$-patch Allen Mouse Brain CCFv3 attention while transparently preserving high-SNR ties and baseline controls.}
+
+\section{Zipfian Statistical Thermodynamics Across 16 Neural State Spaces}
+
+To test whether neural scaling regularities reflect a genuine statistical-mechanical structure rather than an artifact of one tokenizer, we embedded $16$ distinct architectures ($N \in [28{,}996,\, 151{,}936]$ states) via the support-size-agnostic rearrangement metric $D_K(\mathbf{p}, \mathbf{q}) = \int_0^1 \lvert A_{\tau}(\mathbf{p}) - A_{\tau}(\mathbf{q})\rvert\,d\tau = \lVert\mathbf{p}^{\downarrow} - \mathbf{q}^{\downarrow}\rVert_1$ ($0$ metric violations across all pairs). Defining the partition function $Z_{\beta}(\mathbf{p}) = \sum_{x \in X} p(x)^{\beta}$, escort ensemble $p^{(\beta)}(x) = p(x)^{\beta}/Z_{\beta}(\mathbf{p})$, and Helmholtz free energy $F(\beta) = -\beta^{-1}\ln Z_{\beta}(\mathbf{p})$ at inverse temperature $\beta = 1/T$, the thermodynamic heat capacity
+\begin{equation}
+C(\beta) \;=\; -\beta^2 \frac{\partial^2 (\beta F(\beta))}{\partial \beta^2} \;=\; \beta^2\,\operatorname{Var}_{p^{(\beta)}}\!\bigl(-\ln p(X)\bigr) \;\ge\; 0
+\end{equation}
+vanishes identically on uniform distributions ($C(\beta) \equiv 0$), yet exhibits a universal susceptibility peak across all $16$ heavy-tailed neural models ($C(\beta^{\ast}) = \mathbf{22.807}$ at $\beta^{\ast} = \mathbf{0.477}$ on $151{,}936$-vocab \texttt{Qwen2.5-Math-1.5B}, Figure~\ref{fig:s1}a). That peak marks the critical boundary separating the macroscopically committed foreground modes ($\beta > 1$, probed by $M_2$ and $M_4$) from the $10^5$-state Zipfian background reservoir ($\beta < \beta^{\ast}$) that contaminates $\beta \to 1$ Shannon entropy.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_sci_1.png}
+  \caption{\textbf{Zipfian Phase Susceptibility \& Spatial Brain Attention.} (a)~Thermodynamic heat capacity $C(\beta)$ exhibits a sharp phase transition at $\beta^{\ast} = 0.477$ separating foreground commitment from Zipfian tail dust. (b)~On $256$-patch Dorothy Allen Mouse Brain CCFv3 spatial attention maps, nonzero background weights pull Shannon AUROC down to $0.87324$ (and uncalibrated $A_{0.05}$ to $0.50000$), whereas quartic filtration $\lVert\mathbf{p}\rVert_4$ reaches $\mathbf{0.93380}$ ($+6.06$~points).}
+  \label{fig:s1}
+\end{figure}
+
+\section{Six-Domain Empirical Evaluation, Near-Ties, and Falsification Controls}
+
+Scientific credibility requires reporting where a physical measurement excels, where it ties, and where it fails. Table~\ref{tab:sci} and Figure~\ref{fig:s2}a report head-to-head evaluations across six real experimental domains ($142{,}456+$ total observations) with zero cherry-picking:
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Multi-domain empirical error-detection and structure-discrimination AUROC ($142{,}456+$ observations).}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X r r r r}
+    \toprule
+    \textbf{Experimental System \& Physical / Neural Scale} & \textbf{Single-Slice $A_{\tau}$} & \textbf{Shannon $H(\mathbf{p})$} & \textbf{Quadratic $M_2^{1/2}$} & \textbf{Quartic $M_4^{1/4}$} \\
+    \midrule
+    1A. HELEN Forward Temporal Forecast ($1{,}920$ obs) & $0.80947$ & $0.84938$ & $0.84938$ & $\mathbf{0.85761}$ \\
+    1B. HELEN Retrograde Distribution Shift ($1{,}920$ obs)$^{\dagger}$ & $0.57916$ & $0.56673$ & $\mathbf{0.59453}$ & $0.58541$ \\
+    2. 3D PSF + Rician MRI Brain Phantoms ($138{,}240$ voxels)$^{\ddagger}$ & $0.98408$ & $0.99829$ & $\mathbf{0.99862}$ & $0.99858$ \\
+    3. Dorothy Allen CCFv3 Brain Atlas ($256$-patch attention) & $0.93280$ & $0.87324$ & $0.90923$ & $\mathbf{0.93380}$ \\
+    4A. BioBERT PubMed Biomedical Held-Out ($40 \times 28{,}996$) & $\mathbf{0.77370}$ & $0.69560$ & $0.72120$ & $0.74680$ \\
+    4B. BioBERT PubMed Biomedical All-120 ($120 \times 28{,}996$)$^{\ast}$ & $0.75230$ & $\mathbf{0.78390}$ & $0.76940$ & $0.76500$ \\
+    5. Live Autoregressive \texttt{Qwen2.5-0.5B} ($60 \times 151{,}936$) & $0.77720$ & $0.81450$ & $\mathbf{0.83820}$ & $0.83030$ \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{1.5pt}
+  {\scriptsize $^{\dagger}$Selective abstention on top-$20\%$ Gini uncertainty ($1 - M_2$) lifts accuracy under retrograde shift from $58.96\%$ ($59.53\%$ Shannon) to $\mathbf{64.39\%}$ ($+4.86$~pp). $^{\ddagger}$High-SNR practical tie ($\Delta \approx 0.0003$). $^{\ast}$Preserved baseline win: Shannon leads full-120 BioBERT AUROC ($0.78390$), whereas $M_4^{1/4}$ lowers selective error at $70\%$ coverage ($41.7\%$ vs.\ $42.9\%$).}
+  \label{tab:sci}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_sci_2.png}
+  \caption{\textbf{Multi-Domain Empirical Matrix \& Closed-Loop Control.} (a)~Polynomial filtrations dominate whenever diffuse background attention or large-vocabulary tails are active, while preserving the full-sample BioBERT All-120 baseline control ($^{\ast}$). (b)~In a $30$-episode $\times$ $40$-step dynamical trap experiment with matched-rate random intervention controls, $A_{\tau} \to M_4^{1/4}$ feedback lifts recovery from $0\%$ (OFF) and $48\%$ (random) to $\mathbf{100\%}$ (Wilcoxon signed-rank $p = 8.50 \times 10^{-7}$).}
+  \label{fig:s2}
+\end{figure}
+
+\paragraph{Explicit Negative Controls and Preclinical Epistemic Boundaries.}
+Three falsification results prevent over-interpretation:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+  \item \textbf{Calibration Coupling Penalty:} Adding a differentiable Accessible Volume penalty directly into training loss over $120{,}000$ synthetic token pairs degrades Expected Calibration Error ($\mathrm{ECE} = 0.0100 \to 0.0388$), proving that training must retain strictly proper scoring rules while spectral filtration operates strictly at inference time.
+  \item \textbf{Unaligned Bidirectional Divergence Failure:} Naive forward-versus-retrograde Jensen--Shannon divergence $D_{\mathrm{JS}}(\mathbf{p}_{\mathrm{fwd}} \parallel \mathbf{p}_{\mathrm{retro}})$ on HELEN without temporal index alignment yields $\mathrm{AUROC} = 0.40870 < 0.50$ ($40.625\%$ alignment).
+  \item \textbf{Preclinical Scope Boundary:} Consistent with $\text{measurement} \neq \text{evidence} \neq \text{belief update} \neq \text{action}$, all Dorothy CCFv3 and BioBERT evaluations operate strictly as preclinical computational analyses requiring independent experimental validation.
+\end{enumerate}
+
+\paragraph{Canonical Data Archive \& Citation.}
+Full reproduction scripts, SHA-256 manifests, and page galleries are available at \href{https://github.com/Nicholas-Michael-Kloster/research-papers}{github.com/Nicholas-Michael-Kloster/research-papers}~\cite{kloster2026canonical} and \href{https://github.com/Nicholas-Michael-Kloster/next-token-predictability}{github.com/Nicholas-Michael-Kloster/next-token-predictability}.
+
+\begin{thebibliography}{3}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\footnotesize
+\bibitem{tsallis1988} C.~Tsallis, ``Possible generalization of Boltzmann--Gibbs statistics,'' \emph{Journal of Statistical Physics}, vol.~52, pp.~479--487, 1988.
+\bibitem{lieb2001} E.~H. Lieb and M.~Loss, \emph{Analysis}, 2nd~ed., Graduate Studies in Mathematics, vol.~14. Providence, RI: AMS, 2001.
+\bibitem{kloster2026canonical} N.~M. Kloster, ``Beyond neural scaling limits and runtime Shannon entropy: Accessible volume, operational metacognition, and decoupled closed-loop control,'' Technical Report, Nuclide Research, Dec.~2026. \url{https://www.nuclide-research.com/}
+\end{thebibliography}
+
+\end{document}
