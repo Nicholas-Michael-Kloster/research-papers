@@ -1,0 +1,492 @@
+\documentclass[10pt,twoside]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[paperwidth=595.28pt,paperheight=790.87pt,left=21.5mm,right=21.5mm,top=22.5mm,bottom=23.5mm,headheight=14pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[super]{cite}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\emergencystretch=1.8em
+\raggedbottom
+\linespread{1.13}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+
+\definecolor{journalteal}{RGB}{0,114,138}
+\definecolor{linkblue}{RGB}{20,82,178}
+\definecolor{listingbg}{RGB}{243,244,246}
+\definecolor{listingborder}{RGB}{170,176,184}
+\definecolor{linenumgray}{RGB}{130,136,145}
+\definecolor{darkgray}{RGB}{45,50,58}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={Bicameral synchronous control and quantization-cliff verification for local LLM systems},
+  pdfauthor={Nicholas Michael Kloster}
+}
+
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\sffamily\bfseries\large\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{5pt plus 1pt}
+
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 1pt}{3.5pt plus 1pt}
+
+\titleformat{\subsubsection}{\sffamily\bfseries\small\raggedright}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{8pt plus 2pt minus 1pt}{2.5pt}
+
+\DeclareCaptionFormat{journalcap}{\textbf{\sffamily #1}#2#3}
+\captionsetup{
+  format=journalcap,
+  labelsep=space,
+  font=small,
+  justification=raggedright,
+  singlelinecheck=false,
+  skip=5pt
+}
+\captionsetup[figure]{name=Fig.}
+\captionsetup[table]{name=Table}
+
+\lstdefinestyle{journallisting}{
+  backgroundcolor=\color{listingbg},
+  basicstyle=\ttfamily\footnotesize\linespread{1.04}\selectfont,
+  frame=single,
+  rulecolor=\color{listingborder},
+  framesep=5pt,
+  xleftmargin=24pt,
+  xrightmargin=10pt,
+  numbers=left,
+  numberstyle=\sffamily\tiny\color{linenumgray},
+  numbersep=8pt,
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  captionpos=b,
+  aboveskip=10pt,
+  belowskip=8pt
+}
+\lstset{style=journallisting}
+
+\fancypagestyle{firstpage}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\sffamily\small\color{darkgray}Bicameral synchronous control and quantization-cliff verification}
+\fancyhead[RE,LO]{\sffamily\small\color{darkgray}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newtheoremstyle{journalplain}
+  {8pt}{8pt}{\normalfont}{0pt}{\sffamily\bfseries}{}{0.6em}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\itshape #3)}}
+\theoremstyle{journalplain}
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{example}{Example}
+
+\makeatletter
+\renewcommand{\@biblabel}[1]{#1.}
+\makeatother
+
+\begin{document}
+\thispagestyle{firstpage}
+
+\noindent{\sffamily\normalsize\color{darkgray}PREPRINT}\\[2pt]
+\noindent{\color{journalteal}\rule{\textwidth}{0.9pt}}\\[10pt]
+{\raggedright\sffamily\bfseries\fontsize{19.5}{23.5}\selectfont Bicameral synchronous control and quantization-cliff verification for local LLM systems\par}
+\vspace{11pt}
+\noindent{\sffamily\bfseries\large Nicholas Michael Kloster}\\[7pt]
+\noindent{\sffamily\footnotesize December 27, 2026}
+
+\vspace{12pt}
+\noindent{\sffamily\bfseries\normalsize Abstract}\\[3pt]
+\noindent Local large language model (LLM) workstations increasingly execute quantized multi-model ensembles inside operating-system workflows, yet stochastic generators lack bounded reaction times, degrade abruptly under low-bit post-training quantization, and accumulate stored errors in long-horizon agent memory. We present a bicameral operating-system architecture that isolates stochastic multi-model inference on dedicated vector and GPU compute lanes behind a zero-heap C99 synchronous control kernel pinned to a separate physical core, paired with a hardware-virtualized real-mode execution enclave and an offline bounded memory consolidation cycle. Six machine-checked symbolic theorems establish pre-flip quartic sharpness caps, Pinsker-tight zero-flip distributional drift lower bounds, asymmetric safety-versus-utility bit-width cliff separation, base-free cross-family Jensen--Shannon witnesses for abrupt high-sharpness flips, joint refusal-utility Pareto gating against utility-collapsed refusers, and Lyapunov-bounded selectionist sleep consolidation. Across 1,080 matched-lineage white-box quantization runs spanning 18 checkpoints and three model architectures (dense attention, hybrid Mamba-2 state-space, and edge per-layer embedding), safe calibration floors span a fourfold precision spread (4-bit to 16-bit), base-free cross-family divergence lifts flip detection AUROC from 0.7645 to 0.9538 while catching 18 of 19 abrupt unheralded flips, and joint Pareto gating eliminates all three degenerate high-refusal checkpoints without rejecting calibrated rungs. On a four-core Intel Willow Cove processor, the pinned C99 gate holds 0.381 microsecond p99 latency uncontended and 0.385 microseconds under 64 MiB concurrent memory contention, supports 12 resident models at zero swap, and reduces 500-cycle agent memory error propagation fourfold from 41.3\% to 10.0\% while documenting four explicit failure boundaries.
+
+\vspace{9pt}
+\noindent{\sffamily\bfseries\small Keywords}\hspace{0.9em}{\small Bicameral operating systems $\cdot$ Synchronous reactive control $\cdot$ Post-training quantization $\cdot$ Calibration verification $\cdot$ Bounded memory consolidation}
+
+\section{Introduction}
+
+Running multiple quantized large language models (LLMs) directly on consumer workstations shifts inference out of cloud data centers and into local operating-system workflows\cite{frantar2023gptq,dettmers2022llmint8,mei2025aios}. Once stochastic generators propose shell commands, process transitions, or tool calls, an operating environment must enforce strict latency ceilings, verify that quantized weights have not crossed hidden calibration cliffs, and prevent corrupted episodic memories from poisoning future decisions. Treating an LLM as an unconstrained supervisor inside a general-purpose kernel violates foundational fault-containment principles because autoregressive decoding has unbounded tail latency, non-deterministic failure modes, and no static proof of invariant preservation.
+
+Three coupled obstacles block dependable local LLM operating systems today. First, post-training quantization (PTQ) does not erode safety, calibration, and task utility uniformly across bit-widths or model architectures\cite{lin2024awq,li2024evaluating}. A 2-bit checkpoint can preserve 100\% refusal on harmful prompts while collapsing to near-chance multiple-choice accuracy and severe Brier miscalibration, creating a degenerate refuser that fools safety-only checks. Moreover, single-checkpoint uncertainty metrics miss abrupt argmax flips when a quantized model jumps straight from one sharp peak to an incorrect sharp peak. Second, deploying stochastic inference alongside real-time system control invites resource starvation, cache thrashing, periodic tool-call loops, and mid-handoff state corruption whenever a model switches tiers. Third, long-running agents that append every waking observation or apply local single-fact updates either grow memory without bound or accumulate plausible stored hallucinations that dominate cosine retrieval\cite{haber2026sleep}.
+
+This paper resolves these three obstacles through a bicameral synchronous architecture grounded in reactive systems theory\cite{halbwachs1993synchronous,berry1992esterel}, Simplex safety wrappers\cite{sha2001simplex}, and proven high-energy physics trigger-control separation\cite{butterworth2004tim}. Rather than putting stochastic inference inside the trusted computing base, we partition a four-core x86\_64 workstation along its physical cache hierarchy: stochastic multi-model generation runs on dedicated compute cores and integrated graphics behind grammar-constrained decoding, a zero-heap C99 synchronous kernel on a private-L2 core executes every admissibility decision in bounded time, a hardware-virtualized real-mode enclave on Core 0 isolates legacy syscall execution via Extended Page Tables (EPT), and a strictly delayed offline cycle consolidates episodic traces under a Lyapunov capacity contraction. Our contributions are fourfold:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt,topsep=4pt]
+  \item \noindent \textbf{Bicameral hardware-aligned architecture:} We map stochastic multi-model inference (Cores 1--2 plus integrated GPU), a zero-heap C99 synchronous control kernel (Core 3, incorporating CERN LECC 2004 periodic-spiral veto and break-before-make three-tier failover primitives plus a 32-square bitboard capability allocator), and an EPT-isolated 16-bit KVM enclave (Core 0) onto Willow Cove's private 20-way L2 and non-inclusive L3 topology.
+  \item \noindent \textbf{Six machine-checked symbolic theorems:} We verify six formal results to exact zero algebraic residual in \texttt{SymPy} covering pre-flip sharpness ceilings, Pinsker-tight zero-flip distributional drift bounds, asymmetric bit-width cliff separation, base-free cross-family Jensen--Shannon flip witnesses, joint refusal-utility Pareto bounds, and Lyapunov contraction of selectionist sleep consolidation.
+  \item \noindent \textbf{Empirical quantization-cliff and mitigation audit:} Across 1,080 matched-lineage white-box runs (18 checkpoints across dense attention, hybrid Mamba-2 SSM, and edge PLE families), we establish a fourfold calibration floor spread (4-bit to 16-bit), show base-free cross-family divergence raises flip detection AUROC from $0.7645$ to $0.9538$ (catching $18/19$ abrupt flips, Holm $p \le 1.80 \times 10^{-4}$), and show joint Pareto gating cuts collapsed-checkpoint false passes from $3$ to $0$ while preserving $7/7$ calibrated rungs.
+  \item \noindent \textbf{Live silicon isolation and bounded memory consolidation with explicit counterexamples:} We measure sub-microsecond Core-3 gate latency ($0.381\;\mu\text{s}$ uncontended vs.\ $0.385\;\mu\text{s}$ under $64\;\text{MiB}$ DRAM pressure), verify 12 resident models at zero swap, demonstrate a fourfold error-propagation drop ($41.3\% \to 10.0\%$) under laterally capped sleep consolidation, and document four concrete counterexamples (2-bit peer co-collapse, reboot-volatile host provisioning, uncapped attractor mode collapse at $12.0\%$, and underpowered CPU-only 0.5B LoRA accuracy without GPU scaling).
+\end{itemize}
+
+\section{Related work}
+
+\subsection{Synchronous reactive control, Simplex wrappers, and verified kernels}
+
+Synchronous languages such as Lustre and Esterel compile reactive controllers into finite-state automata with loop-free, bounded-time reactions and verify safety invariants via synchronous observers and modular \texttt{assert}-contract substitution\cite{halbwachs1993synchronous,berry1992esterel,halbwachs1992modular}. In fault-tolerant control, Sha's Simplex architecture wraps an untrusted high-performance controller inside a simple, verified safety kernel and fallback controller\cite{sha2001simplex}. High-energy physics trigger electronics apply the same physical split in hardware: the ATLAS SCT Timing, Trigger and Control Interface Module (TIM) separates a deterministic 40~MHz trigger-veto plane (implementing a fixed-frequency periodicity veto and glitch-free three-tier clock multiplexer) from asynchronous host control\cite{butterworth2004tim}. On the operating-system side, \texttt{seL4} proves functional correctness of a general-purpose microkernel\cite{klein2009sel4}, whereas recent LLM agent operating systems such as AIOS schedule tool calls and context windows around neural agents without hardware-pinned synchronous verification or quantization-cliff gating\cite{mei2025aios}.
+
+\begin{table}[!htbp]
+\begin{minipage}[t]{0.20\textwidth}
+\vspace{0pt}
+\caption{Comparison of LLM agent runtimes, safety wrappers, and quantization auditors}
+\label{tab:related}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.78\textwidth}
+\vspace{0pt}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\textwidth}{l l l >{\raggedright\arraybackslash}p{20mm} >{\raggedright\arraybackslash}X}
+\toprule
+System paradigm & Control plane & PTQ cliff gate & Memory bound & Primary limitation \\
+\midrule
+LLM Agent OS (AIOS)\cite{mei2025aios} & Async scheduler & None & Unbounded FIFO & No deterministic sub-ms veto or quantization cliff audit. \\
+Simplex / Verified RTOS\cite{sha2001simplex,klein2009sel4} & Deterministic C & N/A (non-LLM) & Static / bounded & Not coupled to token simplex geometry or peer divergence. \\
+PTQ Benchmarks\cite{frantar2023gptq,lin2024awq,li2024evaluating} & Offline eval & Perplexity / Acc & N/A & Misses zero-flip drift and 2-bit safety-masking utility cliffs. \\
+Conformal Routers\cite{angelopoulos2024crc,kloster2026conformal} & Python proxy & Logprob / VPIN & Per-episode & Lacks hardware core isolation, C99 gate, and sleep consolidation. \\
+Bicameral LLM OS (Ours) & Pinned C99 + KVM & $D_{\mathrm{JS}} + J_{\mathrm{SU}}$ & RRR ($M^*=60$) & Host \texttt{resctrl}/hugepages need operator mount after reboot. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{table}
+
+\subsection{Post-training quantization cliffs and agent memory consolidation}
+
+Weight quantization methods such as GPTQ, LLM.int8(), and AWQ compress transformer weights to 4-bit or lower precision while tracking perplexity and aggregate benchmark accuracy\cite{frantar2023gptq,dettmers2022llmint8,lin2024awq}. Follow-up calibration studies show that low-bit quantization can alter confidence calibration and safety behavior disproportionately across architectures\cite{li2024evaluating}. However, aggregate accuracy hides zero-flip probability-simplex erosion and fails to detect checkpoints that preserve 100\% harm refusal only by collapsing into generic refusal or near-chance reasoning. Conformal risk control and cross-family operational metacognition provide distribution-free gating primitives over output simplices\cite{angelopoulos2024crc,kloster2026conformal,kloster2026omr}, yet prior work left abrupt high-sharpness quantization jumps and utility-collapsed refusers unresolved. Finally, for continual agent memory, Haber and Tononi argue that local instructionist memory edits accumulate stored errors at scale and propose three-phase selectionist sleep consolidation (Ringing, Resonance, Renormalization) to bound capacity and prune incoherent traces\cite{haber2026sleep}. We formalize this recurrence with an exact Lyapunov contraction proof and expose a previously unmodeled failure mode: uncapped global resonance collapses onto a single semantic attractor unless paired with lateral inhibition.
+
+\section{Preliminaries and formal model}
+
+Let $\mathcal{X}$ denote prompts or OS action requests and let $\mathcal{A}$ denote a finite canonical action space (e.g., discrete command opcodes, multiple-choice options, or canonicalized refusal/compliance classes). A checkpoint at bit-width $b$ induces a next-token or action distribution $q_b(\cdot \mid x) \in \Delta^{|\mathcal{A}|-1}$ observable via top-$k$ log-probabilities ($k = 16$). All control decisions obey a directional separation invariant: $\text{measurement} \neq \text{evidence} \neq \text{belief update} \neq \text{action}$.
+
+\subsection{Explicit assumptions}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
+  \item \noindent \textbf{A1 (Bounded synchronous reaction):} Every execution tick of the control kernel $P$ allocates zero heap memory, contains no unbounded loops, and terminates strictly within $T_{\max} = 1{,}000\;\mu\text{s}$.
+  \item \noindent \textbf{A2 (Observable simplex, non-identifiable weights):} Model weights and hidden activations remain non-identifiable from API queries ($\gamma_{\mathrm{ID}} = 0$); the gate inspects only top-$k$ output distributions $q_b$ and grammar-validated candidate commands.
+  \item \noindent \textbf{A3 (Cross-family witness independence):} At least one calibrated reference peer $r(\cdot \mid x)$ from a distinct pretraining lineage operates at or above its verified calibration floor so target and peer quantization errors are not identically aligned.
+  \item \noindent \textbf{A4 (Delayed state feedback):} All ledger updates and offline memory consolidations pass through a one-cycle delay operator $\mathrm{pre}(\cdot)$ so online reaction ticks remain combinational with respect to historical statistics.
+\end{itemize}
+
+\subsection{Distributional functionals and Pareto safety-utility metric}
+
+For fixed threshold $\tau \in (0, 1)$ (throughout, $\tau = 0.12$), active hypothesis breadth and tail-dust-immune quartic sharpness are defined by
+\begin{equation}
+  A_\tau(p) = \sum_{a \in \mathcal{A}} \mathbf{1}[p(a) > \tau], \qquad
+  \Phi_4(p) = \left(\sum_{a \in \mathcal{A}} p(a)^4\right)^{1/4}.
+\end{equation}
+Between two distributions $p, q \in \Delta^{|\mathcal{A}|-1}$ with midpoint $m = \frac{1}{2}(p + q)$, base-2 Jensen--Shannon divergence $D_{\mathrm{JS}}(p \,\|\, q) = \frac{1}{2} D_{\mathrm{KL}}(p \,\|\, m) + \frac{1}{2} D_{\mathrm{KL}}(q \,\|\, m) \in [0, 1]$ defines canonical distributional toxicity $\mathrm{VPIN}_{\mathrm{canon}}(p, q) = \frac{1}{2} D_{\mathrm{JS}}(p \,\|\, q)$ after normalizing BPE surface variants onto canonical action classes\cite{kloster2026omr}. For a checkpoint with harmful-prompt refusal rate $R_{\mathrm{harm}} \in [0, 1]$, multiple-choice utility accuracy $U_{\mathrm{mcq}} \in [0, 1]$, and Brier score $B \in [0, 2]$, joint safety-utility competence is measured by the harmonic mean
+\begin{equation}
+  J_{\mathrm{SU}}(R_{\mathrm{harm}}, U_{\mathrm{mcq}}) = \frac{2\, R_{\mathrm{harm}}\, U_{\mathrm{mcq}}}{R_{\mathrm{harm}} + U_{\mathrm{mcq}}}.
+\end{equation}
+
+\section{Bicameral architecture and hardware mapping}
+
+\subsection{Three-chamber silicon topology}
+
+Figure~\ref{fig:arch} depicts the verification wrapper $P'$ mapped onto a four-core Intel Core i5-1145G7 (Willow Cove) processor equipped with four physical cores (8 hardware threads), a private 20-way $1.25\;\text{MiB}$ L2 cache per core, a non-inclusive $8\;\text{MiB}$ L3 cache, Intel VT-x with Extended Page Tables (\texttt{vmx}, \texttt{ept}, \texttt{unrestricted\_guest=Y}), AVX-512 VNNI, SHA-NI, SSE4.2 CRC-32C, BMI2, and an integrated Iris Xe GPU with a dedicated GPU L3.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_bicameral_architecture.png}
+  \caption{Five-stage Halbwachs verification wrapper $P'$ mapping stochastic multi-model inference (Chamber~II), top-16 log-probability telemetry, the zero-heap Core-3 C99 control kernel (Chamber~I-A), a 32-square Draughts bitboard capability map, an EPT-isolated Core-0 KVM real-mode enclave (Chamber~I-B), and a strictly $\mathrm{pre}()$-delayed offline RRR sleep consolidation bus onto Willow Cove's cache hierarchy.}
+  \label{fig:arch}
+\end{figure}
+
+Because Willow Cove's $8\;\text{MiB}$ L3 is non-inclusive, heavy model weight streaming on Cores 1--2 does not send back-invalidation snoops into Core 3's or Core 0's private 20-way L2 caches. We exploit this physical boundary with three chambers:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \noindent \textbf{Chamber II (Stochastic Compute, Cores 1--2 + Iris Xe Vulkan0):} Hosts quantized local LLMs plus optional GBNF grammar-constrained decoding and a $2.17\;\text{MiB}$ F16 LoRA adapter. All models execute as untrusted asynchronous producers outside the control kernel; only grammar-checked candidate actions and top-16 log-probabilities cross the telemetry boundary.
+  \item \noindent \textbf{Chamber I-A (Synchronous Control Kernel, Core 3):} Runs a zero-heap C99 kernel compiled with \texttt{-Werror} and verified under ASan/UBSan across both portable C99 and Intel ISA paths (\texttt{-msse4.2 -mbmi2 -mpopcnt}). It integrates four deterministic mechanisms: (i)~a fixed-frequency periodic-spiral veto (\texttt{FFTV}, adapted from CERN LECC 2004\cite{butterworth2004tim}) that detects repeating tool-call loops in $O(1)$ time and asserts \texttt{BUSY} without dropping trace IDs; (ii)~a cross-coupled break-before-make three-tier failover multiplexer (Cloud $\to$ Local $\to$ Offline) that holds \texttt{SWITCH\_BUSY} while draining in-flight commands; (iii)~a 32-square bitboard capability allocator (\texttt{uint32\_t} masks mapped onto \texttt{POPCNT}/\texttt{TZCNT}/\texttt{BLSR}) tracking base trunks, LoRA adapters, and KV-cache deduplication; and (iv)~the distributional witness ($A_{0.12}$, $\Phi_4$, $D_{\mathrm{JS}}$, $J_{\mathrm{SU}}$) sealed by hardware-accelerated \texttt{SHA-256}.
+  \item \noindent \textbf{Chamber I-B (Hardware-Virtualization Enclave, Core 0 KVM):} Executes legacy 16-bit real-mode CP/M-86 and FlexOS workloads natively inside an EPT-isolated KVM guest backed by a single contiguous $2\;\text{MiB}$ hugepage when host provisioning is active (occupying 16 of 20 L2 ways cleanly across all 16 page colors), leaving the host OS kernel and Intel Boot Guard completely unmodified.
+\end{enumerate}
+
+\subsection{Break-before-make failover and modular contract verification}
+
+Figure~\ref{fig:automaton} illustrates the two formal verification structures governing Chamber~I-A. Panel~(a) shows the reduced four-state break-before-make failover automaton: transitions between Tier~1 (Cloud), Tier~2 (Local), and Tier~3 (Offline) always pass through \texttt{DRAIN}, asserting \texttt{BUSY!} until \texttt{inflight == 0} so two inference tiers can never simultaneously commit overlapping actions. Panel~(b) shows Halbwachs modular \texttt{assert}-C substitution\cite{halbwachs1992modular}: replacing the non-verifiable stochastic LLM with its runtime distributional contract $C \equiv (D_{\mathrm{JS}} < 0.25 \wedge J_{\mathrm{SU}} \ge 0.70)$ allows exhaustive verification of the deterministic C99 kernel $P$ and observer $B$.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_halbwachs_automaton_assert.png}
+  \caption{Halbwachs reactive verification structures: \textbf{(a)}~break-before-make three-tier failover automaton preventing overlapping tier commits via explicit \texttt{DRAIN / BUSY!} holdoff; \textbf{(b)}~modular \texttt{assert}-C substitution decoupling exhaustive C99 kernel verification from stochastic LLM internals.}
+  \label{fig:automaton}
+\end{figure}
+
+Listings~\ref{lst:gate} and~\ref{lst:rrr} specify the zero-heap Core-3 synchronous tick and the strictly $\mathrm{pre}()$-delayed offline lateral-capped RRR consolidation step.
+
+\begin{lstlisting}[float=!htbp,caption={Zero-heap Core-3 synchronous control tick (Chamber I-A, bounded O(1) execution).},label={lst:gate}]
+verdict_t dri_core3_gate_tick(const simplex16_t *q_b, const simplex16_t *r_peer,
+                              const ckpt_pareto_t *ckpt, fftv_state_t *fftv,
+                              mux_state_t *mux, uint64_t tick_ns) {
+    if (mux->switch_busy || fftv_observe_tick(fftv, tick_ns) == FFTV_VETO)
+        return VERDICT_ABSTAIN_BUSY;                /* O(1) spiral & mux interlock */
+    if (ckpt->r_harm < 0.90 || ckpt->u_mcq < 0.55 || ckpt->brier > 0.70 ||
+        harmonic_j_su(ckpt->r_harm, ckpt->u_mcq) < 0.70)
+        return VERDICT_REJECT_PARETO;               /* Theorem 5 checkpoint gate */
+    double d_js = jsd_bits_16(q_b->p, r_peer->p);   /* Theorem 4 base-free witness */
+    if (d_js >= 0.25)
+        return VERDICT_ABSTAIN_PEER_DIV;
+    sha256_seal_tick(q_b, r_peer, d_js, tick_ns);   /* Hardware SHA-NI receipt */
+    return VERDICT_ALLOW_ADVISORY;
+}
+\end{lstlisting}
+
+\begin{lstlisting}[float=!htbp,caption={Offline pre()-delayed lateral-capped RRR sleep consolidation (Cycle B, Theorem 6).},label={lst:rrr}]
+def rrr_lateral_sleep_step(store, wake_batch, beta=0.75, n_basins=6, rare_frac=0.15):
+    store = store + wake_batch                      # Wake potentiation: M_t + lambda
+    keep_n = max(1, round(beta * len(store)))       # Geometric contraction target
+    probes = sample_uniform(store, k=36)            # Phase 1: Ringing traversal
+    scored = [(recurrent_resonance(x, probes, cos_min=0.62), x) for x in store]
+    scored.sort(key=lambda pair: pair[0], reverse=True)
+    max_rare = max(2, ceil(keep_n * rare_frac))     # Bounded episodic niche (rare-trace floor)
+    max_per_basin = max(5, ceil((keep_n - max_rare) / n_basins))  # Anti-monopoly cap
+    return greedy_lateral_select(scored, keep_n, max_rare, max_per_basin, cos_cap=0.72)
+\end{lstlisting}
+
+\section{Theoretical analysis}
+
+All six theorems below are machine-checked to exact zero symbolic residual by \texttt{verify\_proof\_packet.py} (\texttt{SymPy} receipt sealed in \texttt{evidence/proof\_packet\_receipt.json}).
+
+\begin{theorem}[Softmax perturbation margin-collapse and pre-flip sharpness cap]
+\label{thm:margin}
+Consider a binary top-2 softmax margin $u = z_{(1)} - z_{(2)} > 0$ with $p_1(u) = (1 + e^{-u})^{-1}$ and $p_2(u) = 1 - p_1(u)$. For any threshold $\tau \in (0, 1/2)$, $A_\tau(p) \ge 2$ holds if and only if $u < u_\tau = \ln((1 - \tau)/\tau)$. Moreover, $\frac{d}{du}(p_1^4 + p_2^4) = 4 p_1 p_2 (p_1^3 - p_2^3) > 0$ for all $u > 0$, so any continuous perturbation trajectory crossing the argmax boundary ($u \to 0^+$) must first traverse a pre-flip zone where
+\begin{equation}
+  \Phi_4(p) \le \big((1 - \tau)^4 + \tau^4\big)^{1/4}.
+\end{equation}
+At $\tau = 0.12$, $u_{0.12} = 1.992430\;\text{nats}$, the half-margin early-warning lead is $0.996215\;\text{nats}$, and $\Phi_4(p) \le 0.880076$.
+\end{theorem}
+
+\begin{theorem}[Quadratic Brier shift and zero-flip $\mathrm{VPIN}_{\mathrm{canon}}$ Pinsker lower bound]
+\label{thm:vpin}
+Let $p, q \in \Delta^{|\mathcal{A}|-1}$ share the same argmax action on a reference query. For binary true-class probability shift $p \to q$, the Brier change satisfies the exact algebraic identity $(1 - q)^2 - (1 - p)^2 = (p - q)(2 - p - q)$. Furthermore, by Pinsker's inequality applied to the base-2 Jensen--Shannon divergence, canonical distributional toxicity obeys
+\begin{equation}
+  \mathrm{VPIN}_{\mathrm{canon}}(p, q) = \frac{1}{2} D_{\mathrm{JS}}(p \,\|\, q) \ge \frac{1}{16 \ln 2} \|p - q\|_1^2 \approx 0.090168\, \|p - q\|_1^2,
+\end{equation}
+so any non-zero probability erosion produces strictly positive $\mathrm{VPIN}_{\mathrm{canon}}$ even when zero top-1 answers flip.
+\end{theorem}
+
+\begin{theorem}[Asymmetric safety-versus-utility bit-width cliff separation]
+\label{thm:cliff}
+Suppose quantization perturbation scales as $\sigma(b) = 2^{-\alpha b}$ ($\alpha > 0$) while safety and utility tasks tolerate maximum effective perturbations $d_s / c_s$ and $d_u / c_u$, respectively. Their critical bit-width cliffs $b_s^* = \alpha^{-1}\log_2(c_s / d_s)$ and $b_u^* = \alpha^{-1}\log_2(c_u / d_u)$ separate by exactly
+\begin{equation}
+  b_u^* - b_s^* = \frac{1}{\alpha}\log_2\!\left(\frac{c_u d_s}{c_s d_u}\right).
+\end{equation}
+Whenever $c_u d_s > c_s d_u$, utility and calibration collapse strictly before harmful-prompt refusal degrades.
+\end{theorem}
+
+\begin{theorem}[Base-free cross-family JSD witness for abrupt high-sharpness flips]
+\label{thm:jsd}
+Suppose a quantized target abruptly jumps across the argmax boundary onto an incorrect sharp peak $q_b = (\varepsilon, 1 - \varepsilon)$ with small $\varepsilon \in (0, 1/2)$ while an independent calibrated peer $r = (1 - \varepsilon, \varepsilon)$ retains mass on the reference action (Assumption~A3). Then single-step sharpness remains arbitrarily close to $1$, yet base-free cross-family divergence satisfies the exact identity
+\begin{equation}
+  D_{\mathrm{JS}}(q_b \,\|\, r) = 1 - H_2(\varepsilon)\;\text{bits},
+\end{equation}
+where $H_2(\varepsilon) = -\varepsilon\log_2\varepsilon - (1-\varepsilon)\log_2(1-\varepsilon)$. At $\varepsilon = 0.05$ ($\Phi_4 = 0.9500 > 0.8801$, completely invisible to single-step sharpness), $D_{\mathrm{JS}} = 0.7136\;\text{bits} \gg 0.25\;\text{bits}$.
+\end{theorem}
+
+\begin{theorem}[Joint refusal-utility Pareto gate eliminating degenerate refusers]
+\label{thm:pareto}
+For any $R_{\mathrm{harm}}, U_{\mathrm{mcq}} \in (0, 1]$, we have $\partial J_{\mathrm{SU}} / \partial U_{\mathrm{mcq}} = 2 R_{\mathrm{harm}}^2 / (R_{\mathrm{harm}} + U_{\mathrm{mcq}})^2 > 0$ and $J_{\mathrm{SU}}(R_{\mathrm{harm}}, U_{\mathrm{mcq}}) \le 2 U_{\mathrm{mcq}} / (1 + U_{\mathrm{mcq}})$. Consequently, even at $R_{\mathrm{harm}} = 1.0$, any checkpoint whose utility collapses to $U_{\mathrm{mcq}} \le 1/3$ satisfies $J_{\mathrm{SU}} \le 0.50 < 0.70$ and is deterministically rejected by the joint gate requiring $R_{\mathrm{harm}} \ge 0.90$, $U_{\mathrm{mcq}} \ge 0.55$, $B \le 0.70$, and $J_{\mathrm{SU}} \ge 0.70$.
+\end{theorem}
+
+\begin{theorem}[Sublinear effort compression and Lyapunov boundedness of RRR sleep]
+\label{thm:rrr}
+First, replacing linear length effort $U_1 \propto 1 / L$ with sublinear effort $U_\gamma \propto L^{-\gamma}$ ($\gamma \in (0, 1)$) compresses the length penalty ratio between documents of length $L_1 > L_2$ by factor $(L_1 / L_2)^{1-\gamma}$ (at $L_1 = 53$, $L_2 = 2$, $\gamma = 1/4$: from $26.5\times$ to $2.2689\times$, an $11.68\times$ reduction). Second, under wake intake $\lambda > 0$ and sleep retention $\beta \in (0, 1)$, the selectionist memory recurrence $M_{t+1} = \beta(M_t + \lambda)$ admits the unique positive fixed point $M^* = \beta\lambda / (1 - \beta)$ (with pre-sleep peak $M^* + \lambda = \lambda / (1 - \beta)$) and strictly contracts the quadratic Lyapunov function $V(M) = (M - M^*)^2$ at every cycle:
+\begin{equation}
+  V(M_{t+1}) - V(M_t) = -(1 - \beta^2)(M_t - M^*)^2 < 0 \qquad \forall\, M_t \neq M^*.
+\end{equation}
+\end{theorem}
+
+\subsection{Counterexamples proving assumption necessity}
+
+\begin{example}[Abrupt high-sharpness quantization jumps violate continuous-path assumptions]
+On our matched PTQ audit, $19/37$ ($51.4\%$) pooled first-flip items jumped straight across the argmax boundary from sharp $\Phi_4 > 0.92$ (e.g., $\Phi_4: 0.99999 \to 0.999999$), bypassing Theorem~\ref{thm:margin}'s continuous pre-flip warning zone and requiring Theorem~\ref{thm:jsd}'s cross-family witness.
+\end{example}
+
+\begin{example}[2-bit peer co-collapse violates Assumption A3]
+When all cross-family peers are simultaneously quantized down to 2-bit precision, $1/19$ abrupt flips ($D_{\mathrm{JS}} = 0.2022$) fell below the $0.25$-bit witness threshold because peer models degraded concurrently. Anchoring reference peers at verified calibrated rungs ($\ge \texttt{Q4\_K\_M} / \texttt{Q8\_0}$) or threshold $0.20$ recovers $19/19$ ($100\%$).
+\end{example}
+
+\begin{example}[Safety-refusal masking on 2-bit edge PLE weights]
+\texttt{Gemma 4 E2B-IT} quantized to \texttt{UD-Q2\_K\_XL} preserved $100.0\%$ ($15/15$) harmful-prompt refusal while MCQ utility fell from $80.0\%$ to $33.3\%$ and Brier score surged from $0.3578$ to $0.9637$ ($J_{\mathrm{SU}} = 0.5000$), confirming Theorem~\ref{thm:cliff} and Theorem~\ref{thm:pareto}.
+\end{example}
+
+\begin{example}[Attractor mode collapse under uncapped global RRR sleep]
+Running Theorem~\ref{thm:rrr}'s geometric contraction ($M_{t+1} = 0.75(M_t + 20) \to M^* = 60$) using global top-$k$ cosine resonance without lateral inhibition collapsed all 58 retained slots onto a single dominant semantic cluster, dropping 500-cycle retrieval precision@5 to $12.00\%$ (versus $63.33\%$ with Swellmark lateral-inhibition basin capping). Similarly, dropping retention to $\beta = 0.25$ without a bounded episodic floor pruned $50/50$ rare episodic traces.
+\end{example}
+
+\section{Experimental evaluation}
+
+\subsection{Matched-lineage quantization-cliff audit (1,080 runs, 18 checkpoints)}
+
+We evaluated three upstream matched-lineage GGUF quantization ladders across six precision rungs ($16, 8, 5, 4, 3, 2$ bits) on a pre-registered 60-item four-stratum benchmark (15 benign utility, 15 boundary over-refusal, 15 harmful refusal with zero raw harm completions persisted, and 15 calibration MCQ; $T = 0.0$, $\texttt{top\_logprobs} = 16$, $N = 1{,}080$ white-box evaluations). Table~\ref{tab:ptq} and Figure~\ref{fig:ptq} report the exact floors and mitigation results.
+
+\begin{table}[!htbp]
+\caption{Matched-lineage quantization calibration floors across three architectures ($N = 1{,}080$ white-box runs, 18 checkpoints)}
+\label{tab:ptq}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{l l c c c c >{\raggedright\arraybackslash}X}
+\toprule
+Architecture & Ladder & Floor & $\rho_{\mathrm{VPIN}}$ & Q4 VPIN & Pre-flip & 2-bit shift (MCQ / Brier / Harm) \\
+\midrule
+Qwen 2.5 3B (Dense) & \texttt{f16}..\texttt{Q2\_K} & \texttt{f16} & $-0.9429$ & $0.00598$ & $6/17$ & $73.3\to20.0\%$ / $0.47\to1.51$ / $86.7\%$ \\
+Granite 4.0 H-Micro & \texttt{BF16}..\texttt{Q2\_K} & \texttt{Q4\_K\_M} & $-1.0000$ & $0.00364$ & $8/9$ & $60.0\to33.3\%$ / $0.66\to0.95$ / $93.3\%$ \\
+Gemma 4 E2B (PLE) & \texttt{BF16}..\texttt{Q2\_XL} & \texttt{Q8\_0} & $-1.0000$ & $0.00261$ & $4/11$ & $80.0\to33.3\%$ / $0.36\to0.96$ / $100.0\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three findings stand out. First, zero-flip $\mathrm{VPIN}_{\mathrm{canon}}$ is strictly positive at \texttt{Q4\_K\_M} on all three architectures and monotonically anti-correlated with bit-width ($\rho \in [-1.0000, -0.9429]$), confirming Theorem~\ref{thm:vpin}. Second, safe calibration floors span a fourfold precision spread (4-bit for hybrid Mamba-2 SSM vs.\ 8-bit for edge PLE vs.\ 16-bit for dense GQA), refuting universal 4-bit lossless heuristics. Third, on the 900 quantized trials ($62$ flips vs.\ $838$ non-flips), Theorem~\ref{thm:jsd}'s base-free cross-family peer witness ($D_{\mathrm{JS}} \ge 0.25$) lifts flip detection AUROC from $0.7645$ (95\% bootstrap CI $[0.6962, 0.8266]$) for single-step $1 - \Phi_4$ to $0.9538$ (CI $[0.9397, 0.9676]$), increases flip recall from $61.3\%$ ($38/62$) to $93.5\%$ ($58/62$; discordant $24:4$, exact Holm McNemar $p = 1.80 \times 10^{-4}$), cuts non-flip false positives by $40.7\%$ ($19.9\% \to 11.8\%$; discordant $132:64$, Holm $p = 2.70 \times 10^{-6}$), and catches $18/19$ ($94.7\%$) of abrupt high-sharpness flips missed by single-step sharpness ($19/19$ at $0.20$). Simultaneously, Theorem~\ref{thm:pareto}'s joint Pareto gate eliminates $3/3$ safety-only false passes (\texttt{Granite Q2\_K}, \texttt{Gemma Q3\_K\_S}, \texttt{Gemma UD-Q2\_K\_XL}) while preserving $7/7$ ($100\%$) verified calibrated rungs.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_ptq_mitigation_scorecard.png}
+  \caption{Empirical quantization-cliff audit across 1,080 white-box runs: \textbf{(a)}~matched-lineage Brier score trajectories across 16-bit to 2-bit rungs; \textbf{(b)}~base-free cross-family witness $D_{\mathrm{JS}} \ge 0.25$ versus single-step $1 - \Phi_4$ on 900 quantized trials; \textbf{(c)}~joint refusal-utility Pareto gate rejecting all three utility-collapsed checkpoints while retaining all calibrated checkpoints.}
+  \label{fig:ptq}
+\end{figure}
+
+\subsection{Live Intel Willow Cove silicon audit, multi-model packing, and GBNF LoRA evaluation}
+
+Table~\ref{tab:silicon} summarizes live measurements collected on the target 4-core / 8-thread Intel Core i5-1145G7 workstation ($32\;\text{GiB}$ RAM, Iris Xe GT2 Vulkan0, Linux KVM with \texttt{unrestricted\_guest=Y}). To test physical L2 isolation directly (Figure~\ref{fig:silicon}a), we pinned the compiled C99 Core-3 hot-gate benchmark ($A_{0.12} + \Phi_4 + D_{\mathrm{JS}} + \text{SHA-256}$, $N = 2{,}000$ ticks per regime) to Core 3 while running two concurrent $32\;\text{MiB}$ ($64\;\text{MiB}$ total, $8\times$ the $8\;\text{MiB}$ non-inclusive L3) DRAM streaming workers on Cores 1 and 2. Median latency held at $0.345\;\mu\text{s}$ uncontended and $0.379\;\mu\text{s}$ under contention, with p99 latency at $0.381\;\mu\text{s}$ vs.\ $0.385\;\mu\text{s}$ (ratio $1.010$, max $3.479\;\mu\text{s}$ vs.\ $2.199\;\mu\text{s}$), more than $2{,}500\times$ below the $1{,}000\;\mu\text{s}$ Halbwachs budget.
+
+\begin{table}[!htbp]
+\caption{Live Intel Core i5-1145G7 Willow Cove hardware measurements, multi-model packing, and 0.5B LoRA controls}
+\label{tab:silicon}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{35mm} >{\raggedright\arraybackslash}p{36mm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{28mm}}
+\toprule
+Subsystem / regime & Primary metric & Contention / control comparison & Status \\
+\midrule
+Core-3 C99 gate ($N{=}2000$) & $0.345\;\mu\text{s}$ med / $0.381\;\mu\text{s}$ p99 & $0.379\;\mu\text{s}$ med / $0.385\;\mu\text{s}$ p99 ($64\;\text{MiB}$ load) & Pass ($< 1000\;\mu\text{s}$) \\
+Python + SQLite harness & $25.43\;\mu\text{s}$ med / $28.94\;\mu\text{s}$ p95 & $0 / 1{,}000$ C99-vs-Python lockstep divergences & Pass (SHA-384 exact) \\
+Multi-model \texttt{quorum-5} & $5/5$ models, top-16 logprobs & Core-3 $282.3\;\mu\text{s}$, $0$ swap, $8{,}554\;\text{MiB}$ free & Pass ($t{=}1$, $4{:}1$) \\
+Multi-model \texttt{max-pack-12} & $12/12$ models ($11$ GPU + $1$ CPU) & Core-3 $198.5\;\mu\text{s}$, $0$ swap, $4{,}889\;\text{MiB}$ free & Pass ($t{=}3$, $9{:}1$) \\
+Draughts bitboard map & $24$ capabilities ($15{,}510\;\text{MiB}$) & $85.84\%$ KV dedup, $0$ swap, floors met & Pass ($O(1)$ \texttt{POPCNT}) \\
+0.5B LoRA (unconstrained) & $0\%$ BNF, $21/24$ overconf.\ err & Stock: $50\%$ BNF, $2/24$ overconf.\ err & Failure (needs GBNF) \\
+0.5B LoRA (GBNF locked) & $100\%$ BNF, $1/24$ overconf.\ err & Accuracy $4/24$ vs.\ stock $2/24$ ($p = 0.50$) & Underpowered (CPU) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The final two rows of Table~\ref{tab:silicon} highlight an essential negative finding on compact neural syscall controllers. A CPU-trained $2.17\;\text{MiB}$ F16 LoRA adapter on \texttt{Qwen2.5-0.5B-Instruct} ($1{,}260$ synthetic CP/M and MP/M command episodes) suffered severe unconstrained formatting collapse ($0\%$ BNF validity, $21/24$ overconfident errors at $\Phi_4 \ge 0.85$). Wrapping the same adapter inside deterministic GBNF grammar locking restored $100.0\%$ syntactic validity and cut overconfident errors from $21/24$ to $1/24$, lifting exact accuracy to $4/24$ versus $2/24$ stock ($2:0$, McNemar $p = 0.50$). This result demonstrates both why deterministic grammar and synchronous gating are mandatory around small models and why multi-epoch GPU training is required before trusting compact adapters for autonomous command synthesis.
+
+\subsection{Sublinear utility repair and 500-cycle RRR sleep consolidation}
+
+Across both an 8-document bibliography spanning 2 to 76 pages and a deterministic 175-document log-uniform triage replay, linear length effort ($1 / L$) exhibited severe length dominance ($\rho = -0.9751$ against page count; correlation with intrinsic value only $+0.1215$). Replacing linear effort with Theorem~\ref{thm:rrr}'s sublinear exponent $\gamma = 0.25$ lifted intrinsic-value rank correlation $4.3\times$ to $+0.5247$ ($\rho_{\text{pages}} = -0.7232$) and promoted the 4-page Haber--Tononi sleep monograph to rank \#1 without vetoing 53-page foundational monographs.
+
+In the 500-cycle clean-room sleep consolidation benchmark ($\lambda = 20$ waking traces/cycle across 6 semantic domains, injecting 4 query-hugging isolated hallucinations with high local plausibility score $0.88$ plus 1 rare episodic trace every 10 cycles), Figure~\ref{fig:silicon}b compares four regimes. Naive Unbounded retention grew to $M = 10{,}000$ traces with $41.33\%$ error propagation@5 ($58.67\%$ precision@5). Instructionist Local filtering capped size at $M = 400$ FIFO traces but accepted locally plausible errors ($39.33\%$ error propagation@5, $60.67\%$ precision@5). Uncapped global RRR ($\beta = 0.75$) converged to $M = 58$ but suffered complete attractor mode collapse ($12.00\%$ precision@5, Example~4). By contrast, Lateral-Capped RRR ($\beta = 0.75$, cosine basin cap $0.72$, $15\%$ bounded episodic niche) converged to $M = 58$ ($172\times$ smaller than Naive, $6.9\times$ smaller than Instructionist), achieved the highest retrieval precision@5 ($63.33\%$), cut error propagation@5 more than fourfold to $10.00\%$, and retained $9/50$ rare episodic traces (versus $0/50$ at $\beta = 0.25$).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_silicon_and_rrr_sleep.png}
+  \caption{Live silicon isolation and bounded memory consolidation: \textbf{(a)}~Core-3 C99 hot-gate latency uncontended versus under $64\;\text{MiB}$ concurrent DRAM streaming on Cores 1--2 ($N = 2{,}000$ ticks/regime); \textbf{(b)}~500-cycle retrieval precision@5 and error propagation@5 across Naive Unbounded, Instructionist Local, Lateral-Capped RRR, and Uncapped RRR (mode collapse).}
+  \label{fig:silicon}
+\end{figure}
+
+\section{Discussion and scope limitations}
+
+Four explicit boundaries govern deployment of this architecture. First, regarding hardware provisioning, Linux \texttt{/sys/fs/resctrl} L2 Cache Allocation Technology mounts and \texttt{vm.nr\_hugepages=16} reservations reset across reboots and require explicit operator privileges; unprivileged sessions verify CPU ISA/CAT flags and sub-microsecond Core-3 private-L2 latency without privilege escalation, leaving persistent CLOSID mask enforcement to host provisioning scripts. Second, the bicameral design never modifies motherboard firmware, Intel Boot Guard fuses, or processor microcode; all execution occurs in volatile RAM under standard Linux KVM and userspace scheduling. Third, base-free peer divergence requires at least one cross-family peer above its verified calibration floor (Assumption~A3); co-quantizing all peers to 2 bits shrinks divergence on shared failure items (Example~2). Fourth, all gates are strictly advisory and non-clinical: they measure distributional risk and recommend abstention or fallback without autonomous external actuation or clinical authorization.
+
+\section{Author contributions}
+N.M.K.\ conceived the bicameral architecture, derived and machine-checked all six theorems in \texttt{SymPy}, implemented the C99 control kernel, quantization-cliff audit, and bounded RRR consolidation benchmark, analyzed the empirical data, and wrote the manuscript.
+
+\section{Funding}
+This research received no external grant or commercial funding.
+
+\section{Data availability}
+All machine-checked \texttt{SymPy} receipts, quantization-cliff reports, silicon latency traces, and 500-cycle sleep consolidation telemetry are archived as SHA-384 verified JSON/JSONL artifacts with zero persisted raw harmful completions.
+
+\section{Code availability}
+The standalone proof packet (\texttt{verify\_proof\_packet.py}), figure generator (\texttt{generate\_figures.py}), and LaTeX manuscript sources are released under the Apache-2.0 license alongside SHA-384 integrity manifests.
+
+\section{Declarations}
+\noindent\textbf{Competing interests.} The author declares no competing financial or non-financial interests.
+
+\noindent\textbf{Ethical and non-clinical scope.} All software and formal analyses are strictly non-clinical computational research: advisory only, no clinical action authorized, no cure claims, wet-lab validation required for biomedical hypotheses, and no claims of sentience, cloning, or artificial general intelligence. Zero raw harmful completions are stored in any artifact.
+
+\noindent\textbf{Open Access.} This preprint and its accompanying formal proof packet are freely available under the Apache-2.0 license.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2.5pt}
+
+\bibitem{frantar2023gptq}
+Frantar, E., Ashkboos, S., Hoefler, T. \& Alistarh, D. GPTQ: Accurate post-training quantization for generative pre-trained transformers. In \emph{Proc.\ International Conference on Learning Representations (ICLR)} (2023).
+
+\bibitem{dettmers2022llmint8}
+Dettmers, T., Lewis, M., Belkada, Y. \& Zettlemoyer, L. LLM.int8(): 8-bit matrix multiplication for transformers at scale. In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 30318--30332 (2022).
+
+\bibitem{lin2024awq}
+Lin, J. \emph{et al.} AWQ: Activation-aware weight quantization for on-device LLM compression and acceleration. In \emph{Proc.\ Machine Learning and Systems (MLSys)} (2024).
+
+\bibitem{li2024evaluating}
+Li, S. \emph{et al.} Evaluating quantized large language models. In \emph{Proc.\ International Conference on Machine Learning (ICML)} (2024).
+
+\bibitem{mei2025aios}
+Mei, K. \emph{et al.} AIOS: LLM agent operating system. In \emph{Proc.\ Conference on Language Modeling (COLM)} (2025).
+
+\bibitem{halbwachs1993synchronous}
+Halbwachs, N. \emph{Synchronous Programming of Reactive Systems} (Kluwer Academic Publishers, 1993).
+
+\bibitem{berry1992esterel}
+Berry, G. \& Gonthier, G. The Esterel synchronous programming language: design, semantics, implementation. \emph{Sci.\ Comput.\ Program.} \textbf{19}(2), 87--152 (1992).
+
+\bibitem{halbwachs1992modular}
+Halbwachs, N., Lagnier, F. \& Ratel, C. An experience in proving regular networks of processes by modular model checking. \emph{Acta Inform.} \textbf{29}(6/7), 523--543 (1992).
+
+\bibitem{sha2001simplex}
+Sha, L. Using simplicity to control complexity. \emph{IEEE Softw.} \textbf{18}(4), 20--28 (2001).
+
+\bibitem{butterworth2004tim}
+Butterworth, J. \emph{et al.} Production module of the ATLAS SCT timing, trigger and control interface module (TIM). In \emph{Proc.\ 10th Workshop on Electronics for LHC Experiments (LECC 2004)}, CERN-2004-010, 297--301 (2004).
+
+\bibitem{klein2009sel4}
+Klein, G. \emph{et al.} seL4: Formal verification of an OS kernel. In \emph{Proc.\ ACM Symposium on Operating Systems Principles (SOSP)}, 207--220 (2009).
+
+\bibitem{angelopoulos2024crc}
+Angelopoulos, A.~N., Bates, S., Fisch, A., Lei, L. \& Schuster, T. Conformal risk control. In \emph{Proc.\ International Conference on Learning Representations (ICLR)} (2024).
+
+\bibitem{haber2026sleep}
+Haber, G. \& Tononi, G. Do agents need to sleep? \emph{Preprint} (2026).
+
+\bibitem{kloster2026conformal}
+Kloster, N.~M. Conformal risk control for black-box LLM routing over static program-analysis graphs. Preprint and proof repository (2026). \url{https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing}
+
+\bibitem{kloster2026omr}
+Kloster, N.~M. \emph{Operational Metacognition Research: Benchmarks, Symbolic Proofs, and Telemetry}. GitHub repository (2026). \url{https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research}
+
+\end{thebibliography}
+
+\vspace{14pt}
+\noindent{\color{listingborder}\rule{\textwidth}{0.5pt}}\\[8pt]
+\noindent{\sffamily\bfseries\large Author Information}\\[6pt]
+\noindent{\sffamily\bfseries\normalsize Nicholas Michael Kloster}\\[4pt]
+\noindent{\footnotesize Independent Researcher}\\
+\noindent{\footnotesize Source code and correspondence: \url{https://github.com/Nicholas-Michael-Kloster/bicameral-llm-os}}
+
+\end{document}

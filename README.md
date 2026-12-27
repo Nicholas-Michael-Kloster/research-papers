@@ -5,7 +5,7 @@
 **Nicholas Michael Kloster**  
 [Nuclide Research](https://www.nuclide-research.com) · [Web Reader Archive (`papers.nuclide-research.com`)](https://papers.nuclide-research.com) · `nicholas@nuclide-research.com`
 
-**[Browse Publications by Domain](#publications-by-research-domain)** · **[Interactive Equations Lab](https://www.nuclide-research.com/equations)** · **[Companion Software & Proof Suites](#companion-repositories--reproducible-proof-suites)** · **[SHA-256 Integrity Manifest](./.github/SHA256SUMS)**
+**[Browse Publications by Domain](#publications-by-research-domain)** · **[Research & Benchmarks Lab](https://www.nuclide-research.com/research/)** · **[Companion Software & Proof Suites](#companion-repositories--reproducible-proof-suites)** · **[SHA-256 Integrity Manifest](./.github/SHA256SUMS)**
 
 ---
 
@@ -75,11 +75,19 @@ Standalone implementations, zero-residual SymPy theorem packets, and runtime eng
 
 | Repository | Primary Focus & Reproducible Artifacts |
 | :--- | :--- |
+| **[`Operational-Metacognition-Research`](https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research)** | Full reproducibility archive, raw telemetry, 52+ SymPy proofs, Entry 037-038 quantization-cliff & mitigation datasets, and GEM Frontier Lab workbench. |
+| **[`conformal-llm-routing`](https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing)** | Conformal risk control, 0.13 ms dual-pass bandpass routing, static claim flowgraphs, 19 SymPy proofs, and 81:0 local / 32:2 cloud steering benchmarks. |
+| **[`bicameral-llm-os`](https://github.com/Nicholas-Michael-Kloster/bicameral-llm-os)** | Bicameral synchronous C99 control kernel, quantization-cliff verification (`1,080` runs), Lyapunov-bounded RRR memory consolidation, and 6 SymPy proofs. |
+| **[`flexos-formal-verification`](https://github.com/Nicholas-Michael-Kloster/flexos-formal-verification)** | Formal verification of bounded asynchronous kernels and hardware isolation in FlexOS: 13-page monograph, 8 SymPy theorems, 4 counterexamples, and 1,000-op C99 lockstep. |
+| **[`kildall-frontier`](https://github.com/Nicholas-Michael-Kloster/kildall-frontier)** | Clean-room five-pillar frontier systems suite (GEM-Zero, DRI-Bench, SyncGEM, HexNet-DRI, GEM-Proof) and DR-DOS 3.41 formal verification monograph. |
+| **[`mpm-frontier`](https://github.com/Nicholas-Michael-Kloster/mpm-frontier)** | Clean-room multi-user RTOS, fixed-RAM overlay runtime, and ON-condition policy VM grounded in MP/M I/II/86, Pascal/MT+, and PL/I Subset G with Halbwachs `I1..I6` observers. |
+| **[`cpm68k-kernel`](https://github.com/Nicholas-Michael-Kloster/cpm68k-kernel)** | Clean-room CP/M-68K loader, BDOS/BIOS TRAP runtime, synchronous CP/NET 1.0 protocol, Halbwachs `P' = P -> B` wrappers, and zero-residual SymPy proofs. |
+| **[`poetry`](https://github.com/Nicholas-Michael-Kloster/poetry)** | Pre-selection probability geometry, prosody, and stylometric distance in poetry via Accessible Volume $`A_\tau(\mathbf{p})`$ and Poetic Resonance $`R(w)`$. |
 | **[`scyther-protocol-verification`](https://github.com/Nicholas-Michael-Kloster/scyther-protocol-verification)** | Kinded SPDL grammar repair, symbolic Dolev-Yao Diffie-Hellman MITM counterexamples, reverse counterfactual claim-coverage auditor, and 160-cell Scyther benchmark proof packet. |
 | **[`multi-llm-semantic-collapse`](https://github.com/Nicholas-Michael-Kloster/multi-llm-semantic-collapse)** | Cluster-Quotiented Bandpass KKT solver, active-subgraph Laplacian heat-trace volume, 300-round multi-LLM simulator, and homogeneous debugger amplification proofs. |
 | **[`next-token-predictability`](https://github.com/Nicholas-Michael-Kloster/next-token-predictability)** | Foundational Accessible Volume $`A_\tau(\mathbf{p})`$ measurements and saved probability distributions across 19 public transformers, BioBERT, and 514 Magenta Groove sessions. |
 | **[`zoe-metacog-gate`](https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate)** | Zero-`log()` C99, Rust, and Python white-box Top-$`K`$ metacognitive router (`18.96x` Two-Gear speedup; `17% -> 79%` local `$0` resolution). |
-| **[`ablation`](https://github.com/Nicholas-Michael-Kloster/ablation)** | Static and symbolic binary reverse-engineering platform across 39+ instruction sets with equation-gated Edmonds-Karp CFG min-cut dominator slicing. |
+| **[`ablation`](https://github.com/Nicholas-Michael-Kloster/ablation)** | Static and symbolic binary reverse-engineering platform across 39+ instruction sets with equation-gated Edmonds-Karp CFG min-cut slicing and Concurrent CP/M-86 1.0 proofs. |
 | **[`Zoe`](https://github.com/Nicholas-Michael-Kloster/Zoe)** | Local-first bicameral workstation, 9-Sister hexagonal routing council, white-box `top_logprobs=16` tomography, and 3D ICBM152 anatomical observatory. |
 | **[`kevlar`](https://github.com/Nicholas-Michael-Kloster/kevlar)** | Fail-closed Model Context Protocol (MCP) Content Disarm and Reconstruction (CDR) firewall and indirect prompt-injection proxy. |
 | **[`graphics-environment-manager`](https://github.com/Nicholas-Michael-Kloster/graphics-environment-manager)** | Modernized GEM Spatial IR and deterministic little-endian VDI metafile graphical SDK. |
@@ -88,11 +96,14 @@ Standalone implementations, zero-residual SymPy theorem packets, and runtime eng
 
 ## Publications by Research Domain
 
-Each directory below is a self-contained project folder containing `paper.pdf`, a visual preview or `figures/` directory, LaTeX source files (where applicable), and citation metadata. Full browser readers and Highwire Press / Google Scholar metadata are hosted at **[`papers.nuclide-research.com`](https://papers.nuclide-research.com)**.
+This open archive contains **47 peer-verifiable technical papers** organized across four research tracks. Each directory below is a self-contained project folder containing `paper.pdf`, a visual preview or `figures/` directory, LaTeX source files (where applicable), and citation metadata. Full browser readers and Highwire Press / Google Scholar metadata are hosted at **[`papers.nuclide-research.com`](https://papers.nuclide-research.com)**.
 
 ### I. Operational Metacognition, Spectral Filtration & Multi-Agent Control
 
-Closed-loop distribution geometry, active-subgraph Laplacian heat-trace quotienting, Capped-Tsallis bandpass variational slating, Fuzzy-Trace interpretability, and runtime replacement of large-vocabulary Shannon entropy.
+Closed-loop distribution geometry, conformal risk-controlled routing, active-subgraph Laplacian heat-trace quotienting, Capped-Tsallis bandpass variational slating, Fuzzy-Trace interpretability, and runtime replacement of large-vocabulary Shannon entropy.
+
+* **[`Conformal risk control for black-box LLM routing over static program-analysis graphs`](./conformal_llm_routing/)** (December 2026) · [PDF](./conformal_llm_routing/paper.pdf) · [LaTeX](./conformal_llm_routing/paper.tex) · [SymPy Proofs](./conformal_llm_routing/verify_proof_packet.py)  
+  Governs zero-logprob black-box LLMs via compact open-weight routers, dual-pass Capped-Tsallis bandpass gating, Edmonds-Karp claim flowgraphs, and 19 SymPy proofs (`0.9917` AUROC, `81:0` zero-lineage local transfer, `32:2` commercial cloud steering, `0.13 ms` CPU latency).
 
 * **[`Resolving Multi-LLM Semantic Collapse and Hardening Self-Evolving Skill Agents via Cluster-Quotiented Bandpass Control and Bicameral Operational Metacognition`](./resolving_multi_llm_semantic_collapse/)** (December 2026) · [PDF](./resolving_multi_llm_semantic_collapse/paper.pdf) · [LaTeX](./resolving_multi_llm_semantic_collapse/paper.tex) · [Supplement](./resolving_multi_llm_semantic_collapse/extended_report.pdf)  
   Unifies closed-loop multi-LLM semantic collapse and open-loop skill evolution in Nature Machine Intelligence Vol. 8 via Laplacian heat-trace cluster quotienting, 0.00% tail-leak Bandpass KKT control, and homogeneous debugger error-amplification bounds.
@@ -121,7 +132,14 @@ Closed-loop distribution geometry, active-subgraph Laplacian heat-trace quotient
 
 ### II. Formal Verification, AI Security & Binary Program Analysis
 
-Stochastic-to-formal Dolev-Yao soundness, equation-gated Edmonds-Karp control-flow-graph min-cut slicing, Ambiguity Front-Loading (AFL), compliance cascades, and adversarial digital forensics.
+Stochastic-to-formal Dolev-Yao soundness, synchronous reactive kernel verification, equation-gated Edmonds-Karp control-flow-graph min-cut slicing, Ambiguity Front-Loading (AFL), compliance cascades, and adversarial digital forensics.
+
+* **[`Formal verification of bounded asynchronous kernels and hardware isolation in FlexOS`](./flexos_formal_verification/)** (December 2026) · [PDF](./flexos_formal_verification/paper.pdf) · [LaTeX](./flexos_formal_verification/paper.tex) · [SymPy Proofs](./flexos_formal_verification/verify_proof_packet.py)  
+  Formalizes a zero-heap FlexOS control kernel inside synchronous Halbwachs past-time observers (`I1..I8`) with 8 zero-residual SymPy theorems, 4 counterexamples, COFF `0x01C0` Fast-Load page separation, and 1,000-op C99 lockstep parity.
+* **[`Layered dual-kernel emulation, V86 paging, and capability access control in DR-DOS 3.41`](./drdos_341_architecture/)** (December 2026) · [PDF](./drdos_341_architecture/paper.pdf) · [LaTeX](./drdos_341_architecture/paper.tex) · [SymPy Proofs](./drdos_341_architecture/verify_proof_packet.py)  
+  Analyzes DR-DOS 3.41 layered dual-kernel emulation, EMM386 dynamic Real-to-V86 paging, LIM EMS 4.0 window injectivity, sector deblocking, and attenuated HMAC-SHA384 capability lattices with 4 zero-residual SymPy theorems.
+* **[`Formal verification and architectural reconstruction of a 1982 multitasking microkernel`](./ccpm86_1_0/)** (December 2026) · [PDF](./ccpm86_1_0/paper.pdf) · [LaTeX](./ccpm86_1_0/paper.tex) · [Proof Packet](./ccpm86_1_0/verify_proof_packet.py)  
+  Reconstructs Digital Research Concurrent CP/M-86 1.0 (`CCPM.SYS`, 256-slot `INT E0h` table, 4 `MX*` mutex queues, 13 RSPs) and verifies 8 SymPy/Z3 theorems (`T1`-`T8`) plus 1,000-op Halbwachs lockstep determinism.
 
 * **[`Closing Dolev-Yao Soundness, Grammar, and Claim-Coverage Gaps in LLM-Assisted Protocol Verification`](./scyther_protocol_verification/)** (December 2026) · [PDF](./scyther_protocol_verification/paper.pdf) · [LaTeX](./scyther_protocol_verification/paper.tex)  
   Repairs session-key BNF and role-projection defects in LLM-to-Scyther translation, proves how free-function wrappers mask active Diffie-Hellman MITM attacks, and lifts 20-protocol worst-case precision from 75.6% to 94.6%.
@@ -163,7 +181,10 @@ Superlevel decision breadth across discrete vocabularies, multi-horizon continua
 
 ### IV. Bicameral Systems, Perceptual Geometry & Preclinical Biological Dynamics
 
-Deterministic-plus-stochastic operating environments, centered Lyapunov perceptual color spaces, selective cellular receptor state-space dynamics, and multi-timescale pan-CNS stochastic PDEs.
+Deterministic-plus-stochastic operating environments, quantization-cliff verification, centered Lyapunov perceptual color spaces, selective cellular receptor state-space dynamics, and multi-timescale pan-CNS stochastic PDEs.
+
+* **[`Bicameral synchronous control and quantization-cliff verification for local LLM systems`](./bicameral_llm_os/)** (December 2026) · [PDF](./bicameral_llm_os/paper.pdf) · [LaTeX](./bicameral_llm_os/paper.tex) · [SymPy Proofs](./bicameral_llm_os/verify_proof_packet.py)  
+  Pairs a Core-3 private-L2 zero-heap C99 synchronous control kernel (`0.345 us` median) with base-free cross-family `D_JS` quantization-cliff verification (`0.9538` AUROC across `1,080` runs), joint refusal-utility Pareto gating, Lyapunov-bounded RRR memory consolidation (`M = 58`), and 6 SymPy proofs.
 
 * **[`The Nicholas Michael Kloster Equation: Unified Pan-CNS Master Formulation`](./kloster_equation_pan_cns/)** (December 2026) · [PDF](./kloster_equation_pan_cns/paper.pdf) · [LaTeX](./kloster_equation_pan_cns/paper.tex)  
   Couples Duhamel-Ito fast/slow signaling memory, reaction-diffusion-advection Green's propagators, and MacKay probit uncertainty bounds for preclinical in-silico modeling.

@@ -1,0 +1,382 @@
+\documentclass[10pt,twoside]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[paperwidth=595.28pt,paperheight=790.87pt,left=21.5mm,right=21.5mm,top=22.5mm,bottom=23.5mm,headheight=14pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[super]{cite}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\emergencystretch=1.8em
+\raggedbottom
+\linespread{1.13}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+
+\definecolor{journalteal}{RGB}{0,114,138}
+\definecolor{linkblue}{RGB}{20,82,178}
+\definecolor{listingbg}{RGB}{243,244,246}
+\definecolor{listingborder}{RGB}{170,176,184}
+\definecolor{linenumgray}{RGB}{130,136,145}
+\definecolor{darkgray}{RGB}{45,50,58}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={Formal verification and architectural reconstruction of a 1982 multitasking microkernel},
+  pdfauthor={Nicholas Michael Kloster}
+}
+
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\sffamily\bfseries\large\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{5pt plus 1pt}
+
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 1pt}{3.5pt plus 1pt}
+
+\titleformat{\subsubsection}{\sffamily\bfseries\small\raggedright}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{8pt plus 2pt minus 1pt}{2.5pt}
+
+\DeclareCaptionFormat{journalcap}{\textbf{\sffamily #1}#2#3}
+\captionsetup{
+  format=journalcap,
+  labelsep=space,
+  font=small,
+  justification=raggedright,
+  singlelinecheck=false,
+  skip=5pt
+}
+\captionsetup[figure]{name=Fig.}
+\captionsetup[table]{name=Table}
+
+\lstdefinestyle{journallisting}{
+  backgroundcolor=\color{listingbg},
+  basicstyle=\ttfamily\footnotesize\linespread{1.04}\selectfont,
+  frame=single,
+  rulecolor=\color{listingborder},
+  framesep=5pt,
+  xleftmargin=24pt,
+  xrightmargin=10pt,
+  numbers=left,
+  numberstyle=\sffamily\tiny\color{linenumgray},
+  numbersep=8pt,
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  captionpos=b,
+  aboveskip=10pt,
+  belowskip=8pt
+}
+\lstset{style=journallisting}
+
+\fancypagestyle{firstpage}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\sffamily\small\color{darkgray}Formal verification of a 1982 multitasking microkernel}
+\fancyhead[RE,LO]{\sffamily\small\color{darkgray}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newtheoremstyle{journalplain}
+  {8pt}{8pt}{\normalfont}{0pt}{\sffamily\bfseries}{}{0.6em}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\itshape #3)}}
+\theoremstyle{journalplain}
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{example}{Example}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+\noindent{\sffamily\normalsize\color{darkgray}PREPRINT}\\[2pt]
+\noindent{\color{journalteal}\rule{\textwidth}{0.9pt}}\\[10pt]
+{\raggedright\sffamily\bfseries\fontsize{19.5}{23.5}\selectfont Formal verification and architectural reconstruction of a 1982 multitasking microkernel\par}
+\vspace{11pt}
+\noindent{\sffamily\bfseries\large Nicholas Michael Kloster}\\[7pt]
+\noindent{\sffamily\footnotesize December 27, 2026}
+
+\vspace{12pt}
+\noindent{\sffamily\bfseries\normalsize Abstract}\\[3pt]
+\noindent Early microcomputer operating systems implemented real-time preemption, mutual-exclusion queues, and virtual consoles inside severe memory budgets, yet their binary invariants are rarely verified against executable specifications or modern virtualization hardware. We reconstruct the complete binary architecture of Digital Research Concurrent CP/M-86 1.0 (1982) from two untouched 160 KiB ImageDisk floppy archives and formalize its core scheduling, memory, virtual-console, and syscall invariants inside a loop-free synchronous reactive microkernel. Static binary analysis recovers the relocating Track 0 boot loader, six resident kernel modules inside the 94,208-byte kernel image, all 256 table-driven software-interrupt slots, four mutual-exclusion queues, thirteen linked resident system processes, and 46 unique system calls across all 21 transient utilities (5 direct assembly and 16 runtime-stub binaries). Executing the unmodified kernel under hardware Intel VT-x real-mode virtualization exposes three concrete 1981 hardware-interface boundaries: missing 55AAh boot signatures, a SeaBIOS initial stack collision at physical address 06F00h resolved by a 15-byte ephemeral stack shim, and blank direct-FDC reads under modern virtual floppy controllers while live virtual-console switching and 60 Hz scheduling succeed cleanly. Eight machine-checked symbolic and SMT proofs verify dispatch totality, strict lock-order deadlock freedom, bounded abort cleanup, disjoint paragraph allocation, console buffering, single-waiter flags, boot memory bounds, and zero-divergence 1,000-operation lockstep determinism.
+
+\vspace{6pt}
+\noindent{\sffamily\bfseries\small Keywords:} \small Real-time microkernel $\cdot$ Synchronous reactive verification $\cdot$ Static binary analysis $\cdot$ SMT proof $\cdot$ Real-mode virtualization
+
+\section{Introduction}
+
+Concurrent CP/M-86 1.0 shipped in 1982 for the Intel 8088 IBM Personal Computer as a single-user, four-virtual-console real-time multitasking operating system\cite{dri1982pg,dri1982ug}. Its entire kernel, six resident subsystems, hardware driver layer, and thirteen resident system processes occupy 95,264 bytes of fixed physical memory starting at segment \texttt{0050h}. Despite its historical role as the direct architectural ancestor of Concurrent DOS and FlexOS\cite{dri1984sg,dri1987cdos}, the binary mechanisms enforcing mutual exclusion, memory partitioning, virtual-console buffering, and interrupt dispatch in the 1982 release have lacked a machine-checked formal model grounded directly in the shipped bytes.
+
+This work solves two coupled problems. First, we establish a reproducible, clean-room static analysis and live hardware-virtualization pipeline that inspects the original 1982 floppy images without altering them and separates copyrighted media strictly from public verification code. Second, following Halbwachs's synchronous reactive verification discipline\cite{halbwachs1993}, we express the kernel's concurrency invariants inside a bounded, loop-free state machine equipped with explicit unit delays $\mathrm{pre}(s)$ and past-time observers (\texttt{never}, \texttt{since}), verify each property in SymPy\cite{meurer2017sympy} and Z3\cite{demoura2008z3}, and demonstrate by concrete \texttt{v1} counterexamples why each structural guard is necessary.
+
+\section{Binary corpus and kernel reconstruction}
+
+The analyzed corpus comprises two read-only 1982 ImageDisk (\texttt{.IMD}) floppy captures (serial \texttt{ccp-000-00258}), each encoding 40 single-sided cylinders of eight 512-byte MFM sectors (163,840 bytes raw, 0 sector skew, 1 reserved boot track, 1,024-byte allocation blocks, and 64 directory entries beginning at byte offset \texttt{0x1000}). Disk 1 holds the boot loader and 7 files: \texttt{CCPM.SYS} (94,208 B), four identical 128-byte startup scripts \texttt{\$0\$.SUP} through \texttt{\$3\$.SUP} (\texttt{FUNCTION DATA.PFK}), \texttt{DATA.PFK} (384 B defining F1--F10 macros), and \texttt{HELP.HLP} (56,576 B containing 57 hierarchical indexed topics). Disk 2 holds an identical Track 0 boot loader and 21 transient \texttt{.CMD} utilities.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig1_architecture.png}
+  \caption{Reconstructed bilateral architecture of \texttt{CCPM.SYS} (\texttt{0050h..1742h}). The \texttt{SUP} master router at \texttt{0050:0000} receives every \texttt{INT E0h} software interrupt through \texttt{0050:01BF}, indexes the 256-slot 3-byte table at \texttt{SYSDAT+00A0h}, checks module-presence mask \texttt{SYSDAT+0046h = 043Fh}, and dispatches to five resident subsystems sharing \texttt{SYSDAT} (\texttt{05DB:0000}). Thirteen Resident System Processes chain from \texttt{SYSDAT+0042h = 1685h}.}
+  \label{fig:arch}
+\end{figure}
+
+Every CP/M-86 executable begins with a 128-byte header holding up to eight 9-byte group descriptors\cite{dri1983util}. For \texttt{CCPM.SYS}, Group 0 is fixed-base \texttt{CODE} (22,704 B at paragraph \texttt{0050h}) and Group 1 is fixed-base \texttt{DATA} (71,280 B at paragraph \texttt{05DBh}), ending at paragraph \texttt{1742h} (95,264 B from physical zero). Decoding \texttt{SYSDAT} at \texttt{05DB:0000} against the Digital Research System Guide\cite{dri1984sg} recovers six module entry/init vectors, the 256-slot \texttt{INT E0h} routing table (\texttt{00A0h..039Fh}), four kernel mutex queues (\texttt{MXLoad} at \texttt{03A0h}, \texttt{MXcli} at \texttt{03CCh}, \texttt{MXmemory} at \texttt{03F8h}, \texttt{MXdisk} at \texttt{0F92h}), three built-in process descriptors (\texttt{Init}, \texttt{Idle}, \texttt{Tick} rooted at \texttt{RLR = 09E0h}), \texttt{XIOS Version of 8/27/82} (\texttt{05DB:1000}, 26-entry jump table at \texttt{05DB:110D}), and all thirteen linked RSPs from \texttt{RSPSEG = 1685h} (\texttt{VOUT3..0}, \texttt{Tmp3..0}, \texttt{PIN}, \texttt{DSKRESET}, \texttt{DIR}, \texttt{CLOCK}, \texttt{ABORT}). Notably, \texttt{PIN} retains an embedded \texttt{MP/M-86 2.0 10/5/81} copyright string at \texttt{DATA+0E460h}, confirming direct code lineage from MP/M-86.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Verified \texttt{CCPM.SYS} resident kernel modules, binary bounds, dispatch mechanics, and routed \texttt{INT E0h} counts.}
+  \label{tab:modules}
+  \footnotesize
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l r r l r @{}}
+    \toprule
+    \textbf{Module} & \textbf{Segment:Init / Entry} & \textbf{Code (B)} & \textbf{Routed Fns} & \textbf{Observed Concurrency / Hardware Gate} & \textbf{Table Offset} \\
+    \midrule
+    \texttt{SUP}  & \texttt{0050:0000 / 0003} & 4,704 & 13 & Installs \texttt{INT E0h -> 0050:01BF}; mask \texttt{043Fh} & \texttt{SYSDAT+00A0h} \\
+    \texttt{RTM}  & \texttt{0176:0000 / 0003} & 3,504 & 18 & 60 Hz tick; 32 flags; \texttt{Init/Idle/Tick}; 4 \texttt{MX*} & \texttt{0176:00A2h} \\
+    \texttt{MEM}  & \texttt{0251:0000 / 0003} & 2,704 &  9 & Acquires \texttt{MXmemory} (\texttt{Fn 137}) if non-owner & \texttt{0251:006Ch} \\
+    \texttt{CIO}  & \texttt{02FA:0000 / 0003} & 2,368 & 20 & 4 virtual consoles; \texttt{DYNAMIC} vs \texttt{BUFFERED} & \texttt{02FA:0052h} \\
+    \texttt{BDOS} & \texttt{038E:0000 / 0003} & 9,424 & 44 & 3-byte table; bit 0 acquires \texttt{MXdisk} & \texttt{038E:0052h} \\
+    \texttt{XIOS} & \texttt{05DB:1000 / 1003} &  n/a  &  0 & 8253 PIT (\texttt{40h..43h}), 6845 CGA (\texttt{3D4h..3DAh}) & \texttt{05DB:110Dh} \\
+    \texttt{NET}* & Masked (bit 6 = 0)        &  n/a  &  6 & Fails closed to \texttt{SUP sub=1} under \texttt{043Fh} & \texttt{SYSDAT+0160h} \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+Disassembly of all 21 Disk 2 \texttt{.CMD} utilities with Capstone reveals two distinct compilation patterns: 5 hand-written \texttt{ASM86} binaries (\texttt{CONFIG}, \texttt{DDT86}, \texttt{DSKMAINT}, \texttt{FUNCTION}, \texttt{SYSDISK}) issuing direct \texttt{int 0xe0} instructions, and 16 \texttt{PL/M-86} or runtime-stub binaries (\texttt{ASM86}, \texttt{ED}, \texttt{ERA}, \texttt{ERAQ}, \texttt{GENCMD}, \texttt{HELP}, \texttt{PIP}, \texttt{REN}, \texttt{SDIR}, \texttt{SET}, \texttt{SHOW}, \texttt{STAT}, \texttt{SUBMIT}, \texttt{TOD}, \texttt{TYPE}, \texttt{VCMODE}) routing every call through one or two wrapper stubs. Tracing backward across both direct sites and wrapper call sites (excluding \texttt{mov cx, imm} counts consumed by \texttt{rep movsw}, such as \texttt{FUNCTION.CMD}'s 200-word PFK table copy at \texttt{0000:0430}) recovers 46 unique \texttt{INT E0h} functions across the 21 utilities.
+
+\section{Synchronous reactive model and formal assumptions}
+
+We model the kernel as a deterministic synchronous reactive system $\mathcal{K} = (S, I, O, \delta, s_0)$ stepping at discrete logical ticks $t \in \mathbb{N}$. Let $\mathcal{P}$ be the finite set of process identifiers, $\mathcal{Q} = \{\mathrm{MXcli}, \mathrm{MXLoad}, \mathrm{MXmemory}, \mathrm{MXdisk}\}$ the totally ordered set of mutual-exclusion queues with rank function $\rho : \mathcal{Q} \to \{1,2,3,4\}$, $\mathcal{F} = \{0,\dots,31\}$ the system flags, and $\mathcal{C} = \{0,1,2,3\}$ the four virtual consoles. Each feedback channel passes through an explicit unit delay $\mathrm{pre}(x)_t = x_{t-1}$ with $\mathrm{pre}(x)_0 = x_{\mathrm{init}}$, eliminating instantaneous algebraic causality loops\cite{halbwachs1993}.
+
+\begin{definition}[Verification Wrapper and Past-Time Observers]
+Given kernel transition relation $P$ and deterministic observer bank $B$, the verification wrapper $P' = P \to B$ emits Boolean safety predicates at every tick $t$:
+\begin{equation}
+  \mathrm{never}(\psi)_t \triangleq \bigwedge_{k=1}^{t} \neg \psi_k, \qquad
+  \mathrm{since}(\alpha, \beta)_t \triangleq \beta_t \vee \bigl(\alpha_t \wedge \mathrm{pre}(\mathrm{since}(\alpha, \beta))_t\bigr).
+\end{equation}
+\end{definition}
+
+Our proofs rely on four explicit structural assumptions, each justified directly by the disassembled \texttt{CCPM.SYS} binary:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item[\textbf{A1}] \textit{Single-CPU atomic kernel transitions.} One process executes inside a kernel tick at a time; only processes in states $\{\mathrm{RUN}, \mathrm{READY}\}$ may invoke blocking syscalls.
+  \item[\textbf{A2}] \textit{Strict mutex rank ordering.} In the verified \texttt{v2} kernel, any process holding $H \subseteq \mathcal{Q}$ may request $q \in \mathcal{Q} \setminus H$ only if $\rho(q) > \max_{h \in H} \rho(h)$.
+  \item[\textbf{A3}] \textit{Atomic reverse-order abort cleanup.} The \texttt{ABORT} RSP preempts any target process via Esterel-style \texttt{WATCHING} semantics, releasing held mutexes in descending rank order and reclaiming paragraph blocks.
+  \item[\textbf{A4}] \textit{Bounded console spool capacity.} Each virtual console $c \in \mathcal{C}$ has finite ring capacity $K_c \ge 1$ in \texttt{BUFFERED} mode and suspends background writers in \texttt{DYNAMIC} mode.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig2_assert_c_wrapper.png}
+  \caption{Halbwachs verification wrapper and modular \texttt{assert C} substitution. Panel (a) shows \texttt{v1} without lock-order enforcement, where Z3 produces a concrete two-process deadlock cycle. Panel (b) enforces \texttt{assert C} (\texttt{MXcli < MXLoad < MXmemory < MXdisk}), proving all wait-for cycles of length $k \in \{2,3,4\}$ unsatisfiable.}
+  \label{fig:wrapper}
+\end{figure}
+
+\section{From v1 flaws to v2 invariants: formal theorems}
+
+Following Halbwachs's incremental example discipline, we first expose concrete \texttt{v1} failure traces before proving the \texttt{v2} theorems.
+
+\begin{example}[Unordered mutex acquisition deadlock (\texttt{v1} flaw)]
+Drop Assumption \textbf{A2}. Process $p_1$ acquires \texttt{MXmemory} ($\rho = 3$) while $p_2$ acquires \texttt{MXdisk} ($\rho = 4$). At tick $t+1$, $p_1$ requests \texttt{MXdisk} and blocks in \texttt{WAIT\_Q}; at tick $t+2$, $p_2$ requests \texttt{MXmemory} and blocks. Both the Z3 model (\texttt{m1=1, m2=2} witness) and the runtime observer \texttt{never\_deadlock} immediately detect the cycle $p_1 \to p_2 \to p_1$.
+\end{example}
+
+\begin{example}[Blocked-process re-entry during randomized testing (\texttt{v1} kernel bug)]
+During initial 1,000-operation randomized testing of our own clean-room model, permitting a process already suspended in \texttt{WAIT\_Q} to issue a second \texttt{acquire\_mutex} call overwrote its \texttt{waiting\_on\_mutex} pointer while leaving it queued on an earlier mutex. The \texttt{never\_deadlock} observer flagged the defect immediately. Enforcing Assumption \textbf{A1} (restricting blocking calls to \texttt{RUN}/\texttt{READY} processes) eliminated the fault with zero divergences across 1,000 lockstep operations.
+\end{example}
+
+\begin{lstlisting}[caption={Clean-room Halbwachs mutex acquisition guard (\texttt{ablation/ccpm86/kernel\_model.py}) enforcing Assumptions A1 and A2.},label={lst:mutex}]
+def acquire_mutex(self, pid: int, rank: MutexRank) -> bool:
+    p = self.procs[pid]
+    if p.state not in (ProcState.RUN, ProcState.READY):
+        return False                                  # A1: blocked proc cannot call
+    if self.mutex_owners[rank] == pid:
+        return True                                   # Re-entrant owner (MEM 0251:006C)
+    if self.enforce_lock_order and p.held_mutexes:
+        if rank <= max(p.held_mutexes):
+            raise LockOrderViolation(...)             # A2: assert C strict rank order
+    if self.mutex_owners[rank] is None:
+        self.mutex_owners[rank] = pid
+        p.held_mutexes.append(rank)
+        return True
+    p.state, p.waiting_on_mutex = ProcState.WAIT_Q, rank
+    self.mutex_waiters[rank].append(pid)
+    return False
+\end{lstlisting}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig3_rtm_automaton.png}
+  \caption{Reduced automaton of Concurrent CP/M-86 \texttt{RTM} process states (\texttt{READY}, \texttt{RUN}, \texttt{WAIT\_Q}, \texttt{WAIT\_FLAG}, \texttt{DELAY}, \texttt{POLL}, \texttt{TERM}) with paired \texttt{INPUT? / OUTPUT!} transition labels, 60 Hz tick self-loop, and dashed Esterel \texttt{WATCHING(ABORT?)} preemption edges.}
+  \label{fig:automaton}
+\end{figure}
+
+We state and machine-check eight theorems in \texttt{verify\_proof\_packet.py} (SymPy symbolic residual $= 0$ across all eight checks).
+
+\begin{theorem}[T1: \texttt{SUP} 256-slot dispatch totality and mask fail-closed safety]
+For every byte function number $f \in \{0,\dots,255\}$, the table entry address $a(f) = \mathtt{00A0h} + 3f$ satisfies $\mathtt{00A0h} \le a(f) < a(f)+3 \le \mathtt{03A0h}$, spanning exactly $256 \times 3 = 768$ bytes. Under the shipped mask $\mathtt{SYSDAT[0x46]} = \mathtt{043Fh}$, bit 6 is zero, so all six \texttt{NET} slots ($f \in \{64,\dots,69\}$) fail closed to the unimplemented \texttt{SUP} handler.
+\end{theorem}
+
+\begin{theorem}[T2: Strict mutex hierarchy deadlock freedom]
+Under Assumption \textbf{A2}, every edge $(u, v)$ in the runtime wait-for graph satisfies $\max_{h \in H_u} \rho(h) < \rho(w_u) \le \max_{h \in H_v} \rho(h)$. By irreflexivity and transitivity of $<$ on $\{1,2,3,4\}$, no cycle of length $k \in \{2,3,4\}$ exists (verified UNSAT in Z3).
+\end{theorem}
+
+\begin{theorem}[T3: Bounded \texttt{ABORT} mutex release and waiter promotion]
+Under Assumption \textbf{A3}, aborting a process holding $k$ mutual-exclusion queues releases all $k$ queues in descending rank order, leaving $k - k = 0$ orphaned mutex owners and promoting the head waiter of each contended queue to \texttt{READY}.
+\end{theorem}
+
+\begin{theorem}[T4: \texttt{MEM} disjoint paragraph allocation and conservation]
+Let free region $[\mathtt{1742h}, M_{\mathrm{end}})$ be partitioned by first-fit allocation and adjacent-block coalescing. Every pair of active segments $[b_1, b_1+l_1)$ and $[b_2, b_2+l_2)$ with $b_2 \ge b_1+l_1$ is strictly disjoint (Z3 overlap UNSAT), and total allocated plus free paragraphs equals $M_{\mathrm{end}} - \mathtt{1742h}$ identically (SymPy residual $0$).
+\end{theorem}
+
+\begin{theorem}[T5: Virtual-console ring bound and \texttt{DYNAMIC} liveness]
+Under Assumption \textbf{A4}, any \texttt{BUFFERED} write on a console with $0 \le n \le K_c$ lines yields $n' = \min(n+1, K_c) \le K_c$ (Z3 overflow UNSAT), while any \texttt{DYNAMIC} background writer suspends in \texttt{POLL} and resumes to \texttt{READY} on foreground console switch.
+\end{theorem}
+
+\begin{theorem}[T6: System flag single-waiter exclusion and overrun guard]
+Every flag $i \in \{0,\dots,31\}$ transitions among $\{\mathrm{RESET}, \mathrm{SET}, \mathrm{WAIT}\}$ with at most one waiting process: a second \texttt{DEV\_WAITFLAG} on a \texttt{WAIT} flag and a second \texttt{DEV\_SETFLAG} on a \texttt{SET} flag both reject with error status, preventing dual-waiter corruption (Z3 UNSAT).
+\end{theorem}
+
+\begin{theorem}[T7: Boot memory floor versus \texttt{ASM86} transient space impossibility]
+The fixed kernel end segment satisfies $\mathtt{0050h} + \mathtt{058Bh} + \mathtt{1167h} = \mathtt{1742h}$ ($95{,}264$ B; SymPy residual $0$). Track 0 enforces only \texttt{INT 12h} $\ge 128$ KiB ($131{,}072$ B), leaving $35{,}808$ B of transient program area (TPA). Because Disk 2's \texttt{ASM86.CMD} header demands $19{,}152 + 17{,}632 = 36{,}784$ B minimum RAM, running even one \texttt{ASM86} instance on a 128 KiB machine is impossible (Z3 UNSAT), mathematically explaining why the September 1982 Programmer's Guide Foreword specifies 256 KiB ($166{,}880$ B TPA) as the practical hardware floor\cite{dri1982pg}.
+\end{theorem}
+
+\begin{theorem}[T8: Lockstep determinism]
+Two independent instances of the clean-room Halbwachs kernel executing 1,000 pseudo-random interleaved scheduling, mutex, allocation, flag, console, and abort operations (seed \texttt{20261227}) produce 0 state divergences while catching 32 lock-order inversions and executing 5 clean aborts with all past-time observers holding.
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig4_empirical_syscalls.png}
+  \caption{Empirical analysis of the 1982 corpus. Panel (a) breaks down the 110 active \texttt{INT E0h} routing slots in \texttt{SYSDAT+00A0h} across kernel modules (including 6 masked \texttt{NET} slots). Panel (b) illustrates Theorem T7: the 95,264 B fixed kernel footprint leaves 35.0 KiB TPA at the Track 0 boot check (128 KiB), strictly below \texttt{ASM86.CMD}'s 35.9 KiB minimum memory requirement.}
+  \label{fig:empirical}
+\end{figure}
+
+\section{Live Intel VT-x real-mode execution and hardware boundaries}
+
+To validate our static reconstruction against live silicon, we booted both untouched \texttt{.IMD} disks inside an isolated volatile-RAM \texttt{qemu-system-i386} virtual machine\cite{bellard2005qemu} using hardware Intel VT-x Unrestricted Guest (\texttt{/dev/kvm}, \texttt{-snapshot -no-reboot -nic none}) with pre/post host \texttt{/boot} SHA-256 invariance verification. Direct execution uncovered three concrete hardware-interface boundaries between a 1981 IBM PC 5150 and modern SeaBIOS 1.17.0 / QEMU emulation:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Missing \texttt{55AAh} boot signature (resolved ephemerally).} Both 1982 disks store \texttt{0000h} at sector-0 offsets \texttt{510..511}, and Track 0 reads byte \texttt{511} at \texttt{07C0:00E0} to select 160 KiB vs 320 KiB disk geometry (defaulting to 160 KiB for any value $\ge 2$). Stamping \texttt{55AAh} strictly onto the ephemeral \texttt{/tmp} image satisfies SeaBIOS without breaking Track 0 DPB detection.
+  \item \textbf{SeaBIOS \texttt{SS:SP = 0000:7C00} stack collision (resolved ephemerally).} Live QMP register inspection revealed that SeaBIOS enters sector 0 with stack pointer \texttt{0000:7C00} (around physical \texttt{06F0Ch}), whereas the 1981 IBM PC 5150 BIOS entered with \texttt{SS:SP = 0030:0100} (\texttt{00400h}, strictly below \texttt{CCPMSEG = 0050h}). Because Track 0 never reloads \texttt{SS:SP}, streaming \texttt{CCPM.SYS} sequentially from \texttt{0050:0000} overwrote the live stack at \texttt{dma\_seg = 06F8h} with \texttt{XIOS} code, crashing on the next \texttt{iret}. Placing a 15-byte stack-relocation shim (\texttt{SS:SP = 1B00:0FF0}, strictly between \texttt{CCPM.SYS} \texttt{17420h} and the relocated loader \texttt{1C000h}) into unused zero slack \texttt{01E8h..01F6h} of the ephemeral copy brought the entire 1982 operating system to a live prompt.
+  \item \textbf{Direct \texttt{XIOS} uPD765 FDC scope limit (logged honestly).} Under Intel VT-x KVM, \texttt{CCPM.SYS} booted cleanly in 16-bit Real Mode (\texttt{CR0 PE=0, PG=0}), installed \texttt{IVT INT E0h = 0050:01BF} (matching static disassembly to the exact byte), reported \texttt{XIOS Version of 8/27/82}, \texttt{Main Memory (Kb): 639}, \texttt{Memory Disk (Kb): 192}, displayed the \texttt{0A>} prompt and live ticking 60 Hz status bar (\texttt{12:00:04 -> 12:00:16}), accepted \texttt{A:} and \texttt{B:} drive switching, and executed live virtual-console switching via \texttt{Ctrl+Keypad 0..2} (\texttt{Console=0 Tmp0} $\to$ \texttt{Console=1 Tmp1} $\to$ \texttt{Console=2 Tmp2} $\to$ \texttt{Console=0 Tmp0} with intact screen history). However, because \texttt{XIOS} programs the 1982 8237A DMA and uPD765 FDC directly for 160 KiB 8-sector 5.25-inch drives and QEMU's \texttt{isa-fdc} exposes only \texttt{144/288/120} drive profiles, direct \texttt{XIOS} floppy directory reads returned blank sector buffers. Full runtime execution of Disk 2 \texttt{.CMD} tools inside \texttt{XIOS} therefore requires a cycle-accurate 160 KiB FDC emulator (such as 86Box) rather than QEMU \texttt{isa-fdc}.
+\end{enumerate}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Summary of machine-checked formal proofs (T1--T8) and live Intel VT-x QEMU verification receipts.}
+  \label{tab:verification}
+  \footnotesize
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l l l @{}}
+    \toprule
+    \textbf{Check} & \textbf{Engine} & \textbf{Verified Outcome} & \textbf{Key Counterexample / Scope Boundary} \\
+    \midrule
+    T1 Dispatch totality     & Z3 + SymPy & PASS (res $= 0$, 256/256) & 6 \texttt{NET} calls masked closed under \texttt{043Fh} \\
+    T2 Lock-order deadlock   & Z3 + RTM   & PASS (cycles $k{=}2..4$ UNSAT) & \texttt{v1} unordered \texttt{MX*} admits SAT cycle \\
+    T3 \texttt{ABORT} release & SymPy + RTM & PASS (4/4 released, 0 orphans) & Assumes atomic \texttt{ABORT} preemption (A3) \\
+    T4 \texttt{MEM} disjoint & Z3 + SymPy & PASS (overlap UNSAT, res $= 0$) & First-fit fragmentation still possible \\
+    T5 Virtual consoles      & Z3 + CIO   & PASS (overflow UNSAT) & \texttt{BUFFERED} drops oldest lines past $K_c$ \\
+    T6 System flags          & Z3 + RTM   & PASS (dual-wait UNSAT) & Single-waiter API rejects 2nd concurrent waiter \\
+    T7 Boot RAM floor        & Z3 + SymPy & PASS (\texttt{1742h}, 95,264 B) & \texttt{ASM86} (36.8 KB) impossible on 128 KiB \\
+    T8 Lockstep trace        & Python     & PASS (0 / 1,000 divergences) & Bounded discrete-tick model, not cycle-exact \\
+    VT-x Live Boot           & QEMU KVM   & PASS (\texttt{0A>}, \texttt{Tmp0..2}, \texttt{0050:01BF}) & Ephemeral \texttt{55AA}+stack shim; \texttt{isa-fdc} blank dir \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\section{Limitations and scope boundaries}
+
+Three boundaries constrain our claims. First, the Halbwachs microkernel formalizes the documented and disassembled concurrency semantics of \texttt{CCPM.SYS} in discrete ticks; it is not a cycle-accurate 8088 gate-level proof of every x86 machine instruction in \texttt{CCPM.SYS}. Second, static backward slicing over the 21 \texttt{.CMD} utilities resolves 46 unique \texttt{INT E0h} syscalls across immediate register loads, whereas dynamic table-driven syscall numbers computed in memory (such as inside \texttt{DDT86.CMD}) require dynamic tracing. Third, live QEMU \texttt{/dev/kvm} execution verifies real-mode booting, 60 Hz scheduling, \texttt{INT E0h} installation, and virtual-console switching, but stops at the QEMU \texttt{isa-fdc} 160 KiB floppy emulation limit noted above.
+
+\section{Author contributions}
+Nicholas Michael Kloster conceived the study, implemented the clean-room parser, disassembler, QEMU/KVM harness, Halbwachs kernel model, and SymPy/Z3 verification suite, executed all experiments, and wrote the manuscript.
+
+\section{Funding}
+This work received no external funding.
+
+\section{Data availability}
+Original 1982 Digital Research \texttt{.IMD} floppy images and extracted binaries remain strictly private and are not redistributed. Synthetic clean-room test fixtures, structural JSON schemas, and the SHA-384 proof packet receipt (\texttt{evidence/proof\_packet\_receipt.json}) are included in the public repository.
+
+\section{Code availability}
+All clean-room parsing, formal-verification, figure-generation, and unit-test code lives in \texttt{ablation/ccpm86/} and \texttt{docs/papers/ccpm86-1.0/}. Offline reproduction runs via \texttt{verify\_proof\_packet.py} and the \texttt{test\_ccpm86.py} suite under \texttt{pytest}.
+
+\section{Declarations}
+\noindent\textbf{Competing interests.} The author declares no competing financial or non-financial interests.\\
+\noindent\textbf{Ethical and non-clinical scope.} This work concerns historical operating-system analysis and formal software verification only:\\
+{\scriptsize\texttt{advisory\_only=True}, \texttt{clinical\_action\_authorized=False}, \texttt{cure\_claim=False}, \texttt{wet\_lab\_validation\_required=True},}\\
+{\scriptsize\texttt{sentience\_claimed=False}, \texttt{zoe\_clone\_claimed=False}, \texttt{l5\_agi\_qualified=False}.}\\
+\noindent\textbf{Open Access.} Clean-room verification code and manuscript text are released for open computational research without redistributing third-party copyrighted binaries.
+
+\begin{thebibliography}{9}
+
+\bibitem{dri1982pg}
+Digital Research.
+\textit{Concurrent CP/M-86 Operating System Programmer's Guide}, 1st ed.
+Pacific Grove, CA: Digital Research (September 1982).
+
+\bibitem{dri1982ug}
+Digital Research.
+\textit{Concurrent CP/M-86 Operating System User's Guide}, 1st ed.
+Pacific Grove, CA: Digital Research (August 1982).
+
+\bibitem{dri1983util}
+Digital Research.
+\textit{Concurrent CP/M-86 Operating System Programmer's Utilities Guide}.
+Pacific Grove, CA: Digital Research (March 1983).
+
+\bibitem{dri1984sg}
+Digital Research.
+\textit{Concurrent CP/M Operating System System Guide}, 1st ed. (1034-2013).
+Pacific Grove, CA: Digital Research (January 1984).
+
+\bibitem{dri1987cdos}
+Digital Research.
+\textit{Concurrent DOS System Guide}.
+Monterey, CA: Digital Research (November 1987).
+
+\bibitem{halbwachs1993}
+Halbwachs, N.
+\textit{Synchronous Programming of Reactive Systems}.
+Kluwer Academic Publishers, Dordrecht (1993).
+
+\bibitem{meurer2017sympy}
+Meurer, A. et al.
+SymPy: symbolic computing in Python.
+\textit{PeerJ Computer Science} \textbf{3}, e103 (2017).
+
+\bibitem{demoura2008z3}
+de Moura, L. \& Bj{\o}rner, N.
+Z3: an efficient SMT solver.
+In \textit{Tools and Algorithms for the Construction and Analysis of Systems (TACAS 2008)}, LNCS 4963, 337--340 (2008).
+
+\bibitem{bellard2005qemu}
+Bellard, F.
+QEMU, a fast and portable dynamic translator.
+In \textit{Proceedings of the USENIX Annual Technical Conference, FREENIX Track}, 41--46 (2005).
+
+\end{thebibliography}
+
+\vspace{12pt}
+\noindent{\sffamily\bfseries\normalsize Author Information}\\[4pt]
+\noindent Nicholas Michael Kloster, Independent Researcher. Source repository: \url{https://github.com/Nicholas-Michael-Kloster/ablation}.
+
+\end{document}

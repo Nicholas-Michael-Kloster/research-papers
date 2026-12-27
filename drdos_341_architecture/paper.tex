@@ -1,0 +1,388 @@
+\documentclass[10pt,twoside]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[paperwidth=595.28pt,paperheight=790.87pt,left=21.5mm,right=21.5mm,top=22.5mm,bottom=23.5mm,headheight=14pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[super]{cite}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\emergencystretch=1.8em
+\raggedbottom
+\linespread{1.13}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+
+\definecolor{journalteal}{RGB}{0,114,138}
+\definecolor{linkblue}{RGB}{20,82,178}
+\definecolor{listingbg}{RGB}{243,244,246}
+\definecolor{listingborder}{RGB}{170,176,184}
+\definecolor{linenumgray}{RGB}{130,136,145}
+\definecolor{darkgray}{RGB}{45,50,58}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={Layered dual-kernel emulation, V86 paging, and capability access control in DR-DOS 3.41},
+  pdfauthor={Nicholas Michael Kloster}
+}
+
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\sffamily\bfseries\large\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt plus 1pt}
+
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+\DeclareCaptionFormat{journalcap}{\textbf{\sffamily #1}#2#3}
+\captionsetup{
+  format=journalcap,
+  labelsep=space,
+  font=small,
+  justification=raggedright,
+  singlelinecheck=false,
+  skip=5pt
+}
+\captionsetup[figure]{name=Fig.}
+\captionsetup[table]{name=Table}
+
+\lstdefinestyle{journallisting}{
+  backgroundcolor=\color{listingbg},
+  basicstyle=\ttfamily\footnotesize\linespread{1.04}\selectfont,
+  frame=single,
+  rulecolor=\color{listingborder},
+  framesep=5pt,
+  xleftmargin=22pt,
+  xrightmargin=8pt,
+  numbers=left,
+  numberstyle=\sffamily\tiny\color{linenumgray},
+  numbersep=8pt,
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  captionpos=b,
+  aboveskip=9pt,
+  belowskip=8pt
+}
+\lstset{style=journallisting}
+
+\fancypagestyle{firstpage}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\sffamily\small\color{darkgray}Layered dual-kernel emulation and V86 paging in DR-DOS 3.41}
+\fancyhead[RE,LO]{\sffamily\small\color{darkgray}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newtheoremstyle{journalplain}
+  {7pt}{7pt}{\normalfont}{0pt}{\sffamily\bfseries}{}{0.6em}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\itshape #3)}}
+\theoremstyle{journalplain}
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{example}{Example}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+\noindent{\sffamily\normalsize\color{darkgray}PREPRINT}\\[2pt]
+\noindent{\color{journalteal}\rule{\textwidth}{0.9pt}}\\[10pt]
+{\raggedright\sffamily\bfseries\fontsize{19.5}{23.5}\selectfont Layered dual-kernel emulation, V86 paging, and capability access control in DR-DOS 3.41\par}
+\vspace{11pt}
+\noindent{\sffamily\bfseries\large Nicholas Michael Kloster}\\[7pt]
+\noindent{\sffamily\footnotesize December 27, 2026}
+
+\vspace{11pt}
+\noindent{\sffamily\bfseries\normalsize Abstract}\\[3pt]
+\noindent Maintaining binary compatibility with an alien operating-system ABI while enforcing memory, storage, and access-control invariants under severe 16-bit hardware constraints remains a foundational problem in systems architecture. We investigate the 1989 Digital Research DR-DOS 3.41 operating system through three complementary lenses: static triage across all 48 shipped binaries and 23 master source modules totaling 172,216 lines, live headless QEMU i386 execution with memory and register introspection, and clean-room synchronous reactive modeling grounded in past-time verification observers. Static and dynamic analysis establishes exact cluster-level parity across all 48 floppy files, decodes the 16-bit zero-run kernel data compressor to exact declared length (5,120 bytes at 4.745x compression), and verifies that DR-DOS EMM386 dynamically returns the 386 processor to native real mode when all expanded-memory windows are idle while arming hardware debug register DR0 at the warm-reboot vector. Executing 1987-1988 historical assemblers and linkers directly inside emulated DR-DOS 3.41 reproduces ANSI.SYS (4,773 bytes) and EMMXMA.SYS (5,995 bytes) bit-for-bit with identical SHA-256 digests and reproduces EMM386.SYS to exact 8,266-byte length at 99.831 percent byte identity. We formalize four clean-room invariants covering sector deblocking, expanded-memory window injectivity, finite handle-and-lock conservation, and monotonic HMAC-SHA384 capability attenuation, verify every theorem to zero symbolic residual in SymPy, and document explicit counterexamples and real-mode safety boundaries.
+
+\vspace{6pt}
+\noindent{\sffamily\bfseries\small Keywords}\quad
+{\small Operating system architecture $\cdot$ Clean-room emulation $\cdot$ Virtual 8086 paging $\cdot$ Synchronous verification $\cdot$ Reproducible historical builds $\cdot$ Capability access control}
+
+\section{Introduction}
+
+Operating systems that emulate a dominant binary interface over an independent kernel core face three coupled hazards: resource leaks across the syscall translation boundary, state corruption when switching processor execution modes, and confused-deputy privilege escalation across inherited process descriptors. Digital Research DR-DOS 3.41 (1989) is a clean-room MS-DOS 3.31-compatible operating system built directly atop the Concurrent DOS 6.0 BDOS kernel and paired with an Intel 80386 Virtual 8086 (V86) expanded-memory monitor, ROM-resident split-segment execution, and per-file FAT access control\cite{intel386,limems4,kildall1981}. Rather than treating this architecture purely as historical narrative, we analyze it empirically on live emulated x86 hardware and formalize its core mechanisms using the synchronous reactive verification discipline of Halbwachs\cite{halbwachs1993}.
+
+We follow three methodological principles. First, every empirical claim is grounded in deterministic artifacts: SHA-384 archive verification, direct FAT12 cluster extraction, live QEMU i386 guest memory dumps, and native 16-bit toolchain execution inside emulated DR-DOS 3.41. Second, we enforce a strict clean-room firewall: all proprietary Digital Research binaries and source listings remain isolated inside private forensic storage, while every formal model, software implementation, and proof script in the companion package is authored from scratch against behavioral specifications\cite{kernighan1988,kohnfelder2021}. Third, we teach and verify each critical boundary via a concrete progression from a version-one design (\texttt{v1}), through a minimal failing trace, to a verified version-two design (\texttt{v2}), paired with explicit scope limits stating what the model cannot guarantee\cite{halbwachs1993,dowd2006}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig1_bilateral_architecture.pdf}
+  \caption{Bilateral layered architecture of DR-DOS 3.41 in the style of Halbwachs (Fig. 11.1). Hardware-facing subsystems (\texttt{EMM386}/\texttt{EMMXMA} on \texttt{INT 67h} and \texttt{DRBIOS}/\texttt{ROMINIT} via device request headers) and userland subsystems (\texttt{COMMAND.COM}, \texttt{APPSLIB}, and utilities via \texttt{INT 21h}) converge on the dual-kernel \texttt{DRBDOS} core (\texttt{PCMODE} over \texttt{FDOS}/\texttt{BDOS \#113}).}
+  \label{fig:bilateral}
+\end{figure}
+
+\section{Empirical Archive Census, Live QEMU Telemetry, and Reproducible Builds}
+
+The DR-DOS 3.41 release archive contains 489 regular files across three trees: 48 distribution binaries, a single 737,699-byte floppy image (\texttt{DISK1.DSK}), and 440 text source files spanning 23 modules (172,216 lines) plus one 5,816-byte DOS compression utility (\texttt{COMPRESS.EXE}). Direct FAT12 BIOS Parameter Block (BPB) inspection reveals that \texttt{DISK1.DSK} consists of an exact 737,280-byte 3.5-inch double-density floppy image (1,440 sectors of 512 bytes, 2 sectors per cluster, 112 root entries, identical FAT copies, boot signature \texttt{0x55AA}) followed by a 419-byte metadata trailer stamped \texttt{DiskImage 2.01 (C) 1990,1991 Digital Research Inc.} containing two embedded BPB mirrors. Extracting all 48 root-directory files directly from the FAT12 cluster chains yields 48 of 48 exact byte-for-byte SHA-256 matches against the standalone distribution directory, with zero deleted directory entries (\texttt{0xE5}).
+
+Two structural discoveries emerge from binary triage\cite{altheide2011,sammons2015}. First, 39 of the 48 distribution files carry DOS \texttt{MZ} executable headers despite 17 bearing \texttt{.COM} extensions and 7 bearing \texttt{.SYS} driver extensions (\texttt{ANSI.SYS}, \texttt{DISPLAY.SYS}, \texttt{DRIVER.SYS}, \texttt{EMM386.SYS}, \texttt{EMMXMA.SYS}, \texttt{PRINTER.SYS}, \texttt{VDISK.SYS}), while 10 binaries carry Microsoft \texttt{EXEPACK} compression stubs. Only \texttt{COMMAND.COM} (35,872 B), \texttt{DRBIOS.SYS} (18,304 B), \texttt{DRBDOS.SYS} (39,385 B), \texttt{COUNTRY.SYS} (9,216 B), four \texttt{.CPI} font tables, and \texttt{AUTOEXEC.BAT} are non-MZ. Second, timestamps reveal a post-release maintenance window: 46 of 48 files share the June 30, 1989 build stamp, whereas \texttt{DRBDOS.SYS} was rebuilt on July 14, 1989 and \texttt{COMMAND.COM} on August 23, 1989.
+
+Kernel decompression follows a compact 16-bit control-word zero-run stream executed during initialization. In \texttt{DRBDOS.SYS} (39,385 B), a 16-byte zero prefix enables segment \texttt{0FFFFh} execution, followed by an uncompressed 38,304-byte code image (\texttt{0x95A0}), a compressed flag (\texttt{0x0001}), and declared data lengths of 3,680 bytes (\texttt{PCMODE} data) plus 1,440 bytes (\texttt{SYSDAT}), totaling 5,120 bytes. Each 16-bit little-endian control word $w$ encodes termination ($w = 0$), a run of $w \land \text{0x7FFF}$ zero bytes when bit 15 is set, or $w$ literal bytes otherwise. Decoding the 1,079-byte payload starting at offset \texttt{0x95A0} consumes 43 literal runs (903 B) and 44 zero runs (4,217 B), reconstructing exactly 5,120 bytes (4.745x ratio, 43,424 B total unpacked kernel) with bit-identical round-trip recompression.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Grounded empirical measurements across static archive audit, headless QEMU i386 boot telemetry, and native 1989 toolchain rebuilds executed inside emulated DR-DOS 3.41.}
+  \label{tab:empirical}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedleft\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Artifact / Metric} & \textbf{Measurement Scope} & \textbf{Measured Value} & \textbf{Verification Outcome} \\
+    \midrule
+    Archive SHA-384 integrity & Extracted zip corpus & 489 / 489 files & 100\% manifest verified \\
+    FAT12 cluster parity & \texttt{DISK1.DSK} vs.\ \texttt{Files/} & 48 / 48 binaries & 0 byte mismatches \\
+    \texttt{DRBDOS.SYS} unpack & Zero-run (\texttt{0x95A0}) & 1,079 $\rightarrow$ 5,120 B & Exact header match (4.745x) \\
+    QEMU real-mode boot & \texttt{disk1\_shell.img} & 13 drivers, 5 DMDs & \texttt{INT 21h=0213:0218}, \texttt{31h=0B6D} \\
+    QEMU \texttt{EMM386} boot & \texttt{EMM386 v1.1} + \texttt{VDISK} & 15,232 KB, 15 drv & \texttt{INT 67h=0CDC:0749}, idle \texttt{PE=0} \\
+    Rebuilt \texttt{ANSI.SYS} & \texttt{MASM 5.10} + \texttt{LINK 3.51} & 4,773 / 4,773 B & 100.000\% SHA-256 identical \\
+    Rebuilt \texttt{EMMXMA.SYS} & \texttt{RASM-86} + \texttt{FIXUPP} + \texttt{LINK} & 5,995 / 5,995 B & 100.000\% SHA-256 identical \\
+    Rebuilt \texttt{EMM386.SYS} & \texttt{RASM-86} + \texttt{FIXUPP} + \texttt{LINK} & 8,266 / 8,266 B & 99.831\% identical (+\texttt{0x12B0} grp) \\
+    Rebuilt \texttt{VDISK.SYS} & \texttt{MASM 5.10} + \texttt{LINK 3.51} & 3,749 / 3,765 B & -16 B delta (1 paragraph) \\
+    Tier 1--4 assembly run & \texttt{TCC 2.0}, \texttt{RASM-86}, \texttt{MASM} & 36 \texttt{.OBJ} modules & 0 errors on 8 kernel modules \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Stripping the 419-byte trailer yields a canonical 737,280-byte bootable floppy image. Under headless \texttt{qemu-system-i386 -machine pc -cpu 486 -m 16 -snapshot}, DR-DOS 3.41 boots cleanly to the \texttt{A>} command prompt in both baseline real mode and an expanded-memory configuration loading \texttt{EMM386.SYS /F=D000} and \texttt{VDISK.SYS 64}. Guest physical memory snapshots (\texttt{pmemsave}) confirm \texttt{INT 21h} at \texttt{0213:0218}, \texttt{INT 2Fh} at \texttt{0213:04E9}, the \texttt{PCMODE} data-segment pointer at \texttt{INT 31h} (\texttt{0x0B6D}, matching guest \texttt{SS=0x0B6D}), 13 resident device drivers (\texttt{NUL} through \texttt{BLK(units=2)}), and a 5-entry DOS Memory Descriptor (DMD) chain spanning \texttt{0x0C66} to \texttt{0x256F}. Under \texttt{EMM386 v1.1} (\texttt{/Frame=D000 /Kb=15232}), \texttt{EMMXXXX0} and \texttt{VDISK} (\texttt{BLK(units=1)}) insert at the head of the driver chain and \texttt{INT 67h} relocates to \texttt{0CDC:0749}. Crucially, CPU register telemetry at idle \texttt{A>} records \texttt{CR0=0x00000010} (\texttt{PE=0, PG=0}) and \texttt{EFLAGS.VM=0}: unlike static V86 monitors that remain trapped in protected mode continuously, DR-DOS \texttt{EMM386} implements dynamic mode switching, returning to native real mode whenever all four EMS page-frame windows are unmapped and arming 386 debug register \texttt{DR0} to \texttt{0x000FFFF0} (\texttt{FFFF:0}) in V86 mode to intercept warm reboots cleanly before resetting to real mode.
+
+To validate the build graph (21 \texttt{MAKEFILE}s and 21 \texttt{PROJECT.FL} manifests), we mounted a CHS-aligned (\texttt{C=64, H=16, S=63}) FAT16 virtual hard disk containing staged sources and 1987-1988 tools (\texttt{RASM-86 1.4}, \texttt{FIXUPP}, \texttt{MASM 5.10}, \texttt{LINK 3.51}, \texttt{Turbo C 2.0}) inside headless QEMU DR-DOS 3.41. Three practical historical findings emerged: (i) \texttt{RASM-86 1.4} rejects DOS backslash subdirectories in \texttt{include} paths and requires DOS CRLF line endings; (ii) DOS \texttt{COMMAND.COM} truncates linker lines past 127 characters unless passed via a response file; and (iii) three internal DRI utilities (\texttt{LINKCMD}, \texttt{BIN2ASC}, \texttt{RELOC}) are absent from the companion toolchain archive, though clean-room Python shims reproduce \texttt{BIN2ASC -ob -s128} and MZ-to-flat-SYS relocation cleanly. Table~\ref{tab:empirical} reports the exact live rebuild results: \texttt{ANSI.SYS} (4,773 B) and \texttt{EMMXMA.SYS} (5,995 B) reproduced bit-for-bit with identical SHA-256 hashes, \texttt{EMM386.SYS} reproduced to exact 8,266-byte length at 99.831\% byte identity (only six 16-bit segment-group offset words shifted by a constant \texttt{+0x12B0} due to the absent \texttt{FIXUPP -eg1} flag plus the 2-byte MZ checksum), and all eight sampled Tier-4 \texttt{PCMODE}/\texttt{FDOS} assembly modules assembled with zero errors.
+
+\section{Formal Assumptions and Synchronous Reactive Model}
+
+To evaluate these architectural mechanisms independently of 16-bit assembly quirks, we construct a clean-room synchronous reactive specification\cite{halbwachs1993} (\texttt{drdos\_cleanroom}) executing over discrete ticks $t \in \mathbb{N}$. Every feedback path carries a unit delay $\mathrm{pre}(x)$ to preclude instantaneous algebraic causality loops, safety properties are expressed as past-time observers $\mathrm{never}(\psi)$ and $\mathrm{since}(\alpha, \beta)$, and fault boundaries use Esterel-style strong preemption $\mathrm{WATCHING}(a)$. We state four explicit modeling assumptions:
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{A1 (Discrete Syscall Atomicity):} Each kernel transition (\texttt{OPEN}, \texttt{CLOSE}, \texttt{LOCK}, \texttt{EXIT}, \texttt{MAP\_PAGE}, \texttt{WRITE\_REC}) completes atomically within one synchronous tick unless preempted by an active \texttt{InDOS} re-entrancy latch or \texttt{WATCHING} guard.
+  \item \textbf{A2 (Aligned Storage Geometry):} Physical sector size $S$ is a positive integer multiple $k \ge 1$ of logical record size $R$ ($S = k R$), and every EMS page-frame base segment $B$ is 16 KB-aligned in upper memory.
+  \item \textbf{A3 (Finite Bounded Tables):} Open handle capacity $H_{\max}$, byte-range lock capacity $L_{\max}$, cache capacity $C$, and physical EMS frame count $N \ge 4$ are fixed positive integers declared at initialization.
+  \item \textbf{A4 (Cryptographic Key Secrecy for v2 ACLs):} In the hardened capability model (\texttt{v2}), the kernel HMAC-SHA384 master key $K$ is unobservable to user processes and nonces are unique per issuance.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig2_pcmode_assert_c.pdf}
+  \caption{Modular verification wrapper for the \texttt{PCMODE $\rightarrow$ BDOS} boundary in the style of Halbwachs (Figs. 9.1 and 9.3). Panel (a) composes \texttt{PCMODE} ($P$), \texttt{FDOS} ($Q$), and past-time observer $B$ (\texttt{never(leak)}). Panel (b) substitutes \texttt{FDOS} with contract \texttt{assert C} (\texttt{pre(InDOS) = 0}), enabling independent proof of handle conservation $h_a + h_f = H_{\max}$.}
+  \label{fig:assertc}
+\end{figure}
+
+\subsection{PCMODE to BDOS Conservation and Modular Substitution}
+
+A naive dual-kernel shim (\texttt{v1}) that releases handles on \texttt{CLOSE} but leaves byte-range locks attached after abnormal process termination (\texttt{EXIT}) leaks locks permanently and blocks sibling processes. Figure~\ref{fig:assertc} illustrates the \texttt{v2} Halbwachs verification wrapper ($P'$) and modular \texttt{assert C} substitution implemented in \texttt{pcmode\_shim.py}: atomic process teardown reclaims every owned lock before returning handles to the free stack, while a \texttt{PreDelay} latch guards against re-entrant \texttt{OPEN} calls during active \texttt{InDOS} sections.
+
+\begin{lstlisting}[caption={Synchronous observer contract for finite handle and lock conservation and InDOS re-entrancy preemption (\texttt{pcmode\_shim.py}).},label={lst:pcmode}]
+node PCMODE_OBSERVER(open_ev, close_ev, exit_ev, indos_depth, h_alloc, h_free, H_max)
+returns (OK : bool; PREEMPT : bool);
+var prev_indos : int;
+let
+  prev_indos = 0 -> pre(indos_depth);
+  PREEMPT    = open_ev and (prev_indos > 0);
+  OK         = never((h_alloc + h_free) <> H_max)
+               and never(dangling_lock_after_exit(exit_ev))
+               and (not PREEMPT);
+tel
+\end{lstlisting}
+
+\begin{theorem}[Handle and Lock Conservation]
+Under assumptions A1 and A3, initialize $h_a(0) = 0$ and $h_f(0) = H_{\max}$. Across any finite sequence of \texttt{OPEN} ($h_a \mapsto h_a + 1, h_f \mapsto h_f - 1$), \texttt{CLOSE} ($h_a \mapsto h_a - 1, h_f \mapsto h_f + 1$), and atomic \texttt{EXIT} reclaiming $k_p$ handles and $L_p$ locks owned by process $p$, the conservation invariant
+\begin{equation}
+  h_a(t) + h_f(t) = H_{\max} \qquad \text{and} \qquad L_{\text{dangling}}(p, t^+) = L_p - L_p = 0
+\end{equation}
+holds at every tick $t \ge 0$ with exact zero symbolic residual.
+\end{theorem}
+
+\subsection{Sector Deblocking Coherency and Write-Back Barrier}
+
+In \texttt{FDOS}/\texttt{DEBLOCK}, legacy 128-byte CP/M-style logical records map onto 512-byte physical disk sectors through a fixed-capacity LRU buffer pool paired with a \texttt{FASTOPEN} B-Tree directory index (\path{AccessManagerBTree}). An unguarded write-back cache (\texttt{v1}) that evicts the least-recently-used slot without checking its dirty flag silently drops buffered writes. The \texttt{v2} controller (\path{deblock_cache.py}) inserts a mandatory flush-before-evict barrier so every evicted dirty slot commits to backing media before replacement.
+
+\begin{theorem}[Deblocking Bijection and Dirty-Buffer Bound]
+Under assumptions A2 and A3 with physical sector size $S = k R$, define the logical-to-physical mapping $\pi(r) = (\lfloor r / k \rfloor,\; (r - k\lfloor r / k \rfloor) R) = (\mathrm{lba}, \mathrm{off})$. Then for every logical record $r \in \mathbb{N}$,
+\begin{equation}
+  \mathrm{lba} \cdot S + \mathrm{off} - r \cdot R = 0,
+\end{equation}
+establishing an exact lossless bijection between record indices and physical byte offsets. Moreover, under the flush-before-evict barrier, the number of dirty buffers $d(t)$ satisfies $0 \le d(t) \le c(t) \le C$ and every eviction of a dirty slot decrements $d$ by one prior to slot reuse.
+\end{theorem}
+
+\subsection{Dynamic EMM386 Real/V86 Automaton and Window Injectivity}
+
+Figure~\ref{fig:emm386} presents the reduced three-state Halbwachs automaton modeling DR-DOS \texttt{EMM386} (\path{emm386_v86.py}). Starting in \texttt{S0} (\texttt{REAL\_MODE}, \texttt{PE=0, VM=0}), the first active \texttt{INT 67h} \texttt{MAP\_PAGE} call transitions the processor to \texttt{S1} (\texttt{V86\_PAGED}, \texttt{PE=1, PG=1, VM=1}), enables the A20 gate, and arms \texttt{DR0 = 0xFFFF0}. Sensitive V86 instructions (\texttt{CLI}, \texttt{STI}) self-loop on \texttt{S1} by updating the virtual interrupt flag (\texttt{VIF}). Unmapping all four windows or hitting \texttt{DR0} on a warm-reboot \texttt{jmpf FFFF:0} cleanly invokes \texttt{RESET\_REAL} back to \texttt{S0}. Any unauthorized privileged instruction (\texttt{MOV CR0}, \texttt{LGDT}, \texttt{LIDT}) triggers strong \texttt{WATCHING} preemption into \texttt{S2} (\texttt{SAFE\_HALT}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig3_emm386_automaton.pdf}
+  \caption{Reduced symmetric automaton for dynamic \texttt{EMM386} mode switching in the style of Halbwachs (Fig. 6.3). Transitions carry \texttt{INPUT? / OUTPUT} contracts; sensitive V86 traps self-loop atop \texttt{S1}, warm reboot (\texttt{DR0\_FFFF0?}) safely returns to real mode \texttt{S0}, and illegal privileged instructions trigger \texttt{WATCHING} preemption to \texttt{S2}.}
+  \label{fig:emm386}
+\end{figure}
+
+\begin{lstlisting}[caption={Dynamic real and V86 transition and DR0 warm-reboot preemption logic (\texttt{emm386\_v86.py}).},label={lst:emm386}]
+def sync_mode_and_trap(window_slots, opcode, target_linear, guard):
+    if opcode == "JMPF" and target_linear == 0xFFFF0:
+        clear_all_windows(window_slots)
+        return ("REAL_MODE", False, False)   # PE=0, VM=0 before warm reboot
+    if opcode in {"MOV_CR0", "LGDT", "LIDT"}:
+        guard.trigger_preempt("illegal_v86_priv")
+        return ("SAFE_HALT", True, False)    # Ring-0 halt via WatchingGuard
+    active = sum(1 for s in window_slots if s is not None)
+    return ("V86_PAGED", True, True) if active > 0 else ("REAL_MODE", False, False)
+\end{lstlisting}
+
+\begin{theorem}[EMS Page-Frame Invertibility and Frame Conservation]
+Under assumptions A2 and A3, let $P = 16{,}384$ bytes be the LIM EMS 4.0 page size, $B = 16 \cdot \mathrm{seg}_{\text{frame}}$ be the 64 KB window base, and $\mu : \{0,1,2,3\} \rightharpoonup \{0,\dots,N-1\}$ be an injective partial assignment of physical frames to window slots. For any guest linear address $a = B + s P + \delta$ with $s \in \{0,1,2,3\}$ and $0 \le \delta < P$,
+\begin{equation}
+  \left\lfloor \frac{a - B}{P} \right\rfloor = s, \qquad (a - B) \bmod P = \delta,
+\end{equation}
+so the mapped physical location $(\mu(s), \delta)$ is uniquely invertible with zero aliasing across slots, while frame allocation and deallocation of $m$ pages strictly preserve $N_{\text{alloc}}(t) + N_{\text{free}}(t) = N$.
+\end{theorem}
+
+\begin{example}[EMS Double-Mapping Aliasing Counterexample]
+If the injectivity guard on $\mu$ is omitted (\texttt{v1}), mapping handle $h$'s logical page $0$ (physical frame $f_0$) simultaneously into window slots $0$ (\texttt{0xD0000}) and $1$ (\texttt{0xD4000}) causes writes at \texttt{0xD0000 + 32} to mutate bytes read at \texttt{0xD4000 + 32}, breaking disjoint-window assumptions of single-buffer overlays. Rejecting any \texttt{map\_page} whose target physical frame already resides in another active slot eliminates aliasing deterministically.
+\end{example}
+
+\subsection{Ambient PD-Chain Inheritance (v1) vs. Attenuated Capability Lattice (v2)}
+
+DR-DOS extends FAT with hierarchical per-file and per-directory protection levels $\mathcal{L} = \{\mathrm{NONE}=0 < \mathrm{READ}=1 < \mathrm{WRITE}=2 < \mathrm{DELETE}=3\}$. In the historical \texttt{v1} mechanism (\texttt{PASSWORD.EXE} / \texttt{PASSA.A86}), a process sets an 8-byte plaintext default password in its kernel Process Descriptor (\texttt{PD}), and authorization walks parent \texttt{PD} pointers upward until finding a non-null password. Figure~\ref{fig:acl} contrasts this \texttt{v1} design against our clean-room \texttt{v2} capability lattice (\texttt{password\_acl.py}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig4_acl_deblock_lattice.pdf}
+  \caption{Parallel local-scope comparison in the style of Halbwachs (Figs. 3.2 and 3.4). Panel (a) exposes the \texttt{v1} confused-deputy flaw where an unprivileged child inherits full \texttt{DELETE} authority by walking the parent \texttt{PD} pointer (privilege surplus $+2$). Panel (b) enforces \texttt{v2} attenuated HMAC-SHA384 capability tokens (\texttt{l\_c <= l\_p}) with zero surplus.}
+  \label{fig:acl}
+\end{figure}
+
+\begin{example}[v1 Ambient PD-Chain Confused-Deputy Counterexample]
+Suppose parent process $p_0$ holds ambient plaintext password \texttt{TOPSEC} protecting \texttt{C:\textbackslash{}SECRET\textbackslash{}LEDGER.DAT}, and spawns helper process $p_1$ (\texttt{default\_password = NULL}) intended only to inspect file status (\texttt{READ}, level 1). Because \texttt{v1} resolves \texttt{p\_1}'s ambient credential by walking \texttt{p\_1.parent $\rightarrow$ p\_0}, \texttt{p\_1} silently passes authorization for \texttt{DELETE} (level 3), yielding an unintended privilege surplus of $3 - 1 = +2$ levels.
+\end{example}
+
+\begin{lstlisting}[caption={Attenuated HMAC-SHA384 capability delegation contract (\texttt{password\_acl.py}, v2).},label={lst:acl}]
+def attenuate(self, parent_tok, child_pid, subpath_prefix, child_level):
+    assert self.verify_token(parent_tok)                  # constant-time HMAC-SHA384
+    assert subpath_prefix.upper().startswith(parent_tok.path_prefix)
+    assert child_level <= parent_tok.max_level            # monotonic attenuation
+    return self._mint_signed_token(child_pid, subpath_prefix, child_level)
+\end{lstlisting}
+
+\begin{theorem}[Monotonic Capability Attenuation and Kloster Fault Triage Identity]
+Under assumption A4, let delegation sequence $p_0 \to p_1 \to \dots \to p_m$ issue capability tokens with rights levels $\ell_j \in \{0,1,2,3\}$ and path prefixes $\pi_j$ enforcing $\ell_{j+1} \le \ell_j$ and $\pi_j \preceq \pi_{j+1}$ (prefix order). Writing attenuation gaps $\Delta_j = \ell_j - \ell_{j+1} \ge 0$, transitive delegation satisfies
+\begin{equation}
+  \ell_0 - \ell_m = \sum_{j=0}^{m-1} \Delta_j \ge 0 \implies \ell_m \le \ell_0,
+\end{equation}
+driving unauthorized child privilege surplus to exactly $0$. Furthermore, for advisory critical-error fault diagnosis in \texttt{drnet\_redirector.py} over discrete fault probabilities $p$ with strict accessible volume $A_\tau(p) = |\{x : p(x) > \tau\}|$, sorted-knot Lebesgue integration satisfies the exact quartic identity
+\begin{equation}
+  \Phi_4(p)^4 = \sum_x p(x)^4 = \int_0^1 4\tau^3 A_\tau(p)\,d\tau,
+\end{equation}
+allowing zero-token multi-modal fault gating (\texttt{GATHER\_MORE} when $A_\tau(p) \ge 2$, \texttt{ABSTAIN} when $A_\tau(p) = 0$)\cite{kloster2026}.
+\end{theorem}
+
+\section{Mechanized Proof Verification, Clean-Room Suite, and Scope Limits}
+
+All four theorems above are machine-checked to exact \texttt{0} symbolic residual in \texttt{verify\_proof\_packet.py} using SymPy 1.14.0 (\texttt{evidence/proof\_packet\_receipt.json}), and all six clean-room modules under \texttt{src/drdos\_cleanroom/} pass 100\% of unit, fault-injection, and copyright-firewall tests alongside the Layer 0 \texttt{kildall\_core} tests (13 of 13 tests passing in 0.010 s total; Table~\ref{tab:cleanroom}). A dedicated clean-room contamination test scans every source, test, and manuscript file to guarantee zero Digital Research proprietary headers, zero copied assembly lines, and zero \texttt{U+2014} em dashes.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Clean-room \texttt{drdos\_cleanroom} modules, verified Halbwachs invariants, and SymPy proof receipts.}
+  \label{tab:cleanroom}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}X c @{}}
+    \toprule
+    \textbf{Clean-Room Module} & \textbf{Architectural Domain} & \textbf{Enforced Invariant / Guard} & \textbf{SymPy Residual} \\
+    \midrule
+    \texttt{pcmode\_shim.py} & \texttt{INT 21h} $\rightarrow$ \texttt{BDOS \#113} & $h_a + h_f = H_{\max}$, \texttt{PreDelay} InDOS & \texttt{0} (Thm.\ 1) \\
+    \texttt{deblock\_cache.py} & Sector deblocking + \texttt{FASTOPEN} & \texttt{never(dirty\_evict)}, B-Tree index & \texttt{0} (Thm.\ 2) \\
+    \texttt{emm386\_v86.py} & Dynamic Real/V86 + LIM 4.0 & Slot injectivity, \texttt{DR0@FFFF0} guard & \texttt{0} (Thm.\ 3) \\
+    \texttt{password\_acl.py} & \texttt{v1} PD vs.\ \texttt{v2} HMAC ACL & $\ell_m \le \ell_0$, constant-time MAC & \texttt{0} (Thm.\ 4) \\
+    \texttt{drnet\_redirector.py} & Local DPH vs.\ net + \texttt{CRIT} & Disjoint mounts, bounded retry, $A_\tau$ & \texttt{0} (Thm.\ 4) \\
+    \texttt{rom\_loader.py} & XIP ROM split + zero-run codec & \texttt{never(unpacked > cap)}, SHA-384 & Bounded test \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Honest Scope Limits and Unmodeled Failure Modes}
+
+Four concrete boundaries limit what this study and its clean-room primitives establish:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Real-Mode Physical Memory Non-Isolation:} Whenever \texttt{EMM386} dynamically drops back to real mode (\texttt{S0}), 8086 segmentation offers no hardware privilege ring or page-level protection; a rogue user program can overwrite the Interrupt Vector Table (\texttt{0x0000:0x0000}) or \texttt{DRBDOS} data directly. Our formal invariants therefore hold only over well-typed interface transitions (assumption A1) or while V86 paging is active (\texttt{S1}).
+  \item \textbf{Undecidability of Arbitrary Self-Modifying TSRs:} Terminate-and-Stay-Resident utilities that dynamically patch kernel entry points or chain \texttt{INT 21h} without honoring \texttt{InDOS} break assumption A1 and cannot be statically verified in general.
+  \item \textbf{Missing Internal DRI Linker (\texttt{LINKCMD}):} While 36 \texttt{.OBJ} modules across Tiers 1-4 assemble cleanly inside QEMU DR-DOS 3.41 and \texttt{ANSI.SYS} plus \texttt{EMMXMA.SYS} rebuild bit-for-bit, final \texttt{.CMD} multi-group linking of \texttt{DRBDOS.SYS} (\texttt{[data[origin[0000]],extra[group[sddata]]]}) requires DRI's internal \texttt{LINKCMD} binary, and \texttt{DRBIOS.EXE} linking against \texttt{FIXUPP}-processed \texttt{.BIO} modules requires the exact 1989 \texttt{FIXUPP -eg1} revision rather than the 1987 \texttt{gemtools} build.
+  \item \textbf{Maintenance-Window Source Drift:} Because shipped \texttt{DRBDOS.SYS} (July 14, 1989) and \texttt{COMMAND.COM} (August 23, 1989) postdate the June 1989 kernel source snapshot, byte-exact reconstruction of those two binaries from the June \texttt{MRS} tree alone is not achievable without the intervening maintenance patches.
+\end{enumerate}
+
+\section{Author contributions}
+N.M.K. designed the forensic, emulation, clean-room, and formal verification methodology, authored the analysis scripts, clean-room Python modules, SymPy proof packet, vector figures, and manuscript.
+
+\section{Funding}
+This work was conducted as independent unfunded computational systems research.
+
+\section{Data availability}
+Aggregate empirical metrics, SymPy proof receipts (\path{evidence/proof_packet_receipt.json}), and SHA-384 integrity manifests (\path{SHA384SUMS.txt}) are included alongside this manuscript. Proprietary 1988--1989 Digital Research binaries and source listings are excluded from public redistribution in compliance with copyright law.
+
+\section{Code availability}
+The clean-room Python primitives (\path{src/drdos_cleanroom/}), automated test and contamination-firewall suite (\path{tests/test_drdos_cleanroom.py}), Halbwachs figure generator (\path{scripts/generate_figures.py}), and SymPy proof verifier (\path{verify_proof_packet.py}) are available in the \texttt{kildall-frontier} clean-room repository under the Apache-2.0 license.
+
+\section{Declarations}
+\textbf{Competing interests.} The author declares no competing financial or commercial interests.
+
+\noindent\textbf{Ethical and non-clinical scope.} This work constitutes open computational systems architecture and formal verification research only (\path{advisory_only=True}, \path{clinical_action_authorized=False}, \path{cure_claim=False}, \path{wet_lab_validation_required=True}, \path{sentience_claimed=False}, \path{zoe_clone_claimed=False}, \path{l5_agi_qualified=False}). It provides no medical advice, clinical diagnosis, or safety-critical flight-control certification.
+
+\noindent\textbf{Open Access.} This clean-room manuscript and its accompanying original clean-room code and proofs are released for open scientific inspection without proprietary third-party code.
+
+\begin{thebibliography}{9}
+
+\bibitem{halbwachs1993}
+Halbwachs, N. \textit{Synchronous Programming of Reactive Systems} (Kluwer Academic Publishers, 1993).
+
+\bibitem{intel386}
+Intel Corporation. \textit{80386 Programmer's Reference Manual} (Intel Literature Sales, Santa Clara, CA, 1986).
+
+\bibitem{limems4}
+Lotus Development Corp., Intel Corp., \& Microsoft Corp. \textit{Expanded Memory Specification, Version 4.0} (1987).
+
+\bibitem{kildall1981}
+Kildall, G. CP/M: A family of 8- and 16-bit operating systems. \textit{Byte} \textbf{6}(6), 216--232 (1981).
+
+\bibitem{kernighan1988}
+Kernighan, B. W. \& Ritchie, D. M. \textit{The C Programming Language}, 2nd edn (Prentice Hall, 1988).
+
+\bibitem{dowd2006}
+Dowd, M., McDonald, J., \& Schuh, J. \textit{The Art of Software Security Assessment: Identifying and Preventing Software Vulnerabilities} (Addison-Wesley, 2006).
+
+\bibitem{kohnfelder2021}
+Kohnfelder, L. \textit{Designing Secure Software: A Guide for Developers} (No Starch Press, 2021).
+
+\bibitem{altheide2011}
+Altheide, C. \& Carvey, H. \textit{Digital Forensics with Open Source Tools} (Syngress, 2011).
+
+\bibitem{sammons2015}
+Sammons, J. \textit{The Basics of Digital Forensics}, 2nd edn (Syngress, 2015).
+
+\bibitem{kloster2026}
+Kloster, N. M. Operational metacognition via strict superlevel-set volume and sorted-knot Lebesgue quadrature. Preprint (2026).
+
+\end{thebibliography}
+
+\vspace{10pt}
+\noindent{\sffamily\bfseries\normalsize Author Information}\\[3pt]
+\noindent Nicholas Michael Kloster, Independent Researcher. Clean-room code and proofs: \texttt{kildall-frontier} (\texttt{src/drdos\_cleanroom/}, \texttt{papers/drdos-341-architecture/}).
+
+\end{document}

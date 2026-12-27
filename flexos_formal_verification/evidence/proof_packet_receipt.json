@@ -1,0 +1,147 @@
+{
+  "contract": "flexos-formal-verification-proofs/v1.0",
+  "sympy_version": "1.14.0",
+  "all_theorems_zero_residual": true,
+  "all_counterexamples_verified": true,
+  "n_theorems_verified": 8,
+  "n_counterexamples_verified": 4,
+  "theorems": {
+    "T1_Bounded_ISR_ASR_NEXTASR_Drain": {
+      "verified": true,
+      "pool_capacity": 64,
+      "drain_bound_slack_residual": "0",
+      "heap_growth_derivative_residual": "0",
+      "acyclic_nextasr_nilpotent": true,
+      "pre_delay_kernel_nilpotent": true
+    },
+    "T2_EVB_31Bit_Subset_and_Ok_Scan": {
+      "verified": true,
+      "valid_bit_states": 5,
+      "transitions_exhaustively_checked": 19,
+      "subset_invariant_violations": 0,
+      "nocancel_guard_violations": 0,
+      "mask31_error_bit_separation_residual": "0",
+      "blsr_lowest_bit_decomposition_residual": "0",
+      "blsr_ok_step_exact": true
+    },
+    "T3_RWEDMask_Lattice_and_A_REDUCE": {
+      "verified": true,
+      "wmex_default_rw_hex": "0x88f",
+      "wmex_default_rw_residual": "0",
+      "deflation_algebra_residual": "0",
+      "idempotence_boolean_residuals": [
+        "0",
+        "0"
+      ],
+      "boolean_lattice_violations": 0,
+      "a_reduce_narrow_residual": "0",
+      "widening_rejected": true
+    },
+    "T4_Two_Ring_WX_and_mrange_NonInterference": {
+      "verified": true,
+      "wx_code_product_residual": "0",
+      "wx_data_product_residual": "0",
+      "interval_containment_residual": "0",
+      "u64_wraparound_guard_residual": "0",
+      "pl3_to_pl0_noninterference_violations": 0
+    },
+    "T5_FlexNet_SM_Locality_and_NOIP_Bound": {
+      "verified": true,
+      "remote_sm_alias_count_residual": "0",
+      "noip_bytes_per_op": 128,
+      "noip_pool_slack_residual": "0",
+      "noip_32_single_4k_page_residual": "0",
+      "loclname_write_once_verified": true
+    },
+    "T6_COFF_0x01C0_FastLoad_Page_Separation": {
+      "verified": true,
+      "verification_mode": "live_readonly_archive_verified",
+      "symbolic_text_slack_residual": "0",
+      "symbolic_guard_width_residual": "0",
+      "symbolic_page_alignment_mod_residual": "0",
+      "csid386_text_start": "0x1000",
+      "csid386_tsize": "0x11c78",
+      "csid386_text_aligned_end": "0x13000",
+      "csid386_stk_size": "0x1000",
+      "csid386_data_start": "0x14000",
+      "csid386_fastload_residual_bytes": 0,
+      "csid386_disjoint_page_ranges": {
+        "text_pages": [
+          1,
+          18
+        ],
+        "stack_guard_page": [
+          19,
+          19
+        ],
+        "data_bss_pages": [
+          20,
+          30
+        ]
+      }
+    },
+    "T7_V86_DAE_CPL3_IOPL_Containment": {
+      "verified": true,
+      "v86_max_linear_hex": "0x10ffef",
+      "v86_max_linear_residual": "0",
+      "v86_linear_gap_identity_residual": "0",
+      "v86_4k_pages_covered": 272,
+      "iopl_lt_3_trapped_opcodes": 6,
+      "iopl_lt_3_missed_traps": 0
+    },
+    "T8_Operational_Metacognition_Quadrature_Coupling": {
+      "verified": true,
+      "lebesgue_quartic_m4_residual": "0",
+      "lebesgue_general_mq_residual": "0",
+      "theorem15_dk_barycenter_residual": "0",
+      "dk_unanimity_residual": "0",
+      "pi_nodesct_cursor_depth_residual": "0"
+    }
+  },
+  "counterexamples": {
+    "E1_Cyclic_NEXTASR_Starvation": {
+      "verified": true,
+      "cyclic_square_minus_identity_residual": "0",
+      "spectral_radius": 1,
+      "unbounded_drain_limit": "oo",
+      "assumption_broken": "A1 (NEXTASR DAG acyclicity)"
+    },
+    "E2_Inverted_RWEDMask_Nibble_Leak": {
+      "verified": true,
+      "mask_hex": "0x8",
+      "authentic_world_nibble": 0,
+      "inverted_world_nibble_leaked": 8,
+      "world_privilege_leak_delta": 8,
+      "owner_privilege_loss_delta": 8,
+      "assumption_broken": "A2 (Authentic wmex.h nibble ordering WORLD[11:8]|GROUP[7:4]|OWNER[3:0])"
+    },
+    "E3_Unbounded_NOIP_Pool_Flood": {
+      "verified": true,
+      "overshoot_formula": "128 - r",
+      "min_overshoot_bytes": 1,
+      "asymptotic_memory_limit": "oo",
+      "concrete_64k_pool_overflow_bytes": 128,
+      "assumption_broken": "A3 (Finite NOIP_MAX admission ceiling with E_NO_OIP backpressure)"
+    },
+    "E4_IOPL3_V86_Interrupt_Escape": {
+      "verified": true,
+      "cpl": 3,
+      "unsafe_iopl": 3,
+      "cli_traps_to_exgate": false,
+      "unbounded_isr_latency_limit": "oo",
+      "assumption_broken": "A4 (V86 hardware privilege ceiling IOPL < 3)"
+    }
+  },
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0
+  },
+  "receipt_sha384": "7a5e866a35b6db41eca11673800dc161119974c0350c92d059ff6ed7a5c7d205f6a3380b47cd494b5c667ea91e34abd1"
+}

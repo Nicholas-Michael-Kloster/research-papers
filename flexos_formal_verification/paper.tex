@@ -1,0 +1,595 @@
+\documentclass[10pt,twoside]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[paperwidth=595.28pt,paperheight=790.87pt,left=21.5mm,right=21.5mm,top=22.5mm,bottom=23.5mm,headheight=14pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[super]{cite}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\emergencystretch=1.8em
+\raggedbottom
+\linespread{1.13}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+
+\definecolor{journalteal}{RGB}{0,114,138}
+\definecolor{linkblue}{RGB}{20,82,178}
+\definecolor{listingbg}{RGB}{243,244,246}
+\definecolor{listingborder}{RGB}{170,176,184}
+\definecolor{linenumgray}{RGB}{130,136,145}
+\definecolor{darkgray}{RGB}{45,50,58}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={Formal verification of bounded asynchronous kernels and hardware isolation in FlexOS},
+  pdfauthor={Nicholas Michael Kloster}
+}
+
+% Unnumbered flush-left bold sans-serif headings matching Nature / Scientific Reports style
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\sffamily\bfseries\large\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{5pt plus 1pt}
+
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 1pt}{3.5pt plus 1pt}
+
+\titleformat{\subsubsection}{\sffamily\bfseries\small\raggedright}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{8pt plus 2pt minus 1pt}{2.5pt}
+
+% Bold sans-serif Fig. / Table / Listing caption labels
+\DeclareCaptionFormat{journalcap}{\textbf{\sffamily #1}#2#3}
+\captionsetup{
+  format=journalcap,
+  labelsep=space,
+  font=small,
+  justification=raggedright,
+  singlelinecheck=false,
+  skip=5pt
+}
+\captionsetup[figure]{name=Fig.}
+\captionsetup[table]{name=Table}
+
+% Gray-shaded, thin-bordered, line-numbered code & specification listings
+\lstdefinestyle{journallisting}{
+  backgroundcolor=\color{listingbg},
+  basicstyle=\ttfamily\footnotesize\linespread{1.04}\selectfont,
+  frame=single,
+  rulecolor=\color{listingborder},
+  framesep=5pt,
+  xleftmargin=24pt,
+  xrightmargin=10pt,
+  numbers=left,
+  numberstyle=\sffamily\tiny\color{linenumgray},
+  numbersep=8pt,
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  captionpos=b,
+  aboveskip=10pt,
+  belowskip=8pt
+}
+\lstset{style=journallisting}
+
+% Clean alternating headers and footers (zero branding, email, or URL clutter)
+\fancypagestyle{firstpage}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\sffamily\small\color{darkgray}Formal verification of bounded kernels and isolation in FlexOS}
+\fancyhead[RE,LO]{\sffamily\small\color{darkgray}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Clean bold sans-serif run-in Definition / Theorem / Example environments
+\newtheoremstyle{journalplain}
+  {8pt}{8pt}{\normalfont}{0pt}{\sffamily\bfseries}{}{0.6em}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\itshape #3)}}
+\theoremstyle{journalplain}
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{example}{Example}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+% Page 1 Clean Editorial Header Block (zero email, domain, URL, or branding clutter)
+\noindent{\sffamily\normalsize\color{darkgray}PREPRINT}\\[2pt]
+\noindent{\color{journalteal}\rule{\textwidth}{0.9pt}}\\[10pt]
+{\raggedright\sffamily\bfseries\fontsize{19.5}{23.5}\selectfont Formal verification of bounded asynchronous kernels and hardware isolation in FlexOS\par}
+\vspace{11pt}
+\noindent{\sffamily\bfseries\large Nicholas Michael Kloster}\\[7pt]
+\noindent{\sffamily\footnotesize December 27, 2026}
+
+\vspace{12pt}
+\noindent{\sffamily\bfseries\normalsize Abstract}\\[3pt]
+\noindent Real-time operating systems and modern multi-agent orchestrators share a common architectural hazard: unbounded asynchronous callbacks, ambiguous privilege bitmasks, and uncontained legacy or remote workloads can starve kernel scheduling or corrupt isolated address spaces. Digital Research FlexOS 286 and 386 addressed these hazards through prioritized asynchronous system routines, fixed bitmask event tables, ring-separated memory validation, local shared-memory walls, page-aligned executable headers, and hardware virtual-8086 trapping, yet these mechanisms have lacked a unified machine-checked formal specification. We present a clean-room formal verification framework that models FlexOS kernel primitives inside a loop-free synchronous reactive verification wrapper with past-time safety observers and unit-delayed feedback. Eight symbolic theorems and four constructive counterexamples are mechanized to exact zero algebraic residual in SymPy, establishing bounded interrupt-to-callback drain latency, inductive thirty-one-bit event subset preservation, deflationary permission attenuation, write-xor-execute ring non-interference, network shared-memory locality, four-kilobyte fast-load page separation, virtual-8086 interrupt containment, and exact quadrature coupling to operational metacognition metrics. Empirical verification against a read-only archive of forty-four manuals and twenty-three disk images confirms exact zero-byte fast-load alignment on authentic 1987 executable headers, traces two thousand five hundred fifty-four kernel symbols across releases, and validates zero divergences over one thousand randomized zero-heap C99 lockstep operations.
+
+\vspace{9pt}
+\noindent{\sffamily\bfseries\small Keywords}\hspace{0.9em}{\small Formal verification $\cdot$ Synchronous observers $\cdot$ Real-time kernels $\cdot$ Hardware isolation $\cdot$ Symbolic proof checking}
+
+\section{Introduction}
+
+Real-time kernels fail when asynchronous handlers outrun bounded dispatch pools or when unprivileged tasks cross hardware protection walls; the invariant that prevents both failures is a loop-free, zero-heap control kernel wrapped by exhaustive past-time safety observers. Digital Research FlexOS 286 and 386 combined protected-mode memory separation, two-level interrupt deferral, uniform handle-based resource managers, networked services (FlexNet), and an Intel 80386 virtual-8086 (V86) DOS Application Environment (DAE) inside a compact real-time executive\cite{dri1987sysguide,dri1987progguide,dri1987flex386rn2}. Those same primitives solve recurring reliability bottlenecks in modern multi-arm asynchronous inference orchestrators, where slow or stochastic workers must be observed without mutating queues and preempted in bounded time\cite{kloster2026conformal,kloster2026omr}.
+
+To see why informal kernel descriptions are insufficient, consider a minimal version~1 (\texttt{v1}) asynchronous executive modeled after standard device-driver callbacks. In \texttt{v1}, an interrupt service routine (ISR) schedules an asynchronous system routine (ASR) on a dynamic heap, an ASR may chain another callback arbitrarily via a continuation pointer, capability masks store owner permissions in the upper nibble while an external header expects them in the lower nibble, and a remote network process invokes \texttt{OPEN} on a shared-memory handle without verifying node locality. Three concrete execution traces break \texttt{v1} immediately: (i)~a two-stage cyclic continuation $f_1 \to f_2 \to f_1$ never drains, starving every user process and exhausting heap memory; (ii)~an owner-read-only mask \texttt{0x0008} passed across the mismatched nibble boundary grants world-read access while revoking owner read; and (iii)~a remote peer aliases local kernel shared memory or floods an uncapped network operation pool until kernel RAM overflows.
+
+Version~2 (\texttt{v2}) eliminates each failure structurally by embedding the clean-room FlexOS control kernel $P$ inside a Halbwachs synchronous verification wrapper $P' = P \to B$ with an explicit unit delay $\mathrm{pre}(\mathrm{state})$ on every feedback path\cite{halbwachs1993synchronous,halbwachs1992modular}. In \texttt{v2}, $P$ executes with zero dynamic heap allocation inside a fixed 64-slot prioritized ASR pool, enforces acyclic \texttt{NEXTASR} continuation chains and 31-bit event subset invariants, decodes capability bits against the authentic \texttt{wmex.h} lattice, rejects remote \texttt{sm:} shared-memory opens whenever machine identifier $\mathrm{mid} \neq 0$, caps active FlexNet operations at $128\text{ B/op}$, enforces 4 KiB Fast-Load page separation on 386 COFF binaries, traps V86 privileged instructions at $\mathrm{CPL} = 3$ with $\mathrm{IOPL} < 3$, and couples non-destructive \texttt{pi:} pipe telemetry to exact Lebesgue-quadrature uncertainty functionals.
+
+This monograph delivers four verified contributions grounded strictly in clean-room behavioral specifications extracted from a read-only audit of primary archival artifacts:
+\begin{itemize}[leftmargin=1.5em,itemsep=2.5pt,topsep=4pt]
+  \item \noindent We construct a unified Halbwachs synchronous reactive model ($P' = P \to B$) and eight past-time safety observers ($I_1$--$I_8$) covering asynchronous scheduling, 31-bit event algebra, capability lattices, two-ring \texttt{W\textasciicircum X} memory protection, FlexNet locality, 386 COFF page layout, 80386 V86 containment, and multi-arm metacognition preemption.
+  \item \noindent We formulate five explicit assumptions (\textbf{A1}--\textbf{A5}), prove eight formal theorems (\textbf{T1}--\textbf{T8}), and exhibit four constructive counterexamples (\textbf{E1}--\textbf{E4}) showing that relaxing acyclicity, nibble alignment, pool bounds, or $\mathrm{IOPL} < 3$ directly violates safety.
+  \item \noindent We mechanize every algebraic, matrix-nilpotency, finite-state, and quadrature claim to exact zero symbolic residual in \texttt{SymPy}~1.14.0 (\texttt{verify\_proof\_packet.py}), emitting a canonical SHA-384 receipt (\texttt{evidence/proof\_packet\_receipt.json}).
+  \item \noindent We ground the formal model empirically against a read-only audit of $5$ master ZIP archives, $23$ ImageDisk \texttt{.IMD} floppy images, and $44$ PDF manuals ($4{,}186$ pages), confirming exact $0$-byte Fast-Load residual on authentic 1987 \texttt{csid.386}, a disjoint subsystem census of \texttt{FLEX386.SYM} ($2{,}372 \to 2{,}554$ symbols), and $0$ divergences over $1{,}000$ randomized zero-heap C99 lockstep operations ($27{,}824\text{ B}$ fixed state).
+\end{itemize}
+
+\section{Related work}
+
+\subsection{Digital Research FlexOS and verified microkernels}
+
+Digital Research designed FlexOS 186, 286, and 386 as a modular real-time descendant of Concurrent DOS featuring uniform handle-based resource managers (console, disk, pipe, shared memory, network, and window manager), prioritized ISR-to-ASR deferral, 31-bit per-process asynchronous event bitmasks, and Intel protected-mode isolation\cite{dri1987sysguide,dri1987progguide,dri1987flexnet,dri1987coff}. On the Intel 80386, FlexOS paired 4 KiB hardware paging and COFF Fast-Load executables with a trap-and-emulate V86 DOS Application Environment\cite{intel1986manual,dri1987flex386rn2}.
+
+In modern formal verification, seL4 proved functional correctness and capability-based integrity of a general-purpose C microkernel in Isabelle/HOL\cite{klein2009sel4}, and CertiKOS established certified abstraction layers over concurrent x86 kernels including virtualization and interrupt handling\cite{gu2016certikos}. Our work complements full interactive theorem-proving proofs by isolating eight structural kernel invariants in an executable, zero-dependency \texttt{SymPy}\cite{meurer2017sympy} proof packet coupled to synchronous observers and authentic 1987 binary measurements. Table~\ref{tab:related} compares adjacent verification paradigms against the framework developed here.
+
+\begin{table}[!htbp]
+\begin{minipage}[t]{0.21\textwidth}
+\vspace{0pt}
+\caption{Comparison of kernel verification, synchronous observer, and binary audit paradigms}
+\label{tab:related}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.77\textwidth}
+\vspace{0pt}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{19mm} >{\raggedright\arraybackslash}p{19mm} >{\raggedright\arraybackslash}p{16mm} >{\raggedright\arraybackslash}p{19mm} >{\raggedright\arraybackslash}X}
+\toprule
+Framework & Target scope & Proof engine & Async / feedback & Primary strength and limit \\
+\midrule
+seL4\cite{klein2009sel4} & ARM/x86 C microkernel & Isabelle/HOL & Non-preemptive IPC & Full refinement to binary; multi-person-year proof effort. \\
+CertiKOS\cite{gu2016certikos} & Concurrent x86 OS & Coq / Rocq & Layered abstraction & Compositional concurrency; does not audit legacy COFF/V86 ABI. \\
+Esterel / Lustre\cite{halbwachs1993synchronous,berry1992esterel} & Reactive controllers & Model checking & Synchronous + \texttt{pre} & Loop-free bounded reactions; abstracts away MMU/COFF bytes. \\
+Static Binary RE\cite{dowd2006art,kloster2026ablation} & Compiled binaries & Static IR / CFG & None (offline) & Catches integer/header bugs; lacks runtime safety observers. \\
+FlexOS Suite (Ours) & Clean-room FlexOS + arms & SymPy + observers & \texttt{P'=P->B}, \texttt{pre}, \texttt{EVB} & Machine-checked 0-residual packet + 1987 binary audit; models behavioral spec rather than full assembly refinement. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{table}
+
+\subsection{Synchronous reactive verification and secure systems engineering}
+
+Synchronous languages such as Lustre and Esterel compile reactive controllers into finite loop-free state machines whose safety properties are expressed as synchronous observers written in the same formalism\cite{halbwachs1993synchronous,berry1992esterel}. Modular verification substitutes an unverified or unbounded environment component $Q$ with an asserted contract $\mathsf{assert}\ C$ and verifies the wrapped kernel $P \parallel \mathsf{assert}\ C \parallel B$ without state explosion\cite{halbwachs1992modular}. We apply this modular \texttt{assert-C} discipline directly to FlexNet remote peers ($\mathrm{mid} \neq 0$), 80386 V86 guest tasks, and multi-arm stochastic LLM inference workers\cite{kloster2026conformal,kloster2026zoe}.
+
+At the systems implementation level, our clean-room C99 data structures follow uniform handle-based interface design\cite{kernighan1988c}, structural boundary mitigations rather than caller-enforced conventions\cite{kohnfelder2021designing}, and explicit integer-overflow, signedness, and wraparound guards across memory spans and binary headers\cite{dowd2006art}.
+
+\section{Preliminaries and formal assumptions}
+
+\subsection{Notation and bilateral architecture}
+
+Let $\mathbb{Z}_{\ge 0}$ denote the non-negative integers and $\mathbb{B} = \{0, 1\}$ denote Boolean indicators. For any byte offset $x \in \mathbb{Z}_{\ge 0}$, define 4 KiB upward page alignment by $\mathrm{align}_{4\mathrm{k}}(x) = 4096\,\lceil x / 4096 \rceil$. For a 31-bit event universe $\mathcal{U}_{31} = \{0, \dots, 30\}$, bitmask $m \in \{0, \dots, 2^{31}-1\}$ encodes subset $\{i \in \mathcal{U}_{31} : \lfloor m / 2^i \rfloor \bmod 2 = 1\}$, with bitwise conjunction written $\&$ and complement restricted to 31 bits written $\sim m = (2^{31}-1) - m$. For any discrete probability distribution $p \in \Delta^{V-1}$ over vocabulary size $V$ and threshold $\tau \in (0, 1)$, Accessible Volume is $A_\tau(p) = \sum_{x=1}^V \mathbf{1}[p(x) > \tau]$ and quartic concentration is $\Phi_4(p) = \left(\sum_{x=1}^V p(x)^4\right)^{1/4}$\cite{kloster2026omr}.
+
+Figure~\ref{fig:bilateral} depicts the bilateral system architecture modeled after Halbwachs' dual-track convergence pattern\cite{halbwachs1993synchronous}. Two untrusted or asynchronous domains, a Core-0 hardware V86/DAE enclave on the left and remote FlexNet peers plus $k \le 31$ asynchronous inference arms on the right, converge symmetrically onto a centered, loop-free, zero-heap synchronous control kernel $P$ operating at \texttt{PL0}. All feedback transitions pass through a one-tick causal delay register $\mathrm{pre}(\mathrm{state})$ before driving deterministic 3-plane \texttt{VFRAME} and 15-bit VDI outputs and SHA-384 audit receipts.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_bilateral_architecture.pdf}
+\caption{Bilateral architecture converging a Core-0 80386 V86/DAE hardware enclave (left) and remote FlexNet / multi-arm asynchronous inference peers (right) onto a centered zero-heap synchronous control kernel $P$ with explicit $\mathrm{pre}(\mathrm{state})$ delay.}
+\label{fig:bilateral}
+\end{figure}
+
+\subsection{Halbwachs verification wrapper and past-time safety observers}
+
+Every reaction of kernel $P$ is observed synchronously by a deterministic past-time observer automaton $B$ inside verification wrapper $P' = P \to B$ (Fig.~\ref{fig:wrapper}). Observer $B$ evaluates past-time temporal safety predicates $\mathrm{never}(\varphi)$ and $\mathrm{since}(\varphi_1, \varphi_2)$ over the visible state and bitmask trace, emitting $\mathrm{OK}!$ when all eight invariants hold and asserting delayed preemption signals ($\mathrm{CANCEL}(\mathrm{mask})!$, $\mathrm{PREEMPT}!$) through $\mathrm{pre}(\mathrm{state})$ so that no instantaneous algebraic cycle exists in the reaction graph.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_verification_wrapper.pdf}
+\caption{Halbwachs verification wrapper $P' = P \to B$ observing the zero-heap FlexOS asynchronous kernel $P$ with past-time safety predicates $I_1$--$I_8$ and unit-delayed feedback $\mathrm{pre}(\mathrm{state})$.}
+\label{fig:wrapper}
+\end{figure}
+
+Table~\ref{tab:observers} lists the eight formal past-time safety invariants enforced by $B$ across all modeled FlexOS and multi-arm subsystems.
+
+\begin{table}[!htbp]
+\centering
+\caption{Eight past-time safety invariants monitored synchronously by observer $B$ inside $P' = P \to B$.}
+\label{tab:observers}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X l >{\raggedright\arraybackslash}p{44mm}}
+\toprule
+ID & Formal past-time safety formula & Subsystem & Enforcement mechanism \\
+\midrule
+$I_1$ & $\mathrm{never}(\mathrm{asr\_depth} > 64 \lor \mathrm{wait\_in\_asr})$ & ISR/ASR/NEXTASR & 64-slot pool + \texttt{DRI\_ERR\_ASR\_CANNOT\_WAIT} \\
+$I_2$ & $\mathrm{never}((p_{\mathrm{evwait}} \,\&\, {\sim}p_{\mathrm{evbits}}) \neq 0 \lor (p_{\mathrm{evflg}} \,\&\, {\sim}p_{\mathrm{evbits}}) \neq 0)$ & 31-bit EVB & Bitmask subset guard (\texttt{0x7FFFFFFF}) \\
+$I_3$ & $\mathrm{never}(\mathrm{cancel\_cleared} \land \mathrm{EV\_NOCANCEL})$ & Event preemption & \texttt{EV\_NOCANCEL} lock (\texttt{DRI\_ERR\_EVENT\_NOCANCEL}) \\
+$I_4$ & $\mathrm{never}(\mathrm{seg}.w \land \mathrm{seg}.x) \land \mathrm{never}(\mathrm{ring}=\mathrm{PL3} \land \mathrm{seg}.\mathrm{sys})$ & 2-ring memory & \texttt{W\textasciicircum X} admission + \texttt{mrange()} validator \\
+$I_5$ & $\mathrm{never}(\mathrm{sm\_open\_granted} \land \mathrm{proc}.\mathrm{mid} \neq 0)$ & FlexNet \texttt{sm:} & Pipe RM $\mathrm{mid} = 0$ locality firewall \\
+$I_6$ & $\mathrm{never}(\mathrm{oip\_active} > \mathrm{NOIP}_{\max}) \land \mathrm{never}(\mathrm{loclname\_writes} > 1)$ & FlexNet \texttt{NET:} & Bounded $128\text{ B/op}$ \texttt{E\_NO\_OIP} + \texttt{E\_LNAMESET} \\
+$I_7$ & $\mathrm{never}(\mathrm{v86\_cpl} \neq 3 \lor \mathrm{v86\_iopl} \ge 3 \lor \mathrm{lin\_addr} > \mathtt{0x10FFEF})$ & 386DAE V86 & \texttt{EXGATE} + \texttt{V86\_PFHAND} + \texttt{MRANGE\_V86} \\
+$I_8$ & $\mathrm{never}(\mathrm{fastload\_ok} \land \mathrm{align}_{4\mathrm{k}}(t_0 + t_s) + \mathrm{align}_{4\mathrm{k}}(\mathrm{stk}) \neq d_0)$ & 386 COFF & \texttt{EXTHDR} \texttt{0x01C0} page separation check \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Explicit formal assumptions (A1--A5)}
+
+All theorems in the next section rely on five explicit assumptions whose necessity is tested directly by Counterexamples~\textbf{E1}--\textbf{E4}:
+\begin{itemize}[leftmargin=1.5em,itemsep=2.5pt,topsep=4pt]
+  \item \noindent \textbf{(A1) Acyclic \texttt{NEXTASR} Continuation DAG:} Every ISR-triggered ASR and any continuation scheduled via \texttt{NEXTASR} belongs to a finite directed acyclic graph of maximum chain length $L \le L_{\max}$, capped by fixed static pool capacity $C = 64$, with per-stage execution bound $t_{\max} > 0$ and blocking \texttt{WAIT} forbidden inside ASR context.
+  \item \noindent \textbf{(A2) Canonical Capability and Event Encoding:} Sixteen-bit \texttt{RWEDMask} words follow the authentic FlexOS \texttt{wmex.h} bit layout $\mathrm{WORLD}[11{:}8] \mid \mathrm{GROUP}[7{:}4] \mid \mathrm{OWNER}[3{:}0]$ (where \texttt{D=1, E=2, W=4, R=8} within each nibble), and per-process event tables use bits $0$--$30$ while reserving bit $31$ ($2^{31}$) exclusively for error indicators.
+  \item \noindent \textbf{(A3) Finite \texttt{NOIP} Pool and Unforgeable Node Identity:} Each active FlexNet operation consumes exactly $128\text{ B}$ from a statically bounded pool of size $\mathrm{NOIP}_{\max}$ (returning \texttt{E\_NO\_OIP} on exhaustion), \texttt{LOCLNAME} is write-once (\texttt{E\_LNAMESET} on repeat write), and every process carries a kernel-maintained machine identifier $\mathrm{mid} \in \mathbb{Z}_{\ge 0}$ with $\mathrm{mid} = 0$ denoting the local host.
+  \item \noindent \textbf{(A4) Hardware Privilege Separation and V86 Containment:} Kernel code executes at \texttt{PL0}, user processes and V86 guests execute at $\mathrm{CPL} = 3$, segment admission forbids simultaneous write and execute bits ($w \cdot x = 0$), and every V86 task executes with $\mathrm{EFLAGS.VM} = 1$, $\mathrm{IOPL} < 3$, and a task-private linear address limit of \texttt{0x10FFEF}.
+  \item \noindent \textbf{(A5) COFF Fast-Load Alignment and Non-Destructive Telemetry:} Executables carrying FlexOS 386 COFF \texttt{EXTHDR} signature \texttt{0x01C0} satisfy 4 KiB page-aligned \texttt{text\_start} and non-zero \texttt{stk\_size}, and operational metacognition observers read \texttt{pi:} pipe streams strictly via \texttt{A\_NODESCT} non-destructive peeks under $\mathrm{measurement} \neq \mathrm{evidence} \neq \mathrm{belief\ update} \neq \mathrm{action}$.
+\end{itemize}
+
+Listing~\ref{lst:c99_contract} summarizes the clean-room zero-heap C99 synchronous state contract and observer guard specification matching our mechanized model.
+
+\begin{lstlisting}[float=!htbp,caption={Clean-room zero-heap C99 synchronous kernel state and observer guard contract.},label={lst:c99_contract}]
+#define DRI_MAX_ASRS            64u
+#define DRI_EVENT_MASK31        0x7FFFFFFFu
+#define DRI_NET_OIP_BYTES       128u
+#define DRI_V86_MAX_LIN_ADDR    0x0010FFEFu
+#define DRI_COFF_FASTLOAD_ID    0x01C0u
+
+static inline int32_t observer_step_pre(
+    uint32_t asr_depth, uint8_t in_asr, uint8_t want_wait,
+    uint32_t p_evbits, uint32_t p_evwait, uint32_t p_evflg,
+    uint32_t proc_mid, uint8_t want_sm_open,
+    uint8_t v86_cpl, uint8_t v86_iopl, uint32_t v86_lin_addr) {
+  if (asr_depth > DRI_MAX_ASRS || (in_asr && want_wait)) return -1; /* I1 */
+  if ((p_evwait & ~p_evbits) || (p_evflg & ~p_evbits))   return -2; /* I2 */
+  if (want_sm_open && proc_mid != 0u)                    return -5; /* I5 */
+  if (v86_cpl != 3u || v86_iopl >= 3u ||
+      v86_lin_addr > DRI_V86_MAX_LIN_ADDR)               return -7; /* I7 */
+  return 0; /* OK! (feedback routed via 1-tick pre(state) register) */
+}
+\end{lstlisting}
+
+\section{Formal theorems and counterexamples}
+
+All eight theorems (\textbf{T1}--\textbf{T8}) and four counterexamples (\textbf{E1}--\textbf{E4}) below are machine-checked to exact zero symbolic residual in \texttt{SymPy}~1.14.0 by \texttt{verify\_proof\_packet.py}.
+
+\subsection{Asynchronous dispatch, event algebra, and capability lattices (T1--T3)}
+
+\begin{definition}[Prioritized ASR Pool and \texttt{NEXTASR} Continuation Graph]
+\label{def:asr}
+A FlexOS dispatch state holds a static array of $C = 64$ entries indexed by numeric priority $\pi \in \{0, \dots, 255\}$ (lower value equals higher urgency, ties broken FIFO by sequence counter) together with a directed continuation graph $G_{\mathrm{asr}} = (V_{\mathrm{asr}}, E_{\mathrm{asr}})$ where edge $(u, v) \in E_{\mathrm{asr}}$ denotes handler $u$ scheduling continuation $v$ via \texttt{NEXTASR}.
+\end{definition}
+
+\begin{theorem}[T1: Bounded ISR-to-ASR and \texttt{NEXTASR} Drain Latency]
+\label{thm:t1}
+Under \textbf{A1}, given $N \le 64$ queued root ASRs, maximum acyclic \texttt{NEXTASR} chain length $L \le L_{\max}$, and per-stage worst-case execution time $t_{\max} > 0$, total drain time $T_{\mathrm{drain}}$ satisfies
+\begin{equation}
+  T_{\mathrm{drain}} \le \min(N L,\, 64)\, t_{\max},
+\end{equation}
+with exact zero dynamic heap growth ($\partial M_{\mathrm{pool}} / \partial M_{\mathrm{arr}} \equiv 0$) and strictly nilpotent instantaneous continuation adjacency ($A_{\mathrm{dag}}^L = \mathbf{0}$).
+\end{theorem}
+
+\begin{proof}
+Because $G_{\mathrm{asr}}$ is acyclic (\textbf{A1}), each root ASR traverses at most $L$ stages without revisiting a node, while the static pool capacity $C = 64$ rejects insertions beyond $64$ live entries, giving total executions $E_{\mathrm{total}} = \min(N L, 64) - s$ for non-negative slack $s \ge 0$. Multiplying by $t_{\max}$ yields $\min(N L, 64)t_{\max} - T_{\mathrm{drain}} = s\,t_{\max} \ge 0$. The fixed static array occupies $M_{\mathrm{pool}} = 64\,b_{\mathrm{entry}}$ bytes independent of arrival count $M_{\mathrm{arr}}$, so $\partial M_{\mathrm{pool}}/\partial M_{\mathrm{arr}} = 0$. Topologically ordering $G_{\mathrm{asr}}$ makes its adjacency matrix strictly upper triangular, hence nilpotent ($A_{\mathrm{dag}}^L = \mathbf{0}$), and placing $\mathrm{pre}(\mathrm{state})$ on dispatch feedback makes the kernel reaction matrix nilpotent as well.
+\end{proof}
+
+\begin{example}[E1: Cyclic \texttt{NEXTASR} Starvation Breaks A1]
+\label{ex:e1}
+Drop acyclicity in \textbf{A1} and consider a two-stage cycle $f_1 \to f_2 \to f_1$ with adjacency matrix $A_{\mathrm{cyc}} = \bigl[\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr]$. Because $A_{\mathrm{cyc}}^2 = I_2$ and spectral radius $\rho(A_{\mathrm{cyc}}) = 1$, $A_{\mathrm{cyc}}^k \neq \mathbf{0}$ for every $k \ge 1$. Under minimum per-stage duration $t_{\min} > 0$, cumulative drain time diverges as $\lim_{m \to \infty} m\,t_{\min} = \infty$, permanently starving user processes and proving \textbf{A1} is necessary.
+\end{example}
+
+\begin{theorem}[T2: 31-Bit EVB Subset Invariant and $O(k)$ Hardware Scan]
+\label{thm:t2}
+Under \textbf{A2}, across all per-process event transitions (\texttt{alloc}, \texttt{wait}, \texttt{complete}, \texttt{cancel}, and \texttt{return/reap}) over $\mathcal{U}_{31} = \{0, \dots, 30\}$: (i)~the subset invariants $p_{\mathrm{evwait}} \subseteq p_{\mathrm{evbits}}$ and $p_{\mathrm{evflg}} \subseteq p_{\mathrm{evbits}}$ are inductive with zero violations across all $5$ valid per-bit states and $19$ guarded transitions, while \texttt{EV\_NOCANCEL} blocks cancellation identically; (ii)~the maximum 31-bit mask satisfies $(2^{31} - 1) + 1 = 2^{31} = \mathtt{E\_ERR}$ with zero overlap against error returns; and (iii)~iterating \texttt{TZCNT}/\texttt{BLSR} ($m \leftarrow m \,\&\, (m - 1)$) visits exactly $k = \mathrm{popcount}(m)$ active arms in $O(k)$ steps.
+\end{theorem}
+
+\begin{proof}
+For any bit $i \in \mathcal{U}_{31}$ with indicator tuple $(b_i, w_i, f_i) \in \mathbb{B}^3$ satisfying $w_i \le b_i$ and $f_i \le b_i$: \texttt{alloc} maps $(0,0,0) \mapsto (1,0,0)$; \texttt{wait}, \texttt{complete}, and cancelable \texttt{cancel} require $b_i = 1$ and leave $b_i = 1$; \texttt{EV\_NOCANCEL} leaves $(b_i, w_i, f_i)$ invariant; and \texttt{return/reap} requires $b_i = f_i = 1$ and resets $(1, w_i, 1) \mapsto (0,0,0)$. All $19$ transitions preserve $w_i' \le b_i'$ and $f_i' \le b_i'$. For (iii), write any non-zero mask as $m = 2^j + 2^{j+1}q$ where $j \ge 0$ is the lowest set bit; then $m - 1 = (2^j - 1) + 2^{j+1}q$, so $m \,\&\, (m - 1) = 2^{j+1}q$ removes bit $j$ alone, decrementing $\mathrm{popcount}(m)$ by $1$ per iteration for exactly $k$ steps.
+\end{proof}
+
+\begin{theorem}[T3: \texttt{RWEDMask} Boolean Lattice and \texttt{A\_REDUCE} Deflationary Monotonicity]
+\label{thm:t3}
+Under \textbf{A2}, let $\mathcal{L}_{16} = (\{0, \dots, 2^{16}-1\}, \sqsubseteq)$ be ordered bitwise by $a \sqsubseteq b \iff (a \,\&\, {\sim}b) = 0$, with authentic \texttt{wmex.h} layout $\mathrm{WORLD}[11{:}8] \mid \mathrm{GROUP}[7{:}4] \mid \mathrm{OWNER}[3{:}0]$ and $\mathrm{DEFAULT\_RW} = \mathtt{0x088F}$. Then the handle attenuation operator $\mathrm{reduce}(m, r) = m \,\&\, r$ satisfies deflation ($\mathrm{reduce}(m, r) \sqsubseteq m$), monotonicity ($m_1 \sqsubseteq m_2 \land r_1 \sqsubseteq r_2 \implies \mathrm{reduce}(m_1, r_1) \sqsubseteq \mathrm{reduce}(m_2, r_2)$), idempotence ($\mathrm{reduce}(\mathrm{reduce}(m, r), r) = \mathrm{reduce}(m, r)$), and associativity identically, rejecting any widening request $r_{\mathrm{req}}$ with $(r_{\mathrm{req}} \,\&\, {\sim}m) \neq 0$.
+\end{theorem}
+
+\begin{proof}
+Coordinatewise over $m, r \in \mathbb{B}$, conjunction equals multiplication $m r$. Deflation holds via $m - m r = m(1 - r) \ge 0$; idempotence holds via $m r^2 - m r = m r(r - 1) \equiv 0$ on $r \in \{0, 1\}$; and monotonicity plus associativity follow from the Boolean meet lattice $(\mathbb{B}^{16}, \&)$. Substituting $\mathrm{OWNER\_ALL} = \mathtt{0x000F}$, $\mathrm{GROUP\_R} = \mathtt{0x0080}$, and $\mathrm{WORLD\_R} = \mathtt{0x0800}$ yields $\mathrm{DEFAULT\_RW} = \mathtt{0x088F}$ with $0$ residual, and $\mathrm{reduce}(\mathtt{0x088F}, \mathtt{0x000C}) = \mathtt{0x000C}$ rejects widening to \texttt{0x000F} because $(\mathtt{0x000F} \,\&\, {\sim}\mathtt{0x000C}) = \mathtt{0x0003} \neq 0$.
+\end{proof}
+
+\begin{example}[E2: Inverted \texttt{RWEDMask} Nibble Layout Leaks World Read, Breaking A2]
+\label{ex:e2}
+Suppose a clean-room decoder inverts \textbf{A2} by placing \texttt{OWNER} in bits $[11{:}8]$ and \texttt{WORLD} in bits $[3{:}0]$. Passing an authentic owner-read-only mask $m = \mathtt{0x0008}$ ($\mathrm{OWNER\_R}$ under \texttt{wmex.h}, where authentic $\mathrm{world}(m) = (m \gg 8)\,\&\,\mathtt{0xF} = 0$) into the inverted decoder yields $\mathrm{world}_{\mathrm{inv}}(m) = (m \gg 0)\,\&\,\mathtt{0xF} = 8$ ($\mathrm{WORLD\_R}$ leaked, delta $+8$) while $\mathrm{owner}_{\mathrm{inv}}(m) = 0$ (owner read revoked, delta $-8$), reproducing the exact nibble-order defect corrected in prior clean-room builds.
+\end{example}
+
+\subsection{Hardware isolation, FlexNet locality, and COFF Fast-Load layout (T4--T7)}
+
+\begin{theorem}[T4: Two-Ring \texttt{PL0}/\texttt{PL3} \texttt{W\textasciicircum X} and \texttt{mrange()} Non-Interference]
+\label{thm:t4}
+Under \textbf{A4}, partitioning admitted segments into executable code ($\mathrm{M\_CODE}$: $w = 0, x = 1$) and non-executable data/heap/stack ($\mathrm{M\_DATA}$: $w = 1, x = 0$) guarantees $w \cdot x \equiv 0$ globally. Furthermore, enforcing unsigned 64-bit wraparound guard $\mathrm{len} = 0 \lor \mathrm{addr} > (2^{64} - 1) - \mathrm{len}$ before containment checking guarantees that every \texttt{mrange(PL3, addr, len)} query overlapping a \texttt{PL0} \texttt{SYS\_SPC} segment, writing \texttt{M\_CODE}, or executing \texttt{M\_DATA} returns $\mathtt{E\_ERR} = \mathtt{0x80000000}$ with zero cross-ring leakage.
+\end{theorem}
+
+\begin{proof}
+Admission requires $w \cdot x = 0$, verified identically on $(0, 1)$ and $(1, 0)$. For 64-bit unsigned endpoints, $\mathrm{addr} + \mathrm{len} > 2^{64}-1 \iff \mathrm{addr} > (2^{64}-1) - \mathrm{len}$ holds with zero algebraic residual, preventing wraparound into low addresses. Inside any valid segment $[\mathrm{base}, \mathrm{base} + \mathrm{size})$ with $\mathrm{addr} = \mathrm{base} + \mathrm{off}$ and $\mathrm{size} = \mathrm{off} + \mathrm{len} + \mathrm{tail}$ ($\mathrm{off}, \mathrm{tail} \ge 0$), endpoints satisfy $(\mathrm{addr} - \mathrm{base}) + \mathrm{len} + (\mathrm{base} + \mathrm{size} - (\mathrm{addr} + \mathrm{len})) = \mathrm{size}$. Exhaustive evaluation across all ring/permission combinations confirms $0$ \texttt{PL3}-to-\texttt{PL0} admissions.
+\end{proof}
+
+\begin{theorem}[T5: FlexNet \texttt{sm:} Locality Firewall and \texttt{NOIP} Pool Bound]
+\label{thm:t5}
+Under \textbf{A3} and the modular contract $\mathsf{assert}\ C$ of Fig.~\ref{fig:assertc}, the Pipe Resource Manager admits \texttt{sm:} shared-memory \texttt{OPEN} if and only if $\mathrm{mid} = 0$, while permitting remote \texttt{pi:} pipes. Consequently: (i)~remote shared-memory aliasing count is identically $0$ across all nodes with $\mathrm{mid} \ge 1$; (ii)~peak kernel network memory is bounded by
+\begin{equation}
+  M_{\mathrm{peak}} = 128\,n_{\mathrm{active}} \le 128\,\mathrm{NOIP}_{\max},
+\end{equation}
+occupying at most one 4 KiB page ($4{,}096\text{ B}$) at $\mathrm{NOIP}_{\max} = 32$; and (iii)~\texttt{LOCLNAME} undergoes at most one state transition ($0 \to 1$, returning \texttt{E\_LNAMESET} thereafter).
+\end{theorem}
+
+\begin{proof}
+Representing the \texttt{sm:} admission predicate as $\mathrm{admit}_{\mathrm{sm}}(\mathrm{mid}) = \mathbf{1}[\mathrm{mid} = 0]$ forces $\mathrm{admit}_{\mathrm{sm}}(\mathrm{mid}) \equiv 0$ for every integer $\mathrm{mid} \ge 1$. Substituting $n_{\mathrm{active}} = \mathrm{NOIP}_{\max} - s$ ($s \ge 0$) into $128\,\mathrm{NOIP}_{\max} - 128\,n_{\mathrm{active}} = 128\,s \ge 0$ yields zero residual, and $128 \times 32 = 4{,}096\text{ B}$. Under modular substitution (Fig.~\ref{fig:assertc}b), replacing any remote peer $Q$ by $\mathsf{assert}\ C$ discharges observers $I_5$ and $I_6$ independently of peer state-space size.
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_assert_c_sm_isolation.pdf}
+\caption{Modular \texttt{assert-C} substitution proof (Halbwachs Fig.~9.3 style) for FlexNet \texttt{sm:} locality and bounded \texttt{NOIP} pools. (a)~Full composition with arbitrary remote peer $Q$ ($\mathrm{mid} \neq 0$). (b)~Replacing $Q$ by $\mathsf{assert}\ C$ proves invariants $I_5$ and $I_6$ without state explosion.}
+\label{fig:assertc}
+\end{figure}
+
+\begin{example}[E3: Unbounded \texttt{NOIP} Pool Flood Breaks A3]
+\label{ex:e3}
+Drop the finite ceiling $\mathrm{NOIP}_{\max}$ in \textbf{A3} on a kernel with any finite RAM pool $M_{\mathrm{avail}} = 128\,q + r$ ($0 \le r \le 127$). Injecting $k = q + 1$ concurrent \texttt{CONNECT} or \texttt{DG\_SEND} frames consumes $128(q + 1) - (128q + r) = 128 - r \ge 1$ bytes above capacity (on a $64\text{ KiB}$ pool, $k = 513$ overflows by $+128\text{ B}$), and $\lim_{k \to \infty} 128\,k = \infty$, proving \texttt{E\_NO\_OIP} backpressure is necessary.
+\end{example}
+
+\begin{theorem}[T6: FlexOS 386 COFF \texttt{0x01C0} Fast-Load 4 KiB Page Separation]
+\label{thm:t6}
+Under \textbf{A5}, let $\mathrm{text\_start} = 4096\,q_t$ ($q_t \ge 1$), $\mathrm{tsize} > 0$, $\mathrm{stk\_size} > 0$, $\mathrm{dsize} > 0$, $e_t = \mathrm{align}_{4\mathrm{k}}(\mathrm{text\_start} + \mathrm{tsize})$, and
+\begin{equation}
+  \mathrm{data\_start} = \mathrm{align}_{4\mathrm{k}}(\mathrm{text\_start} + \mathrm{tsize}) + \mathrm{align}_{4\mathrm{k}}(\mathrm{stk\_size}).
+\end{equation}
+Then $\mathrm{text\_start}$, $e_t$, and $\mathrm{data\_start}$ are exact multiples of $4{,}096\text{ B}$, and the intervals $[\mathrm{text\_start}, e_t)$ (read-execute \texttt{.text}), $[e_t, \mathrm{data\_start})$ (stack guard of width $\ge 4{,}096\text{ B}$), and $[\mathrm{data\_start}, \mathrm{data\_start} + \mathrm{dsize})$ (read-write \texttt{.data}) occupy strictly pairwise-disjoint 4 KiB hardware pages.
+\end{theorem}
+
+\begin{proof}
+Write $e_t = 4096(q_t + n_t)$ ($n_t \ge 1$) with intra-page pad $p_t = e_t - (\mathrm{text\_start} + \mathrm{tsize}) \in [0, 4095]$ and $\mathrm{align}_{4\mathrm{k}}(\mathrm{stk\_size}) = 4096\,g_s$ ($g_s \ge 1$). Then $\mathrm{data\_start} - e_t = 4096\,g_s \ge 4096 > 0$, all three boundaries vanish modulo $4096$, and $\mathrm{text\_start} + \mathrm{tsize} \le e_t < \mathrm{data\_start}$ guarantees pairwise disjointness of the three 4 KiB page ranges, enabling direct hardware \texttt{W\textasciicircum X} page-table protection without section overlap.
+\end{proof}
+
+\begin{theorem}[T7: 80386 V86/DAE $\mathrm{CPL} = 3, \mathrm{IOPL} < 3$ Containment]
+\label{thm:t7}
+Under \textbf{A4} and the reduced trap-and-emulate automaton of Fig.~\ref{fig:v86}, every real-mode segmented address $(\mathrm{seg}, \mathrm{off}) \in [0, \mathtt{0xFFFF}]^2$ inside a V86 task maps to linear address $\mathrm{lin}(\mathrm{seg}, \mathrm{off}) = 16\,\mathrm{seg} + \mathrm{off} \le \mathtt{0x10FFEF}$ (covered by exactly $272$ four-kilobyte pages), and enforcing $\mathrm{IOPL} < 3$ causes all six IOPL-sensitive instructions (\texttt{CLI}, \texttt{STI}, \texttt{PUSHF}, \texttt{POPF}, \texttt{INT}\,$n$, \texttt{IRET}) to raise \texttt{\#GP(0)} into \texttt{PL0} \texttt{EXGATE} identically ($\mathbf{1}[\mathrm{CPL} > \mathrm{IOPL}] = 1$).
+\end{theorem}
+
+\begin{proof}
+Because $16\,\mathrm{seg} + \mathrm{off}$ is strictly increasing in both coordinates, its supremum over $[0, 65535]^2$ is $16 \cdot 65535 + 65535 = 1{,}114{,}095 = \mathtt{0x10FFEF}$, with non-negative remainder $\mathtt{0x10FFEF} - \mathrm{lin}(\mathrm{seg}, \mathrm{off}) = 16(65535 - \mathrm{seg}) + (65535 - \mathrm{off}) \ge 0$, spanning $\lceil(\mathtt{0x10FFEF}+1)/4096\rceil = 272$ pages. In 80386 V86 mode, hardware fixes $\mathrm{CPL} = 3$\cite{intel1986manual}; for every $\mathrm{IOPL} \in \{0, 1, 2\}$, $\mathrm{CPL} > \mathrm{IOPL}$ holds identically, trapping all six IOPL-sensitive opcodes to \texttt{EXGATE} while page-table limits and \texttt{MRANGE\_V86} trap out-of-window accesses to \texttt{V86\_PFHAND}.
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_v86_reduced_automaton.pdf}
+\caption{Reduced four-state automaton of 80386 V86/DAE trap-and-emulate containment (\textbf{T7}). Edges read \texttt{INPUT? / OUTPUT!}; Counterexample \textbf{E4} shows how setting $\mathrm{IOPL} = 3$ deletes edge $S_0 \to S_1$ for \texttt{CLI}/\texttt{STI}.}
+\label{fig:v86}
+\end{figure}
+
+\begin{example}[E4: Setting $\mathrm{IOPL} = 3$ Permits V86 Interrupt Escape, Breaking A4]
+\label{ex:e4}
+Granting $\mathrm{IOPL} = 3$ to a V86 task sets $\mathbf{1}[\mathrm{CPL} > \mathrm{IOPL}] = \mathbf{1}[3 > 3] = 0$, allowing \texttt{CLI} to clear hardware \texttt{EFLAGS.IF} directly without raising \texttt{\#GP(0)} to \texttt{EXGATE}. A guest spinning with interrupts disabled for hold duration $T_{\mathrm{hold}} \to \infty$ drives ISR latency $t_{\mathrm{isr}} = t_{\mathrm{hw}} + T_{\mathrm{hold}} \to \infty$, invalidating Theorem~\ref{thm:t1}'s bounded drain guarantee and proving $\mathrm{IOPL} < 3$ is necessary.
+\end{example}
+
+\subsection{Operational metacognition coupling (T8)}
+
+\begin{theorem}[T8: Exact Sorted-Knot Lebesgue Quadrature and Multi-Arm Preemption Coupling]
+\label{thm:t8}
+Under \textbf{A2} and \textbf{A5}, consider $k \le 31$ asynchronous inference arms observed over \texttt{pi:} pipes via \texttt{A\_NODESCT} non-destructive peeks, with sorted discrete probabilities $p_1 \ge p_2 \ge \dots \ge p_m \ge p_{m+1} = 0$ and convex weights $\sum_{j=1}^k u_j = 1$ around barycenter $\bar{p} = \sum_{j=1}^k u_j p^{(j)}$. Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Exact sorted-knot quadrature:} For any exponent $q > 0$, integrating $A_\tau(p)$ over its constant strata $(p_{i+1}, p_i)$ satisfies
+  \begin{equation}
+    \int_0^1 q\,\tau^{q-1} A_\tau(p)\,d\tau = \sum_{i=1}^m i\,\big(p_i^q - p_{i+1}^q\big) \equiv \sum_{i=1}^m p_i^q,
+  \end{equation}
+  so $\Phi_4(p) = \left(4\int_0^1 \tau^3 A_\tau(p)\,d\tau\right)^{1/4} \equiv \left(\sum_{i=1}^m p_i^4\right)^{1/4}$ with zero algebraic residual.
+  \item \textbf{Theorem~15 Kloster--Jensen disagreement:} Relative to any target $p_*$,
+  \begin{equation}
+    \sum_{j=1}^k u_j \|p^{(j)} - p_*\|_2^2 - \|\bar{p} - p_*\|_2^2 \equiv \sum_{j=1}^k u_j \|p^{(j)} - \bar{p}\|_2^2 = D_K(p^{(1:k)}) \ge 0,
+  \end{equation}
+  vanishing identically on unanimity ($p^{(1)} = \dots = p^{(k)}$).
+  \item \textbf{Zero-mutation observation and strong preemption:} Reading telemetry via \texttt{A\_NODESCT} preserves read cursor and queue depth identically, and asserting \texttt{CANCEL(mask)} whenever $D_K > \delta$ or $A_\tau = 0$ reclaims all cancelable arms in $O(k)$ steps by Theorem~\ref{thm:t2}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+On each open interval $(p_{i+1}, p_i)$, $A_\tau(p) = i$ is constant and $\int_{p_{i+1}}^{p_i} q\,\tau^{q-1} d\tau = p_i^q - p_{i+1}^q$. Telescoping $\sum_{i=1}^m i(p_i^q - p_{i+1}^q) = p_1^q + (2-1)p_2^q + \dots + (m-(m-1))p_m^q - m p_{m+1}^q = \sum_{i=1}^m p_i^q$ establishes (1) identically for $q = 4$ and general $q > 0$. Expanding $p^{(j)} - p_* = (p^{(j)} - \bar{p}) + (\bar{p} - p_*)$ cancels cross-terms via $\sum_j u_j (p^{(j)} - \bar{p}) = 0$, proving (2). Because \texttt{A\_NODESCT} omits cursor advancement, $(\mathrm{cursor}', \mathrm{depth}') = (\mathrm{cursor}, \mathrm{depth})$, and Theorem~\ref{thm:t2}(iii) bounds \texttt{CANCEL(mask)} completion by $k \le 31$ \texttt{BLSR} steps, proving (3).
+\end{proof}
+
+\section{Empirical verification and archive audit}
+
+All empirical measurements below come from three reproducible, strictly read-only or clean-room sources: (i)~a forensic read-only audit of primary Digital Research FlexOS archival media ($0$ modifications to any source file), (ii)~the standalone \texttt{SymPy}~1.14.0 proof packet \texttt{verify\_proof\_packet.py}, and (iii)~the zero-heap C99 versus Python randomized lockstep test suite\cite{kloster2026zoe}.
+
+\subsection{Read-only archive census and authentic \texttt{csid.386} verification}
+
+The primary archive comprises $5$ master ZIP archives ($26.73\text{ MB}$ compressed), $23$ ImageDisk \texttt{.IMD} v1.18 floppy disk captures ($20$ carrying standard PC BIOS boot signature \texttt{0x55AA} and $3$ \texttt{DRI 5.0} debug disks \texttt{SBK5.IMD}, \texttt{386DBG.IMD}, and \texttt{386SBK5.IMD} carrying \texttt{0x0000} padding at bytes $510$--$511$), $26$ nested ZIP disk images, and $44$ PDF manuals totaling $4{,}186$ pages ($138.72\text{ MB}$). Table~\ref{tab:archive} summarizes the verified binary formats and empirical theorem checks across the archive.
+
+\begin{table}[!htbp]
+\centering
+\caption{Read-only primary archive audit and empirical binary invariants verified without modifying source media.}
+\label{tab:archive}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabularx}{\textwidth}{l r >{\raggedright\arraybackslash}X l}
+\toprule
+Artifact / binary class & Count / Size & Measured header or structural invariant & Theorem link \\
+\midrule
+Master ZIP / PDF corpus & $5$ ZIP / $44$ PDF & $4{,}186$ manual pages ($138.72\text{ MB}$); \texttt{sm:} $\mathrm{mid} = 0$, \texttt{NOIP} $128\text{ B/op}$ & \textbf{T1}--\textbf{T7} \\
+ImageDisk \texttt{.IMD} v1.18 & $23$ disks & $20$ boot sig \texttt{0x55AA} (\texttt{FLEX286}/\texttt{IBM}); $3$ \texttt{DRI 5.0} debug disks \texttt{0x0000} & \textbf{T7} / Scope \\
+\texttt{csid.386} (1987 COFF) & $105{,}644\text{ B}$ & \texttt{0x014C}, \texttt{EXTHDR} \texttt{0x01C0}, \texttt{0x1000}+\texttt{0x11c78} $\to$ \texttt{0x13000}+\texttt{0x1000}=\texttt{0x14000} ($0\text{ B}$ res.) & \textbf{T6} \\
+\texttt{FLEX386.CMD} (debug) & $326{,}272\text{ B}$ & 128 B \texttt{.CMD} header: CODE \texttt{0x3b09} para @ \texttt{0x200c}, DATA \texttt{0x114a} para @ \texttt{0x60e0} & \textbf{T4}, \textbf{T7} \\
+\texttt{FLEX386.SYM} (87 vs 88) & $2{,}372 \to 2{,}554$ & Disjoint kernel symbol growth ($+182$ net; $+177$ added / $-15$ removed unique names) & \textbf{T1}, \textbf{T4}, \textbf{T7} \\
+Clean-room C99 lockstep & $1{,}000$ ops & $0$ divergences, $64$ ASRs, $26$ \texttt{W\textasciicircum X} blocks, $42$ \texttt{mrange()} blocks, $27{,}824\text{ B}$ fixed struct & \textbf{T1}--\textbf{T4} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Inspecting \texttt{coff\_tls/csid.386} ($105{,}644\text{ B}$, authentic 1987 FlexOS 386 COFF, not PE32) confirms \texttt{FILHDR} fields \texttt{f\_magic = 0x014C}, \texttt{f\_nscns = 3}, \texttt{f\_opthdr = 36}, and \texttt{f\_flags = 0x010F}, followed by the 36-byte FlexOS \texttt{EXTHDR} with \texttt{aouthdr\_id = 0x01C0}, $\mathrm{text\_start} = \mathtt{0x1000}$, $\mathrm{tsize} = \mathtt{0x11c78}$ ($72{,}824\text{ B}$, entry \texttt{0x10db4}), $\mathrm{stk\_size} = \mathtt{0x1000}$ ($4{,}096\text{ B}$), $\mathrm{data\_start} = \mathtt{0x14000}$, $\mathrm{dsize} = \mathtt{0x7f84}$ ($32{,}644\text{ B}$), and $\mathrm{bsize} = \mathtt{0x2100}$ ($8{,}448\text{ B}$). Evaluating Theorem~\ref{thm:t6} gives $\mathrm{align}_{4\mathrm{k}}(\mathtt{0x1000} + \mathtt{0x11c78}) + \mathrm{align}_{4\mathrm{k}}(\mathtt{0x1000}) = \mathtt{0x13000} + \mathtt{0x1000} = \mathtt{0x14000} = \mathrm{data\_start}$, an exact $0$-byte residual separating read-execute \texttt{.text} (pages $1$--$18$), stack guard (page $19$), and read-write \texttt{.data}/\texttt{.bss} (pages $20$--$30$), as drawn in Fig.~\ref{fig:coff_sym}a.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_coff_fastload_and_sym_census.pdf}
+\caption{Empirical verification on authentic 1987--1988 FlexOS 386 artifacts. (a)~Exact 4 KiB page-separation layout of \texttt{csid.386} (\texttt{EXTHDR 0x01C0}, $0$-byte Fast-Load residual). (b)~Disjoint architectural subsystem census comparing \texttt{FLEX386.SYM} between 1987/07 ($2{,}372$ symbols) and 1988/04 ($2{,}554$ symbols).}
+\label{fig:coff_sym}
+\end{figure}
+
+\subsection{\texttt{FLEX386.SYM} kernel symbol evolution and C99 lockstep parity}
+
+To ground the modeled subsystems in the authentic 386 kernel symbol table, we partitioned all symbols in \texttt{FLEX386.SYM} from release 1987/07 ($2{,}372$ entries: $1{,}179$ labels, $1{,}193$ variables) and release 1988/04 ($2{,}554$ entries: $1{,}311$ labels, $1{,}243$ variables) into eight mutually exclusive architectural buckets (Table~\ref{tab:sym_census} and Fig.~\ref{fig:coff_sym}b). Key modeled kernel symbols appear explicitly in the 1988/04 symbol table, including \texttt{CURASR} (\texttt{0x2278}), \texttt{SYSPD} (\texttt{0x0200}), \texttt{SYSPT} (\texttt{0x1200}), \texttt{LOADCR3} (\texttt{0x04FD}), \texttt{VIR2PHY} (\texttt{0x05C3}), \texttt{LOG2PHY} (\texttt{0x05F5}), \texttt{SETPE} (\texttt{0x063B}), \texttt{GETPE} (\texttt{0x0611}), \texttt{GOTOV86} (\texttt{0x0BB7}), \texttt{EXGATE} (\texttt{0x0CD3}), \texttt{V86\_PFHAND} (\texttt{0xA5F6}), \texttt{MRANGE\_V86} (\texttt{0x77A6}), \texttt{SASID\_DR0} (\texttt{0x0132}), \texttt{SASID\_DR7} (\texttt{0x0146}), \texttt{FLEX\_TRACE} (\texttt{0x014A}), \texttt{AWINFORK} (\texttt{0x06F8}), \texttt{BLD\_WIND} (\texttt{0xAB63}), and \texttt{GVFRAME} (\texttt{0x6DE4}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Disjoint architectural subsystem census of \texttt{FLEX386.SYM} across 1987/07 and 1988/04 releases.}
+\label{tab:sym_census}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r r r l}
+\toprule
+Disjoint kernel subsystem & 1987/07 & 1988/04 & Delta & Verified representative symbols (1988/04) \\
+\midrule
+ISR / ASR / Events & $230$ & $245$ & $+15$ & \texttt{CURASR}, \texttt{SYSPD}, \texttt{DSPTCH}, \texttt{\_SCHED} \\
+File / Disk / Driver & $138$ & $148$ & $+10$ & \texttt{F\_READ}, \texttt{E\_READONLY}, \texttt{U\_IO\_MAP\_BASE} \\
+Paging \& Memory & $124$ & $134$ & $+10$ & \texttt{SYSPT}, \texttt{LOADCR3}, \texttt{VIR2PHY}, \texttt{SETPE}, \texttt{MRANGE\_V86} \\
+Window / Console & $73$ & $73$ & $0$ & \texttt{AWINFORK}, \texttt{BLD\_WIND}, \texttt{GVFRAME}, \texttt{F\_KEYPUT} \\
+V86 / DAE \& Gates & $63$ & $68$ & $+5$ & \texttt{GOTOV86}, \texttt{EXGATE}, \texttt{V86\_PFHAND}, \texttt{PGDT} \\
+Debug / SASID & $43$ & $43$ & $0$ & \texttt{SASID\_DR0}, \texttt{SASID\_DR6}, \texttt{SASID\_DR7}, \texttt{FLEX\_TRACE} \\
+Pipe / Shmem / Net & $12$ & $12$ & $0$ & \texttt{ED\_PIPE}, \texttt{EM\_PIPE}, \texttt{EM\_NET}, \texttt{T\_PIPE} \\
+Core Kernel / Other & $1{,}689$ & $1{,}831$ & $+142$ & \texttt{IEXIT}, \texttt{COMFRM}, \texttt{DOINT}, \texttt{PATHT} \\
+\midrule
+Total symbols & $2{,}372$ & $2{,}554$ & $+182$ & $1{,}311$ labels + $1{,}243$ variables ($2{,}534$ unique names) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+On the clean-room execution side, compiling our zero-heap C99 asynchronous engine (\texttt{dri\_\allowbreak flexos\_\allowbreak async.c}, fixed struct footprint $27{,}824\text{ B}$, zero \texttt{malloc}/\texttt{free} calls) and executing $1{,}000$ randomized operations (\texttt{seed = 20261227}) in lockstep against the Python reference specification recorded $0$ state divergences, $64$ prioritized ASR executions, $26$ blocked \texttt{W\textasciicircum X} segment violations, and $42$ blocked \texttt{mrange()} privilege or bounds faults\cite{kloster2026zoe}. Listing~\ref{lst:proof_cli} prints the deterministic verification log of \texttt{verify\_\allowbreak proof\_\allowbreak packet.py} and the repository SHA-384 manifest check.
+
+\begin{lstlisting}[float=!htbp,caption={Deterministic execution output of the SymPy proof packet and SHA-384 manifest check.},label={lst:proof_cli}]
+$> python3 verify_proof_packet.py
+[PROOF PACKET VERIFIED] 8/8 theorems + 4/4 counterexamples = 0 residual
+  - SymPy version : 1.14.0
+  - T1..T4        : ASR drain, 31-bit EVB, RWEDMask 0x088F, W^X/mrange
+  - T5..T8        : sm: mid==0, COFF 0x01C0 (0 B res), V86, Phi_4/D_K
+  - E1..E4        : Cyclic ASR, inverted nibble, NOIP flood, IOPL=3
+  - Receipt       : evidence/proof_packet_receipt.json (SHA-384 OK)
+$> sha384sum -c SHA384SUMS.txt
+paper.pdf: OK | paper/paper.tex: OK | verify_proof_packet.py: OK
+\end{lstlisting}
+
+\section{Limitations and scope}
+
+Four concrete technical boundaries define what our formal framework does and does not prove. First, Theorem~\ref{thm:t1} guarantees bounded drain latency strictly under Assumption~\textbf{A1} (acyclic \texttt{NEXTASR} continuation graphs); deciding whether an arbitrary unannotated x86 machine-code callback terminates or contains a dynamic indirect cycle is undecidable in general and requires static call-graph annotation or runtime depth caps. Second, Theorem~\ref{thm:t6} and Theorem~\ref{thm:t7} verify static COFF Fast-Load header spacing and architectural V86 trapping laws, whereas self-modifying real-mode DOS binaries executing inside the $[0, \mathtt{0x10FFEF}]$ window remain unconstrained within their own private 1 MiB + HMA sandbox. Third, the three authentic \texttt{DRI 5.0} debug floppy images (\texttt{SBK5.IMD}, \texttt{386DBG.IMD}, \texttt{386SBK5.IMD}) end with \texttt{0x0000} instead of \texttt{0x55AA} in bytes $510$--$511$, meaning modern SeaBIOS virtual machines refuse to boot them unless \texttt{0x55AA} is applied strictly inside an ephemeral volatile memory/temporary copy while keeping archival media unmodified. Fourth, every theorem and C99 lockstep harness models clean-room behavioral specifications rather than a full instruction-level refinement proof over historical Digital Research assembly sources, and zero proprietary code, binaries, or manual text are redistributed.
+
+\vspace{10pt}
+\noindent{\sffamily\bfseries\footnotesize Author contributions}\hspace{0.7em}{\footnotesize N.M.K.\ conducted the read-only primary archive forensic audit, formulated the Halbwachs synchronous observer model, assumptions, theorems, and counterexamples, authored the \texttt{SymPy} symbolic proof packet and monochrome vector figure generator, and wrote the manuscript.}
+
+\vspace{5pt}
+\noindent{\sffamily\bfseries\footnotesize Funding}\hspace{0.7em}{\footnotesize This research received no external funding.}
+
+\vspace{5pt}
+\noindent{\sffamily\bfseries\footnotesize Data availability}\hspace{0.7em}{\footnotesize All derived header parameters, disjoint \texttt{FLEX386.SYM} subsystem counts, C99 lockstep counts, and the SHA-384 verified symbolic proof receipt (\texttt{evidence/\allowbreak proof\_\allowbreak packet\_\allowbreak receipt.json}) are included in this repository. Historical Digital Research archival binaries and manuals remain third-party copyrighted materials and are not redistributed.}
+
+\vspace{5pt}
+\noindent{\sffamily\bfseries\footnotesize Code availability}\hspace{0.7em}{\footnotesize The complete LaTeX manuscript source, monochrome vector figure generator (\texttt{scripts/\allowbreak generate\_\allowbreak figures.py}), and standalone \texttt{SymPy} proof packet (\texttt{verify\_\allowbreak proof\_\allowbreak packet.py}) are publicly available under the Apache-2.0 License at \url{https://github.com/Nicholas-Michael-Kloster/flexos-formal-verification}.}
+
+\section{Declarations}
+
+\noindent{\sffamily\bfseries\footnotesize Competing interests}\hspace{0.7em}{\footnotesize The author declares no competing interests.}
+
+\vspace{5pt}
+\noindent{\sffamily\bfseries\footnotesize Ethical and non-clinical scope}\hspace{0.7em}{\footnotesize All formal models, synchronous observers, and proof verifiers in this work are non-clinical computational systems research tools enforcing seven constitutional invariants: \texttt{advisory\_only=True}, \texttt{clinical\_action\_authorized=False}, \texttt{cure\_claim=False}, \texttt{wet\_lab\_validation\_required=True}, \texttt{sentience\_claimed=False}, \texttt{zoe\_clone\_claimed=False}, and \texttt{l5\_agi\_qualified=False}. No clinical diagnosis, treatment recommendation, or autonomous safety-critical actuation is authorized or claimed.}
+
+\vspace{5pt}
+\noindent{\sffamily\bfseries\footnotesize Open Access}\hspace{0.7em}{\footnotesize This manuscript, figure generator, and symbolic proof packet are released under the Apache License, Version 2.0, permitting open reuse, reproduction, and modification with attribution.}
+
+\makeatletter
+\renewcommand{\@biblabel}[1]{#1.}
+\makeatother
+
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{2.2pt}
+
+\bibitem{dri1987sysguide}
+Digital Research Inc. \emph{FlexOS System Guide} (Part No.\ 1073-2013-001, Monterey, CA, 1987).
+
+\bibitem{dri1987progguide}
+Digital Research Inc. \emph{FlexOS Programmer's Guide} (Part No.\ 1073-2023, Monterey, CA, 1987).
+
+\bibitem{dri1987flex386rn2}
+Digital Research Inc. \emph{FlexOS 386 Version 1.4 Beta Release Note 2} (Part No.\ 1079-1001-002, Monterey, CA, 1987).
+
+\bibitem{dri1987flexnet}
+Digital Research Inc. \emph{FlexNet Network Operating System Version 1.3 User's and OEM/Programmer Guide} (Part No.\ 1082-2003, Monterey, CA, 1987).
+
+\bibitem{dri1987coff}
+Digital Research Inc. \emph{COFF Programming Utilities Guide for FlexOS 386} (Beta Draft, Monterey, CA, 1987).
+
+\bibitem{intel1986manual}
+Intel Corporation. \emph{80386 Programmer's Reference Manual} (Order No.\ 230985-001, Santa Clara, CA, 1986).
+
+\bibitem{halbwachs1993synchronous}
+Halbwachs, N. \emph{Synchronous Programming of Reactive Systems} (Kluwer Academic Publishers, 1993).
+
+\bibitem{halbwachs1992modular}
+Halbwachs, N., Lagnier, F. \& Ratel, C. An experience in proving regular networks of processes by modular model checking. \emph{Acta Inform.} \textbf{29}(6/7), 523--543 (1992).
+
+\bibitem{berry1992esterel}
+Berry, G. \& Gonthier, G. The Esterel synchronous programming language: design, semantics, implementation. \emph{Sci.\ Comput.\ Program.} \textbf{19}(2), 87--152 (1992).
+
+\bibitem{klein2009sel4}
+Klein, G. \emph{et al.} seL4: Formal verification of an OS kernel. In \emph{Proc.\ 22nd ACM Symposium on Operating Systems Principles (SOSP)}, 207--220 (2009).
+
+\bibitem{gu2016certikos}
+Gu, R. \emph{et al.} CertiKOS: An extensible architecture for building certified concurrent OS kernels. In \emph{Proc.\ 12th USENIX Symposium on Operating Systems Design and Implementation (OSDI)}, 653--669 (2016).
+
+\bibitem{meurer2017sympy}
+Meurer, A. \emph{et al.} SymPy: symbolic computing in Python. \emph{PeerJ Comput.\ Sci.} \textbf{3}, e103 (2017).
+
+\bibitem{kernighan1988c}
+Kernighan, B.~W. \& Ritchie, D.~M. \emph{The C Programming Language}, 2nd edn (Prentice Hall, 1988).
+
+\bibitem{dowd2006art}
+Dowd, M., McDonald, J. \& Schuh, J. \emph{The Art of Software Security Assessment: Identifying and Preventing Software Vulnerabilities} (Addison-Wesley, 2006).
+
+\bibitem{kohnfelder2021designing}
+Kohnfelder, L. \emph{Designing Secure Software: A Guide for Developers} (No Starch Press, 2021).
+
+\bibitem{kloster2026conformal}
+Kloster, N.~M. Conformal risk control for black-box LLM routing over static program-analysis graphs. Preprint (2026). \url{https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing}
+
+\bibitem{kloster2026omr}
+Kloster, N.~M. \emph{Operational Metacognition Research: Pre-Registered Evaluation Suite, Synchronous Observer Proofs, and SymPy Packets}. GitHub repository (2026). \url{https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research}
+
+\bibitem{kloster2026ablation}
+Kloster, N.~M. \emph{ABLATION: Static Binary Reverse-Engineering Platform}. GitHub repository (2026). \url{https://github.com/Nicholas-Michael-Kloster/ablation}
+
+\bibitem{kloster2026zoe}
+Kloster, N.~M. \emph{Zoe: Clean-Room Zero-Heap C99 Kernel Primitives and Local Evaluation Runtime}. GitHub repository (2026). \url{https://github.com/Nicholas-Michael-Kloster/Zoe}
+
+\end{thebibliography}
+
+\vspace{14pt}
+\noindent{\color{listingborder}\rule{\textwidth}{0.5pt}}\\[8pt]
+\noindent{\sffamily\bfseries\large Author Information}\\[6pt]
+\noindent{\sffamily\bfseries\normalsize Nicholas Michael Kloster}\\[4pt]
+\noindent{\footnotesize Independent Researcher}\\
+\noindent{\footnotesize Source code and proof packet: \url{https://github.com/Nicholas-Michael-Kloster/flexos-formal-verification}}
+
+\end{document}

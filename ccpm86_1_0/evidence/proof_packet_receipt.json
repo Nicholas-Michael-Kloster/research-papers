@@ -1,0 +1,111 @@
+{
+  "contract": "ablation-ccpm86-formal-proofs/v1.0",
+  "verified_utc": "2026-12-27T20:52:09Z",
+  "total_theorems": 8,
+  "passed_theorems": 8,
+  "all_passed": true,
+  "all_zero_sympy_residual": true,
+  "theorems": [
+    {
+      "id": "T1",
+      "name": "SUP 256-slot INT E0h dispatch totality and module-mask fail-closed safety",
+      "proved": true,
+      "z3_bounds_unsat": true,
+      "z3_net_mask_unsat": true,
+      "sympy_residual": 0,
+      "all_256_total": true,
+      "net_masked_closed": true
+    },
+    {
+      "id": "T2",
+      "name": "Strict MX* lock hierarchy deadlock freedom (v1 counterexample -> v2 UNSAT)",
+      "proved": true,
+      "v1_z3_deadlock_witness": {
+        "p1_holds": 1,
+        "p1_waits": 2
+      },
+      "v1_runtime_deadlock_detected": true,
+      "v2_z3_cycles_2_to_4_unsat": true,
+      "v2_runtime_inversion_rejected": true,
+      "sympy_residual": 0
+    },
+    {
+      "id": "T3",
+      "name": "ABORT RSP bounded mutex release and waiter handoff (never_orphan_mutex)",
+      "proved": true,
+      "released_count": 4,
+      "waiter_promoted_to_mxdisk": true,
+      "never_orphan_mutex_ok": true,
+      "sympy_residual": 0
+    },
+    {
+      "id": "T4",
+      "name": "MEM disjoint paragraph allocation and exact paragraph conservation",
+      "proved": true,
+      "z3_overlap_unsat": true,
+      "sympy_residual": 0,
+      "alloc_paragraphs": 384,
+      "free_paragraphs": 10046,
+      "coalesced_free_blocks": 2
+    },
+    {
+      "id": "T5",
+      "name": "CIO virtual console BUFFERED ring bound and DYNAMIC foreground liveness",
+      "proved": true,
+      "z3_ring_overflow_unsat": true,
+      "buffered_dropped_lines": 24,
+      "dynamic_suspended_and_resumed": true,
+      "sympy_residual": 0
+    },
+    {
+      "id": "T6",
+      "name": "RTM System Flag single-waiter exclusion and overrun detection",
+      "proved": true,
+      "z3_dual_waiter_unsat": true,
+      "dual_waiter_rejected": true,
+      "overrun_rejected": true,
+      "sympy_residual": 0
+    },
+    {
+      "id": "T7",
+      "name": "Track-0 128 KiB boot floor vs CCPM.SYS 0x1742 footprint and ASM86 TPA impossibility",
+      "proved": true,
+      "sympy_residual": 0,
+      "ccpm_end_seg": "0x1742",
+      "ccpm_fixed_bytes": 95264,
+      "tpa_at_128kb_bytes": 35808,
+      "tpa_at_256kb_bytes": 166880,
+      "asm86_min_ram_bytes": 36784,
+      "z3_asm86_cannot_fit_128kb_unsat": true
+    },
+    {
+      "id": "T8",
+      "name": "Deterministic 1,000-op Halbwachs kernel lockstep equivalence",
+      "proved": true,
+      "ops": 1000,
+      "seed": 20261227,
+      "divergences": 0,
+      "order_rejections_caught": 23,
+      "aborts_executed": 5,
+      "observers": {
+        "never_deadlock": true,
+        "never_orphan_mutex": true,
+        "never_mem_overlap": true,
+        "never_vc_overflow": true
+      },
+      "lockstep_receipt_sha384": "99f33bab3dead85fd7a26ef6e9d50c74bfed30d822a31288049d37cc73e1496b29ef799f4cef4b6f6ec74c6dfc531f03",
+      "sympy_residual": 0
+    }
+  ],
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "tokens_used": 0
+  },
+  "receipt_sha384": "df92bcc33c6510818dbd15e26a5eebce0a81e324f8d2d2b31c8e71f8cccdef604880fed36b2b7fe4994c4026aaf0611d"
+}

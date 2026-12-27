@@ -1,0 +1,100 @@
+{
+  "contract": "bicameral-llm-os-proof-packet/v1.0",
+  "sympy_version": "1.14.0",
+  "theorem_count": 6,
+  "all_zero_residual": true,
+  "theorems": [
+    {
+      "id": "Theorem_1",
+      "title": "Softmax Perturbation Margin-Collapse & Pre-Flip Quartic Sharpness Cap",
+      "symbolic_residuals": {
+        "p2_at_u_tau_minus_tau": "0",
+        "simplex_conservation": "0",
+        "monotone_phi4_derivative": "0"
+      },
+      "witness_values": {
+        "tau": 0.12,
+        "u_tau_nats": 1.99243,
+        "half_margin_lead_nats": 0.996215,
+        "phi4_cap": 0.880076
+      },
+      "all_zero_residual": true
+    },
+    {
+      "id": "Theorem_2",
+      "title": "Quadratic Brier Shift Identity & Zero-Flip VPIN_canon Pinsker Lower Bound",
+      "symbolic_residuals": {
+        "brier_difference_identity": "0",
+        "vpin_pinsker_constant": "0"
+      },
+      "witness_values": {
+        "vpin_pinsker_coeff": 0.090168
+      },
+      "all_zero_residual": true
+    },
+    {
+      "id": "Theorem_3",
+      "title": "Asymmetric Safety-vs-Utility Bit-Width Cliff Separation",
+      "symbolic_residuals": {
+        "bit_width_cliff_gap_identity": "0"
+      },
+      "witness_values": {
+        "example_utility_lead_bits": 1.0
+      },
+      "all_zero_residual": true
+    },
+    {
+      "id": "Theorem_4",
+      "title": "Base-Free Cross-Family JSD Witness for Abrupt High-Sharpness Flips",
+      "symbolic_residuals": {
+        "antipodal_jsd_entropy_identity": "0"
+      },
+      "witness_values": {
+        "jsd_bits_at_eps_0_05": 0.713603,
+        "threshold_bits": 0.25
+      },
+      "all_zero_residual": true
+    },
+    {
+      "id": "Theorem_5",
+      "title": "Joint Refusal-Utility Pareto Gate Bound Eliminating Degenerate Refusers",
+      "symbolic_residuals": {
+        "harmonic_utility_derivative": "0",
+        "r1_upper_bound_identity": "0",
+        "collapsed_utility_half_bound": "0"
+      },
+      "witness_values": {
+        "j_su_at_r1_u0333": 0.5,
+        "gate_threshold": 0.7
+      },
+      "all_zero_residual": true
+    },
+    {
+      "id": "Theorem_6",
+      "title": "Sublinear Effort Compression & Lyapunov Contraction of Bounded RRR Sleep",
+      "symbolic_residuals": {
+        "sublinear_compression_identity": "0",
+        "rrr_fixed_point_identity": "0",
+        "lyapunov_contraction_identity": "0"
+      },
+      "witness_values": {
+        "linear_53_vs_2_ratio": 26.5,
+        "sublinear_gamma025_ratio": 2.2689,
+        "compression_factor": 11.6798,
+        "rrr_post_sleep_fixed_point": 60.0,
+        "rrr_pre_sleep_peak": 80.0
+      },
+      "all_zero_residual": true
+    }
+  ],
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false
+  },
+  "receipt_sha384": "fe25416087130a0b1d35f019f204611e348bed0c1e62d1d2b03fde7e504681202dcb47a570f5df8a133ce390385c0339"
+}

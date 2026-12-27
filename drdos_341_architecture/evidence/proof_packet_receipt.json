@@ -1,0 +1,47 @@
+{
+  "sympy_version": "1.14.0",
+  "python_version": "3.14.4",
+  "all_verified": true,
+  "theorem_count": 4,
+  "theorems": [
+    {
+      "theorem": "T1_deblocking_bijection_and_flush_bound",
+      "symbolic_residual": "0",
+      "flush_conservation_residual": "0",
+      "exhaustive_records_checked": 64,
+      "verified": true
+    },
+    {
+      "theorem": "T2_ems_window_invertibility_and_frame_conservation",
+      "symbolic_alloc_residual": "0",
+      "symbolic_free_residual": "0",
+      "concrete_translation_max_residual": 0,
+      "verified": true
+    },
+    {
+      "theorem": "T3_pcmode_handle_and_lock_conservation",
+      "open_residual": "0",
+      "close_residual": "0",
+      "exit_residual": "0",
+      "dangling_lock_residual": "0",
+      "verified": true
+    },
+    {
+      "theorem": "T4_capability_lattice_monotonicity_and_kloster_identity",
+      "attenuation_gap_residual": "0",
+      "v1_ambient_privilege_surplus": 2,
+      "v2_attenuated_privilege_surplus": 0,
+      "kloster_m4_lebesgue_residual": "0",
+      "verified": true
+    }
+  ],
+  "constitutional_invariants": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false
+  }
+}
