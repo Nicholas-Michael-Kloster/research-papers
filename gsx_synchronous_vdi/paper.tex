@@ -1,0 +1,296 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[margin=0.9in,headheight=14pt]{geometry}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{parskip}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\emergencystretch=3em
+\widowpenalty=10000
+\clubpenalty=10000
+\renewcommand{\arraystretch}{1.14}
+\graphicspath{{figures/}}
+
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+  \fancyfoot[C]{\small\thepage}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily Synchronous Verification of Layered 15-Bit Virtual Device Graphics Kernels}
+\fancyhead[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{counterexample}{Counterexample}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+{\raggedright\noindent\LARGE\sffamily\bfseries Synchronous verification of layered 15-bit virtual device graphics kernels\par}
+
+\vspace{0.55em}
+\noindent{\large\sffamily Nicholas Michael Kloster}
+
+\vspace{0.25em}
+\noindent{\small\sffamily Received: 27 December 2026 \quad Published: 27 December 2026}
+
+\vspace{1.0em}
+\noindent{\sffamily\bfseries Abstract}
+
+\noindent
+Device-independent graphics kernels multiplex untrusted application calls, dynamic driver loaders, and fixed-point coordinate transforms across heterogeneous hardware outputs. Early virtual device interfaces pioneered by Digital Research and Graphic Software Systems in GSX-80 and GSX-86 solved portability through 15-bit integer normalized coordinates and software interrupt traps, yet left state-ordering violations, unbound layer calls, and 16-bit multiply-divide overflows to runtime crashes. We formalize this layered graphics kernel as a loop-free synchronous reactive verification wrapper composed of explicit unit delays and six past-time safety observers. Every drawing call, multiply-divide scaling step, configuration parse, and line clip is checked before driver actuation and sealed into a hash-chained audit ledger. Reconstructing a historical 1983 source-control archive containing 682 revision histories and 1,616 deltas yields an empirical ten-subsystem taxonomy covering 45 hardware driver families and identifies three archival checksum anomalies. A clean-room Python and C99 implementation achieves bit-exact parity across 750 randomized arithmetic and clipping vectors, passes eight end-to-end verification checks including closed-loop Tektronix 4014 emulation, and satisfies four zero-residual symbolic proofs with explicit overflow counterexamples.
+
+\vspace{0.5em}
+\noindent{\small\sffamily\textbf{Keywords:} synchronous verification $\cdot$ virtual device interface $\cdot$ GKS Level 0a $\cdot$ fixed-point arithmetic $\cdot$ Cohen-Sutherland clipping $\cdot$ clean-room software archaeology}
+
+\section{Introduction}
+A virtual device graphics kernel fails safely only when every driver call obeys the kernel operating state, every coordinate fits its fixed-point bit width, and every dynamic driver dispatch targets a bound layer. In 1982 and 1983, Digital Research, Inc.\ and Graphic Software Systems, Inc.\ introduced GSX-80 for CP/M-80 and GSX-86 for CP/M-86, establishing the 15-bit Normalized Device Coordinate (NDC) contract and software-interrupt trap architecture later inherited by GEM VDI~\cite{dri1982gsx80,dri1983gsxpg,balma1986gem}. Across both systems, a central graphics device operating system (GDOS) intercepted system calls on BDOS function 115, swapped drivers dynamically from an assignment table, and exposed a 33-opcode Graphical Kernel System (GKS) Level~0a interface~\cite{iso1985gks}.
+
+That architecture remains directly instructive for modern verified agent interfaces because it keeps the rendering kernel compact, integer-bounded, and inspectable. However, inspecting the original 1983 architecture reveals three concrete failure modes when the kernel runs without a synchronous safety wrapper:
+\begin{enumerate}
+  \item Issuing a drawing opcode (opcodes 6--11) before activating a workstation violates GKS Level~0a state ordering.
+  \item Invoking GSX-86 PassThrough (function 5) on an unbound layer terminates the caller via a CP/M system reset (\texttt{BDOS 0}).
+  \item Scaling coordinates with 16-bit unsigned multiply-divide (\texttt{MulDiv}) traps with an 8086 divide-error exception whenever the 16-bit quotient exceeds 65,535.
+\end{enumerate}
+
+We resolve these failure modes by embedding the GDOS and GKS kernel inside a bounded-time, loop-free synchronous verification wrapper $P' = P \to B$ modeled on Halbwachs~\cite{halbwachs1993synchronous}. Section~2 formalizes the layered trap model, gives an unguarded version $v_1$ together with its concrete failure trace, and derives the verified wrapper $v_2$. Section~3 proves exact bounds for 16-bit \texttt{MulDiv} scaling, NDC-to-device round-trip quantization, and integer Cohen-Sutherland clipping~\cite{foley1990cg}. Section~4 proves modular substitution for the closed-loop Tektronix 4014 and Access-10 terminal pipeline. Section~5 reports the empirical archaeological audit of 682 UNIX SCCS revision histories~\cite{rokind1975sccs} and clean-room Python/C99 verification results, followed by explicit scope limits.
+
+\section{Formal model: from unguarded GDOS to synchronous wrapper}
+
+Let $S_{\mathrm{GKS}} = \{\mathrm{GKCL}, \mathrm{GKOP}, \mathrm{WSOP}, \mathrm{WSAC}, \mathrm{SGOP}\}$ denote the five GKS Level~0a operating states, coded numerically as $0, 1, 2, 3, 4$. Let $\mathcal{O} = \{1, \dots, 33\}$ denote the 33 canonical GSX opcodes, with drawing primitives $\mathcal{O}_{\mathrm{draw}} = \{6, 7, 8, 9, 10, 11\}$ (polyline, polymarker, graphic text, fill area, cell array, generalized drawing primitive). Let $\mathcal{N} = \{0, 1, \dots, 32767\}$ denote the 15-bit integer NDC domain. Let $L = \{0, \dots, L_{\max}\}$ denote the GSX-86 layer indices encoded in register nibble $\mathrm{CH}[7..4]$, and let $F = \{0, \dots, 7\}$ denote the GDOS control functions encoded in $\mathrm{CH}[3..0]$.
+
+\subsection{Version v1 and its concrete failure trace}
+In the unguarded $v_1$ model, the trap dispatcher routes any \texttt{INT 0xE0} call with $\mathrm{CL} = 115$ directly to layer $l = \mathrm{CH}[7..4]$ and forwards opcodes to the bound driver without a synchronous guard. Consider the two-tick trace:
+\begin{align*}
+  t = 1: &\quad (\mathrm{state}_0 = \mathrm{GKCL},\; \mathrm{op} = 6,\; \mathrm{pts} = (100, 100, 200, 200)) \;\longrightarrow\; \text{driver draw outside WSAC}, \\
+  t = 2: &\quad (\mathrm{layer}_4 = \mathrm{UNBOUND},\; \mathrm{func} = 5) \;\longrightarrow\; \texttt{BDOS 0}\;\text{(caller crash)}.
+\end{align*}
+A third single-tick failure occurs when an assignment entry supplies a wildcard or parent-directory path token (\texttt{01 *.CMD} or \texttt{01 ../EVIL.CMD}) without strict grammar validation before file-control-block construction.
+
+\subsection{Version v2: Halbwachs verification wrapper}
+We wrap the combined GDOS and GKS process $P$ with a synchronous observer $B$ using an explicit unit delay $\mathrm{pre}(s)$ on the state feedback edge (Figure~\ref{fig:wrapper}). Every past-time safety invariant $I_k$ is tracked by a monotone observer $\mathrm{ok}_{k,t} = \mathrm{ok}_{k,t-1} \land \neg \mathrm{bad}_{k,t}$ initialized at $\mathrm{ok}_{k,0} = \mathrm{true}$:
+\begin{itemize}
+  \item[$I_1$] \textbf{State-gated drawing:} $\mathrm{op}_t \in \mathcal{O}_{\mathrm{draw}} \implies \mathrm{state}_t \in \{\mathrm{WSAC}, \mathrm{SGOP}\}$.
+  \item[$I_2$] \textbf{15-bit NDC closure:} every vertex coordinate $v$ in $\mathrm{ptsin}_t$ satisfies $v \in \mathbb{Z} \cap [0, 32767]$.
+  \item[$I_3$] \textbf{16-bit \texttt{MulDiv} safety:} every call $(a, b, d)$ satisfies $d > 0$ and $\lfloor ab / 2^{16} \rfloor < d$.
+  \item[$I_4$] \textbf{Bound layer PassThrough:} $(\mathrm{func}_t = 5 \land l_t \neq 1) \implies \mathrm{bound}(l_t) \neq \mathrm{UNBOUND}$.
+  \item[$I_5$] \textbf{Strict \texttt{ASSIGN.SYS} grammar:} filespec tokens reject \texttt{*}, \texttt{?}, \texttt{/}, \texttt{\textbackslash}, and \texttt{..} before lookup.
+  \item[$I_6$] \textbf{Covariant clipping bounds:} every non-empty segment emitted by Cohen-Sutherland lies inside $[x_{\min}, x_{\max}] \times [y_{\min}, y_{\max}]$.
+\end{itemize}
+Whenever any guard predicate fails at tick $t$, $P'$ preempts actuation before the call reaches the hardware driver, preserves $\mathrm{ok}_{k,t} = \mathrm{true}$ on executed outputs, and appends a SHA-384 digest chained to $\mathrm{pre}(\mathrm{head}_{t-1})$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.88\linewidth]{fig1_verification_wrapper.pdf}
+  \caption{Synchronous verification wrapper $P' = P \to B$ around GDOS and GKS Level~0a. Violations of $I_1$--$I_6$ are preempted before driver actuation, keeping the kernel loop-free and bounded in time.}
+  \label{fig:wrapper}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.94\linewidth]{fig2_gks_automaton.pdf}
+  \caption{Reduced GKS Level~0a operating-state automaton enforced by $I_1$. Drawing primitives (opcodes 6--11) execute only on the self-loops at $\mathrm{WSAC}$ and $\mathrm{SGOP}$.}
+  \label{fig:automaton}
+\end{figure}
+
+\begin{theorem}[Inductive safety of $I_1$ on GKS Level~0a]
+Starting from $\mathrm{GKCL}$, all five states in $S_{\mathrm{GKS}}$ are reachable under the transitions in Figure~\ref{fig:automaton}, and no executed drawing opcode in $\mathcal{O}_{\mathrm{draw}}$ violates $I_1$ across any finite trace of $P'$.
+\end{theorem}
+\begin{proof}
+Reachability follows directly from the chain $\mathrm{GKCL} \to \mathrm{GKOP} \to \mathrm{WSOP} \to \mathrm{WSAC} \to \mathrm{SGOP}$ via \texttt{g\_opks}, \texttt{g\_opwk}, \texttt{g\_acwk}, and \texttt{g\_crsg}. For any tick $t$ and any pair $(s, \mathrm{op}) \in S_{\mathrm{GKS}} \times \mathcal{O}_{\mathrm{draw}}$ (30 pairs total), $P'$ admits execution if and only if $s \in \{\mathrm{WSAC}, \mathrm{SGOP}\}$. Thus the bad-execution signal $\mathrm{bad}_{1,t} = \mathrm{admit}_t \land (s_t \notin \{\mathrm{WSAC}, \mathrm{SGOP}\})$ is identically false. Symbolic and exhaustive verification in \texttt{verify\_gsx\_theorems.py} confirms 0 violations across all 30 state-opcode pairs.
+\end{proof}
+
+\section{Fixed-point coordinate geometry and clipping bounds}
+
+GSX-80 (Intel 8080) and GSX-86 (Intel 8086) share a single 15-bit integer NDC kernel (Figure~\ref{fig:bilateral}) that maps coordinates onto arbitrary hardware rasters using a 16-bit unsigned multiply-divide routine $\mathrm{MulDiv}(a, b, d) = \lfloor ab / d \rfloor$ with a 32-bit intermediate product. We state four explicit assumptions:
+\begin{description}
+  \item[A1] Input operands satisfy $a, b, d \in \mathbb{Z}$ with $0 \le a, b, d \le 65535$.
+  \item[A2] Hardware raster extents satisfy $1 \le M_x, M_y \le 32767$.
+  \item[A3] All clipping rectangle bounds satisfy $x_{\min} \le x_{\max}$ and $y_{\min} \le y_{\max}$ in signed 32-bit integers.
+  \item[A4] Arithmetic uses exact integer cross-multiplication without intermediate floating-point rounding.
+\end{description}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\linewidth]{fig3_bilateral_pipeline.pdf}
+  \caption{Bilateral trap lineage: GSX-80 BDOS function 115 (5-slot page-relocatable \texttt{.PRL} swapper) and GSX-86 \texttt{INT 0xE0} (layered \texttt{ASSIGN.SYS} loader) converge on the shared 15-bit NDC kernel and five clean-room GIOS backends.}
+  \label{fig:bilateral}
+\end{figure}
+
+\begin{theorem}[16-bit \texttt{MulDiv} exactness and overflow boundary]
+Under A1 with $d \ge 1$, let $ab = qd + r$ with $0 \le r \le d - 1$. Then:
+\begin{enumerate}
+  \item The truncation error satisfies $ab/d - \mathrm{MulDiv}(a, b, d) = r/d \in [0, 1 - 1/d]$.
+  \item The 16-bit quotient satisfies $q \le 65535$ if and only if $\lfloor ab / 65536 \rfloor < d$.
+  \item For NDC-to-device scaling ($a \in [0, 32767]$, $b = M \le 32767$, $d = 32767$), overflow is impossible, with safety margin $65536 \cdot 32767 - 32767^2 = 1{,}073{,}741{,}823 > 0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part~1 follows from $(ab - r)/d = q$. For Part~2, $q \le 65535 \iff ab \le 65535 d + (d - 1) = 65536 d - 1 \iff \lfloor ab / 65536 \rfloor < d$. Part~3 substitutes $a, b \le 32767$ and $d = 32767$. SymPy verifies zero symbolic residual on all three identities.
+\end{proof}
+
+\begin{counterexample}[Mis-scaled divisor overflow]
+Choosing $a = 32767$, $b = 1024$, and $d = 511$ satisfies A1 yet produces $\lfloor ab / 65536 \rfloor = 511 \ge d$ and exact quotient $q = 65{,}662 > 65535$, triggering an x86 divide-error trap (\texttt{\#DE}) on unguarded 8086 hardware. Invariant $I_3$ preempts this input deterministically prior to division.
+\end{counterexample}
+
+\begin{proposition}[NDC-to-DC-to-NDC round-trip quantization bound]
+Under A2, mapping $x \in \mathcal{N}$ via $d_x = \lfloor x M / 32767 \rfloor$ and back via $x' = \lfloor 32767 d_x / M \rfloor$ satisfies $0 \le x - x' \le \lceil 32767 / M \rceil + 1$.
+\end{proposition}
+\begin{proof}
+Since $x M / 32767 - 1 < d_x \le x M / 32767$, multiplying by $32767 / M$ and taking floors yields $x - 32767 / M - 1 < x' \le x$. Exhaustive evaluation over all 32,768 NDC values confirms maximum observed round-trip error of 103 ($M=319$, IBM CGA color), 52 ($M=639$, IBM CGA mono), 32 ($M=1023$, Tektronix 4014), and 4 ($M=10299$, HP 7470A), each strictly within the symbolic bound.
+\end{proof}
+
+\section{Modular proof of closed-loop Tektronix 4014 emulation}
+
+The historical GSX archive pairs hardware vector drivers (\texttt{dd4012}) with a Tektronix 4010/4014 terminal emulator (\texttt{access10}) operating over GSX-86 Layer-1 serial pass-through (\texttt{sgsxcomm}). Rather than verifying every serial byte interleaving inside the global product automaton, we apply Halbwachs modular \texttt{assert-C} substitution (Figure~\ref{fig:assertc}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.94\linewidth]{fig4_assert_c_substitution.pdf}
+  \caption{Modular \texttt{assert-C} substitution proof (Halbwachs Fig.~9.3). Replacing the serial channel and Access-10 decoder with the 10-bit bijection contract $C_{10\mathrm{b}}$ reduces end-to-end vector preservation to Theorem~2.}
+  \label{fig:assertc}
+\end{figure}
+
+\begin{theorem}[10-bit Tektronix 4014 wire bijection]
+Define $E : \{0, \dots, 1023\}^2 \to \{0, \dots, 127\}^4$ by $E(x, y) = (32 + y_h,\; 96 + y_l,\; 32 + x_h,\; 64 + x_l)$ where $x = 32 x_h + x_l$, $y = 32 y_h + y_l$, and $0 \le x_h, x_l, y_h, y_l \le 31$. Define $D(b_0, b_1, b_2, b_3) = (32(b_2 - 32) + (b_3 - 64),\; 32(b_0 - 32) + (b_1 - 96))$. Then $D(E(x, y)) = (x, y)$ identically on all $1{,}048{,}576$ coordinates.
+\end{theorem}
+\begin{proof}
+Tag bits in bits 6--5 are pairwise disjoint across $b_0$ (\texttt{0x20}), $b_1$ (\texttt{0x60}), $b_2$ (\texttt{0x20} following $b_1$), and $b_3$ (\texttt{0x40}). SymPy confirms $D(E(x, y)) - (x, y) = (0, 0)$ with zero residual, and exhaustive enumeration over $[0, 1023]^2$ confirms exact round-trip recovery in both Python and C99.
+\end{proof}
+
+\section{Empirical archaeology and clean-room verification}
+
+\subsection{Forensic reconstruction of the 1983 SCCS archive}
+We implemented a zero-dependency Python UNIX SCCS v4 weave reconstructor to audit \path{gsx80_86_src.zip} privately without modifying the source archive. Across 689 non-metadata entries, 682 are SCCS history files spanning 1,616 deltas (1,609 active \texttt{D} deltas and 7 removed \texttt{R} deltas) authored between 20~January 1983 and 31~March 1983 by seven engineers (\texttt{tes}: 737, \texttt{mjb}: 485, \texttt{bog}: 138, \texttt{mrk}: 138, \texttt{mmm}: 94, \texttt{lib}: 15, \texttt{rrs}: 2). Replaying all active deltas chronologically into a private local Git repository yields 1,608 commits with 689/689 byte-for-byte parity against direct latest-trunk checkout (125,518 total source lines across 10 subsystems; Table~\ref{tab:census}).
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Verified ten-subsystem census of the reconstructed 1983 GSX-80/86 SCCS archive.}
+  \label{tab:census}
+  \begin{tabularx}{\linewidth}{@{}lrrrrX@{}}
+    \toprule
+    Subsystem & Files & SCCS & Deltas & Latest Lines & Architectural Role \\
+    \midrule
+    \texttt{gsx}      &  13 &  13 &  20 &  4,761 & GSX-80 BDOS \#115 \& GSX-86 \texttt{INT 0xE0} GDOS \\
+    \texttt{kernel}   &  99 &  98 & 190 &  7,930 & GSS-Kernel GKS Level 0a state machine \\
+    \texttt{util}     &   6 &   6 &   6 &    384 & 16-bit integer \texttt{MulDiv} / \texttt{Mult} / \texttt{Divid} \\
+    \texttt{fonts}    &   7 &   7 &  20 &    495 & Hershey vector stroke-font engine \\
+    \texttt{dd}       & 218 & 216 & 288 & 72,713 & 45 hardware driver families + skeleton \\
+    \texttt{plot}     & 100 &  98 & 285 &  7,193 & GSS-Plot charting primitives \\
+    \texttt{graph}    & 140 & 138 & 695 & 11,293 & DR Graph interactive charting app \\
+    \texttt{access10} &  83 &  83 &  85 & 13,469 & Access-10 Tektronix 4010/4014 emulator \\
+    \texttt{io}       &  12 &  12 &  16 &  3,300 & CP/M-80 and CP/M-86 BDOS / SIO layers \\
+    \texttt{tools}    &  11 &  11 &  11 &  3,980 & \texttt{UNRUN} \texttt{.CMD} fixup \& OMF-86 tools \\
+    \midrule
+    Total             & 689 & 682 & 1,616 & 125,518 & Complete 1983 GSX-80/86 stack \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Classic 16-bit unsigned SCCS checksum verification passes on 679 of 682 SCCS files and isolates three archival anomalies:
+\begin{enumerate}
+  \item \path{dd/dd7470/s/sdd7470.o} (930~B) begins with octal \texttt{0407} (\texttt{0x07 0x01}), identifying a 1983 UNIX \texttt{a.out} object file committed into SCCS on 15~March 1983.
+  \item \path{access10/comm/s/shsibm.a86} (42,216~B) and \path{tools/s/stty.a86} (2,584~B), both updated four minutes apart on 30~March 1983 by \texttt{bog}, carry stale header checksums (expected 27,580 vs.\ 10,901 and 62,085 vs.\ 60,135).
+\end{enumerate}
+
+\subsection{Clean-room Python and C99 verification results}
+From the architectural specifications alone (zero DRI/GSS code copied), we implemented \path{guiai.gem.gsx80_86} in Python paired with a strict C99 core (\path{gsx_core.c}, compiled under \texttt{gcc -std=c99 -Wall -Wextra -Werror -O2} with zero warnings). Table~\ref{tab:verify} summarizes all measured verification gates.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Clean-room runtime, C99 parity, and symbolic proof verification outcomes.}
+  \label{tab:verify}
+  \begin{tabularx}{\linewidth}{@{}lXr@{}}
+    \toprule
+    Verification Gate & Scope / Denominator & Result \\
+    \midrule
+    C99 \texttt{MulDiv} + Clip parity & 750 randomized vectors (500 \texttt{MulDiv} + 250 clip) & 750/750 exact \\
+    Clean-room pytest suite & 36 tests covering all 10 subsystems and AES/VDI core & 36/36 pass (0.52\,s) \\
+    Offline GSX verifier & 8 checks + 6 SHA-384 artifacts (\texttt{.gsx}, \texttt{.svg}, \texttt{.hpgl}, \texttt{.pbm}) & 8/8 pass \\
+    Closed-loop Tek4014 $\to$ Access-10 & 408 wire bytes pumped over Layer-1 serial channel & 29 vectors, 6 alpha \\
+    SymPy proof packet & Theorems 1--3, Proposition 1, Counterexample 1 & 0 residual \\
+    Clean-room IP firewall & All package \texttt{.py}, \texttt{.c}, \texttt{.md} files & 0 violations \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Scope limits and honest boundaries}
+Three boundaries apply to this work. First, authentic bit-for-bit CP/M-80 \texttt{.PRL} and CP/M-86 \texttt{.CMD} compilation from 1983 Ratfor, FORTRAN-80, PL/I-86, and ASM86 sources requires legacy cross-compilers not installed on modern Linux hosts; our \texttt{cpm\_tools} module verifies \texttt{.PRL} page relocation, \texttt{.CMD} \texttt{PLoad} constraints, \texttt{UNRUN} Aux4 fixups, and Intel OMF-86 checksums statically without executing untrusted 8080/8086 binaries on the host CPU. Second, our clean-room Hershey engine implements the 388-byte descriptor and 128-byte sector codec with an original geometric ASCII stroke font rather than copyrighted commercial glyphs. Third, the Halbwachs wrapper enforces syntactic and arithmetic invariants $I_1$--$I_6$ but does not verify visual aesthetics or semantic correctness of user-supplied chart data.
+
+\section*{Data availability}
+{\raggedright
+All clean-room evidence artifacts (\path{gsx86_benchmark.gsx}, \path{gsx86_benchmark.svg}, \path{gsx86_benchmark.hpgl}, \path{gsx86_benchmark_mx80.pbm}, \path{cleanroom_graphz.tbl}, \path{access10_roundtrip.svg}, and \path{gsx80-86-suite-report.json}) are generated deterministically by \path{scripts/verify_gsx80_86_suite.py}. Proprietary 1982--1983 Digital Research and Graphic Software Systems archive files are excluded from public distribution.
+\par}
+
+\section*{Code availability}
+{\raggedright
+The clean-room Python and C99 runtime (\path{guiai.gem.gsx80_86}), test suite (\path{test_gsx80_86_cleanroom.py}), offline verifier (\path{verify_gsx80_86_suite.py}), SymPy proof packet (\path{proofs/verify_gsx_theorems.py}), and figure generator (\path{scripts/generate_figures.py}) are publicly available under the \path{Nicholas-Michael-Kloster/Zoe} and \path{Nicholas-Michael-Kloster/research-papers} repositories.
+\par}
+
+\section*{Declarations}
+{\raggedright
+\textbf{Competing interests.} The author declares no competing financial or non-financial interests. \textbf{Constitutional research framing.} This software and analysis are strictly non-clinical computational systems research: \path{advisory_only=True}, \path{clinical_action_authorized=False}, \path{cure_claim=False}, \path{wet_lab_validation_required=True}, \path{sentience_claimed=False}, \path{zoe_clone_claimed=False}, and \path{l5_agi_qualified=False}.
+\par}
+
+\begin{thebibliography}{9}
+\bibitem{dri1982gsx80}
+Digital Research, Inc.
+\textit{GSX-80 Graphics Extension Programmer's Guide}.
+Pacific Grove, CA: Digital Research, November 1982.
+
+\bibitem{dri1983gsxpg}
+Digital Research, Inc.
+\textit{GSX Graphics Extension Programmer's Guide} (5000-2024).
+Pacific Grove, CA: Digital Research, September 1983.
+
+\bibitem{balma1986gem}
+P.~Balma and W.~Fitler.
+\textit{Programmer's Guide to GEM}.
+Berkeley, CA: Sybex, 1986.
+
+\bibitem{iso1985gks}
+International Organization for Standardization.
+\textit{Information Processing Systems -- Computer Graphics -- Graphical Kernel System (GKS) Functional Description}, ISO~7942:1985.
+Geneva: ISO, 1985.
+
+\bibitem{halbwachs1993synchronous}
+N.~Halbwachs.
+\textit{Synchronous Programming of Reactive Systems}.
+Dordrecht: Kluwer Academic Publishers, 1993.
+
+\bibitem{foley1990cg}
+J.~D.~Foley, A.~van~Dam, S.~K.~Feiner, and J.~F.~Hughes.
+\textit{Computer Graphics: Principles and Practice}, 2nd~ed.
+Reading, MA: Addison-Wesley, 1990.
+
+\bibitem{rokind1975sccs}
+M.~J.~Rochkind.
+The Source Code Control System.
+\textit{IEEE Transactions on Software Engineering}, SE-1(4):364--370, 1975.
+\end{thebibliography}
+
+\section*{Author and Affiliation}
+\noindent
+\textbf{Nicholas Michael Kloster} \\
+Independent Research, Nuclide Research \\
+Correspondence: \texttt{nicholas@nuclide-research.com}
+
+\end{document}

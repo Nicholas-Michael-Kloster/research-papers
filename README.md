@@ -191,6 +191,8 @@ Deterministic-plus-stochastic operating environments, centered Lyapunov perceptu
   Vector architectural broadsides and visual reference plates documenting system topology, geometry atlases, and signal patchbays.
 * **[`Zoe Practice Navigator`](./zoe_practice_navigator/)** (November 2026) · [PDF](./zoe_practice_navigator/paper.pdf)  
   Concise operational field guide for navigating local model routing, verification receipts, and workspace tools.
+* **[`Synchronous Verification of Layered 15-Bit Virtual Device Graphics Kernels`](./gsx_synchronous_vdi/)** (December 2026) · [PDF](./gsx_synchronous_vdi/paper.pdf) · [LaTeX](./gsx_synchronous_vdi/paper.tex) · [SymPy Proofs](./gsx_synchronous_vdi/proofs/verify_gsx_theorems.py)  
+  Formalizes a loop-free Halbwachs verification wrapper (`P' = P -> B`) around Digital Research's 15-bit GSX-80/GSX-86 Virtual Device Interface with zero-residual SymPy proofs, monochrome diagrams, and 750-vector Python/C99 parity.
 
 ---
 
