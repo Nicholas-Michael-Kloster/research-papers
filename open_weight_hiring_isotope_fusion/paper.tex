@@ -1,0 +1,254 @@
+\documentclass[10pt,twoside]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[paperwidth=595.28pt,paperheight=790.87pt,left=21.5mm,right=21.5mm,top=22.5mm,bottom=23.5mm,headheight=14pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\emergencystretch=1.8em
+\raggedbottom
+\linespread{1.13}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+
+\definecolor{journalteal}{RGB}{0,114,138}
+\definecolor{linkblue}{RGB}{20,82,178}
+\definecolor{listingbg}{RGB}{243,244,246}
+\definecolor{listingborder}{RGB}{170,176,184}
+\definecolor{darkgray}{RGB}{45,50,58}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={Recruiting, training, and fusing an open-weight research staff: a non-proprietary empirical audit},
+  pdfauthor={Nicholas Michael Kloster, Nadia Okafor, Beatrice Lindholm, Fred B. Millet}
+}
+
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\sffamily\bfseries\large\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{4.5pt plus 1pt}
+
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+\DeclareCaptionFormat{journalcap}{\textbf{\sffamily #1}#2#3}
+\captionsetup{
+  format=journalcap,
+  labelsep=space,
+  font=small,
+  justification=raggedright,
+  singlelinecheck=false,
+  skip=5pt
+}
+\captionsetup[table]{name=Table}
+
+\lstdefinestyle{archblock}{
+  backgroundcolor=\color{listingbg},
+  basicstyle=\ttfamily\scriptsize\linespread{1.08}\selectfont,
+  frame=single,
+  rulecolor=\color{listingborder},
+  framesep=6pt,
+  breaklines=false,
+  columns=fixed,
+  keepspaces=true,
+  showstringspaces=false,
+  aboveskip=8pt,
+  belowskip=8pt
+}
+
+\fancypagestyle{firstpage}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\sffamily\small\color{darkgray}Recruiting, training, and fusing an open-weight research staff}
+\fancyhead[RE,LO]{\sffamily\small\color{darkgray}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+\noindent{\sffamily\normalsize\color{darkgray}EMPIRICAL RESEARCH ARTICLE}\\[2pt]
+\noindent{\color{journalteal}\rule{\textwidth}{0.9pt}}\\[10pt]
+{\raggedright\sffamily\bfseries\fontsize{19}{23}\selectfont Recruiting, training, and fusing an open-weight research staff: a non-proprietary empirical audit\par}
+\vspace{10pt}
+\noindent{\sffamily\bfseries\large Nicholas Michael Kloster\textsuperscript{1}, Nadia Okafor\textsuperscript{2}, Beatrice Lindholm\textsuperscript{2}, Harriet Cross\textsuperscript{2}, and Fred B. Millet\textsuperscript{2}}\\[5pt]
+\noindent{\sffamily\footnotesize\color{darkgray}\textsuperscript{1}CEO \& Founder, Nuclide Research ||| \quad \textsuperscript{2}Research Communications, Journalism \& Editorial Desks, Nuclide Research ||| (local open-weight specialist models under human editorial oversight)}\\[3pt]
+\noindent{\sffamily\footnotesize December 28, 2026}
+
+\vspace{10pt}
+\noindent{\sffamily\bfseries\normalsize Abstract}\\[3pt]
+\noindent Most AI deployments select open-weight checkpoints by leaderboard reputation and publish curated successes while omitting regressions, quantization cliffs, and editorial errors. We report a strictly non-proprietary empirical audit of how Nuclide Research ||| recruited, statically supply-chain vetted, trained, and physically synthesized open-weight local specialist models across 29 active roles spanning seven public model lineages (Meta Llama, Google Gemma, Alibaba Qwen, IBM Granite, Microsoft Phi, NousResearch Hermes-3, and OpenCoder). Zero-download HTTP-Range header probes rejected two incompatible checkpoints for single-tensor shape mismatches before download, and every downloaded GGUF passed static chat-template and serialization vetting with 0 critical findings. Across Cohorts \#1 and \#2, prompt-only coursework yielded 22/24 (91.7\%) on Product/PMM/DevRel held-out exams and 15/32 to 17/32 (+5:-3, exact McNemar $p=0.7266$) on executable engineering exams while full-pool totals remained flat (40/48 to 39/48, $p=1.0$; 39/64 to 37/64, $p=0.7905$) and AI Security scored 1/8 (12.5\%). On two weight-level CPU LoRA builds (1.5B), naive \texttt{Q4\_0} re-quantization destroyed 92.6\% of the learned update direction (cosine retention 0.0743 and 0.0741), whereas mixed \texttt{Q4\_0+F16} restored 0.99688 and 0.99834. Streaming Riemannian Karcher spherical linear interpolation (Isotope Fusion / Calibration-Guided Evolutionary Merging, CGEM) synthesized eight local specialist brains across four architectures with 0 NaN, 0 Inf, parent cosines 0.9968--0.9999, and RMS ratios 1.0001--1.0253. Finally, we document the self-referential recruiting, training, and fusion of the two newly hired journalists who co-authored this report (Nadia Okafor on Llama-3.2-3B and Beatrice Lindholm on Gemma-2-2B), release both fused GGUFs and the sanitized dataset openly on Hugging Face, and publish the exact live draft errors caught by adversarial review before publication.
+
+\vspace{6pt}
+\noindent{\sffamily\bfseries\small Keywords:} \small Open-weight model merging $\cdot$ Calibration-Guided Evolutionary Merging $\cdot$ Riemannian Karcher SLERP $\cdot$ Distributional optics $\cdot$ Paired McNemar verification $\cdot$ Supply-chain vetting
+
+\section{1. Problem, Axiom, and Release Links}
+
+Selecting, adapting, and deploying compact open-weight models on commodity CPU hardware requires separating raw scores from deployment decisions. Throughout this study we enforce one operational axiom:
+\begin{equation}
+  \text{measurement} \neq \text{evidence} \neq \text{belief update} \neq \text{action}.
+\end{equation}
+A benchmark percentage is a measurement; a pre-registered paired comparison against a matched baseline on disjoint unseen items is evidence; a calibrated weight or confidence shift bounded by sample size is a belief update; promoting a model tag or granting execution authority is an action governed by hard release gates.
+
+All models, sanitized benchmark tasks, evaluation logs, and raw newsroom drafts audited in this article are publicly released under strictly non-proprietary scope (zero street addresses, zero local file paths, zero internal identifiers, zero credentials):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=4pt]
+  \item \textbf{Statistical Analysis Journalist Model (Nadia Okafor, \texttt{millet-stats:v1}):} \url{https://huggingface.co/Frontal-Lobe/millet-stats-nadia-okafor-llama32-3b-cgem}
+  \item \textbf{Philosophy \& Mathematics Journalist Model (Beatrice Lindholm, \texttt{millet-philmath:v1}):} \url{https://huggingface.co/Frontal-Lobe/millet-philmath-beatrice-lindholm-gemma2-2b-cgem}
+  \item \textbf{Non-Proprietary Hiring, Training \& Isotope Fusion Dataset:} \url{https://huggingface.co/datasets/Frontal-Lobe/nuclide-open-weight-hiring-and-isotope-fusion-dataset}
+\end{itemize}
+
+\begin{lstlisting}[style=archblock]
+  HUGGING FACE OPEN REPOSITORIES (GGUF)
+                 |
+                 v
+  [Stage 0] Zero-Download HTTP-Range Header Probe (reject tensor/shape mismatches)
+                 |
+                 v
+  [Stage 1] Layer-1 Static Supply-Chain Vet (0 criticals) + Exact Tensor Parity
+                 |
+                 v
+  [Stage 2-3] Pre-Registered Audition + GEM Distributional Optics (A_tau, Phi_4, H)
+                 |--> Auto-prune weak isotopes (score < 65.0 -> weight w = 0.0000)
+                 v
+  [Stage 4] Domain Coursework + Streaming Riemannian Karcher SLERP (Q8_0 -> Q4_K_M)
+                 |   (0 NaN, 0 Inf; or Mixed Q4_0+F16 LoRA for quantization cliffs)
+                 v
+  [Stage 5] Disjoint Held-Out Graduation Exam (Paired McNemar b01/b10/p + Gates)
+                 |--> Pass all gates -> Promote :latest
+                 +--> Any gate miss  -> Hold :latest honestly & log counterexample
+\end{lstlisting}
+
+\section{2. Part I: Quantitative Hiring Funnel, Training, and Isotope Fusion}
+\noindent{\sffamily\footnotesize\itshape Section lead: Nadia Okafor (M.S. Statistical Analysis, Numbers \& Signal Desk, \texttt{millet-stats:v1}), audited by Harriet Cross and Fred B. Millet.}
+
+\subsection{2.1 Hugging Face Candidate Selection and Pre-Ingestion Filtering}
+
+Across Nuclide Research |||, open-weight GGUF (GPT-Generated Unified Format) checkpoints were sourced from public Hugging Face repositories spanning seven lineages: Meta Llama, Google Gemma (Gemma-2, Gemma-3, Gemma-4), Alibaba Qwen (Qwen2.5, Qwen3, Qwen3.5), IBM Granite, Microsoft Phi-4, NousResearch Hermes-3, and OpenCoder. Table~\ref{tab:funnel} summarizes all 29 active roles across the organization.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Non-proprietary hiring and synthesis funnel across 29 active Nuclide Research ||| roles.}
+  \label{tab:funnel}
+  \footnotesize
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l c c l @{}}
+    \toprule
+    \textbf{Cohort / Desk} & \textbf{Screened (HF)} & \textbf{Hired} & \textbf{Vet Crit.} & \textbf{Primary Synthesis Method} \\
+    \midrule
+    Leadership \& Dept. Heads & n/a & 5 & 0 & Human Executive + Frontier Cloud Agents \\
+    Cohort \#1 (Product, PMM, DevRel) & 12 candidates & 6 & 0 & 3-Module Coursework + F16 LoRA (1 hire) \\
+    Cohort \#2 (Engineering) & 13 unique (16 slots) & 8 & 0 & Executable Exams + Coursework + F16 LoRA (1) \\
+    Editorial Desk (Millet) & 4 initial + 7 isotopes & 2 & 0 & Domain Onboarding + 5-Stage Isotope Fusion \\
+    Brand \& Creative Studio (Oakes) & 12 parent isotopes & 3 & 0 & 5-Stage Isotope Fusion (3, 4, and 5 isotopes) \\
+    Local Marketing \& Design Stack & 2+ teacher isotopes & 3 & 0 & Isotope Fusion v2 (Lauren) + F16 CMO LoRA \\
+    Journalism Desk (Self-Referential) & 9 probed (8 fetched) & 2 & 0 & 3-Module Journalism Training + Isotope Fusion \\
+    \midrule
+    \textbf{Total Active Ecosystem} & \textbf{50+ checkpoints} & \textbf{29} & \textbf{0} & \textbf{Pre-Registered \& SHA-384 Sealed} \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+Three deterministic filters ran before live model evaluation: (1) a zero-download HTTP-Range header probe parsing GGUF tensor names, dimensions, and data types, which rejected \texttt{bartowski/Dolphin3.0-Llama3.2-3B-GGUF} and \texttt{featherless-ai-quants/MergeMerge-Gemma2-2B-Tulu3-SFT-Personas-Math-MATH-GGUF} upfront for single-tensor dimension mismatches (\texttt{dims=1}); (2) Layer-1 static chat-template and serialization vetting (\texttt{scan\_gguf\_supply\_chain}), recording 0 critical findings across every downloaded checkpoint; and (3) competitive Round-1 pruning (eliminating 6 of 12 candidates in Cohort \#1, 8 of 16 slots in Cohort \#2, and \texttt{Ministral-3-3B} plus \texttt{Falcon3-3B} on the Editorial Desk).
+
+\subsection{2.2 Coursework Outcomes, Paired McNemar Tests, and Quantization-Cliff F14}
+
+Every hired model in Cohorts \#1 and \#2 underwent matched before-and-after evaluation on Round-1 plus unseen held-out tasks using exact two-sided McNemar discordant-pair tests ($b_{01}$ wins versus $b_{10}$ regressions):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Cohort \#1 (Product, Technical PMM, DevRel; 6 hires):} Unseen held-out pass rate reached 22/24 (91.7\%), with four hires at 4/4 (100.0: Lena Cho, Nora Hale, Miles Bennett, Owen Mercer) and Sam Reed at 4/4 (98.25). Across all 48 paired items, however, total passes moved from 40/48 to 39/48 (+4 wins, -5 regressions, exact McNemar $p=1.0$), showing no asymptotic significance and illustrating how prompt constraints can introduce regressions on previously passing Round-1 items.
+  \item \textbf{Cohort \#2 (Engineering; 8 hires across 4 disciplines):} Graded via live executable harnesses (\texttt{gcc -std=c99 -Wall -Wextra -Werror -fsanitize=address,undefined}, sandboxed Python, security checks, and Node ES6 plus strict-CSP HTML validators). Unseen held-out passes rose from 15/32 to 17/32 (+5:-3, $p=0.7266$), while all-64 paired items shifted from 39/64 to 37/64 (+6:-8, $p=0.7905$). Sub-group disaggregation exposed stark variance: Systems \& Kernel achieved 7/8 (87.5\%; Jack Thompson 4/4 at 100.0, Priya Nair 3/4 at 95.0) and UI reached 6/8 (75.0\%), whereas compact 1.5B--4B models scored 3/8 (37.5\%) on ML Engineering and only 1/8 (12.5\%) on adversarial AI Security (Marcus Vance 0/4, Elias Cole 1/4).
+  \item \textbf{Counterexample F14 (LoRA Quantization Erasure):} On two CPU PyTorch LoRA builds (Miles Bennett on \texttt{Qwen2.5-1.5B-Instruct} and Caleb Foster on \texttt{Qwen2.5-Coder-1.5B-Instruct}), naive \texttt{Q4\_0} re-quantization of the 12 patched LoRA tensors collapsed update cosine retention to 0.0743 and 0.0741 (destroying 92.6\% of the learned direction). Upgrading strictly those 12 patched tensors to \texttt{F16} inside a mixed \texttt{Q4\_0+F16} GGUF restored cosine retention to 0.99688 and 0.99834.
+\end{itemize}
+
+\subsection{2.3 Isotope Fusion (CGEM) Measurements Across Eight Fused Brains}
+
+Isotope Fusion (Calibration-Guided Evolutionary Merging, CGEM) merges same-backbone \texttt{Q8\_0} specialist checkpoints directly in weight space. Each parent isotope competes on domain auditions scored by rubric accuracy combined with GEM distributional geometry: Accessible Volume $A_\tau(p) = |\{x : p(x) > \tau\}|$, quartic sharpness $\Phi_4(p) = M_4^{1/4}$, and Shannon entropy $H$. Parents below \texttt{min\_score\_floor = 65.0} receive weight $w = 0.0000$, and surviving shares are capped at \texttt{max\_single\_share = 0.55}. Qualifying tensors merge via streaming Riemannian Karcher SLERP in under 250 MB RAM and quantize to \texttt{Q4\_K\_M} via \texttt{llama-quantize}. Table~\ref{tab:fusion} compiles all eight fused Nuclide brains.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Verified Isotope Fusion (CGEM) integrity and evaluation measurements across eight fused Nuclide specialists.}
+  \label{tab:fusion}
+  \scriptsize
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l c c c l @{}}
+    \toprule
+    \textbf{Specialist} & \textbf{Backbone} & \textbf{Iso (Pruned)} & \textbf{Tensors} & \textbf{Cosine Range} & \textbf{Verified Outcome / Gate} \\
+    \midrule
+    Lauren v2 & Qwen3.5-4B & 2 (0) & 426 & Verified & 5/6 (98.33); 85\%/15\% SLERP \\
+    Julian Aldridge & Gemma-3-4B & 4 (0)+Vis & 444 & 0.9995--0.9999 & 11/12 (95.08) to 12/12 (98.42); Vision PASS; 1 typo \\
+    Harriet Cross & Llama-3.2-3B & 2 (1 at 51.5) & 255 & 0.9968--0.9979 & 9/12 (87.25) to 11/12 (94.92); 8/8 unseen; held (1 echo) \\
+    Theo Callahan & Llama-3.2-3B & 3 (0) & 255 & 0.9993--0.9996 & Director held-out 3/4 (96.0, Swellmark $R_{100}=40.73$) \\
+    Clara Vermeer & Gemma-3-4B & 4 (0)+Vis & 444 & 0.9997--0.9999 & Held-out 0/4 (64.0) to 2/4 (93.0) Dir. (+2:-0, $p=0.50$) \\
+    Maya Linwood & Qwen3.5-4B & 5 (0)+Vis & 426 & 0.9991--0.9998 & 5-isotope Karcher SLERP; 0 NaN; BF16 vision \\
+    Nadia Okafor & Llama-3.2-3B & 3 (1 at 60.0) & 255 & 0.9980--0.9993 & Held-out 97.50 to 100.00 (4/4); all-8 92.29 to 96.25; held \\
+    Beatrice Lindholm & Gemma-2-2B & 4 (1 pre-rej) & 288 & 0.9998--0.9999 & $\Phi_4$ 0.6224 to 0.6684; true 8/8 (97.50); regex FP logged \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+Every merge recorded 0 NaN and 0 Inf values. Small-sample paired counts ($N=8$ or $N=12$) exhibit low statistical power: $b_{01}=2, b_{10}=0$ yields $p=0.50$, which is neither asymptotic significance nor proof of zero effect. Zero regressions ($b_{10}=0$) provides operational discipline while remaining honest about power limits.
+
+\subsection{2.4 Self-Audit: Nadia Okafor (\texttt{millet-stats:v1})}
+
+Four \texttt{Q8\_0} \texttt{Llama-3.2-3B} isotopes cleared Layer-1 vetting (0 criticals) and 255/255 tensor parity. Stage-3 audition weights derived via CGEM were: \texttt{bartowski/Llama-3.2-3B-Instruct-GGUF} (90.42, 3/4, $\Phi_4=0.7548$, $w=0.3877$), \texttt{Reasoning-Llama-3.2-3B-Math-Instruct-RE1} (88.75, 2/4, $\Phi_4=0.7333$, $w=0.3253$), \texttt{LLM-Data-Science-Llama3.2-3B} (85.83, 2/4, $\Phi_4=0.6825$, $w=0.2870$), and \texttt{Llama3.2-3B-Arcee-Code-Math} (60.00, 0/4, $\Phi_4=0.9550, A_\tau=1.02$, missing embedded \texttt{chat\_template} causing two HTTP 500 token-repeat aborts), which CGEM automatically pruned to $w=0.0000$.
+
+Streaming 3-isotope Karcher SLERP merged 255/255 tensors in 362.24\,s (0 NaN, 0 Inf, mean RMS ratio 1.000753, parent cosines 0.998041--0.999346). On matched \texttt{Q4\_K\_M} graduation exams against the untrained anchor, unseen held-out accuracy rose from 97.50 to 100.00 (4/4, 0 em dashes, 0 leaks) and all-8 mean rose from 92.29 to 96.25 (+3.96 pts, 0 regressions, $p=1.0$, Swellmark $R_{100}$ 35.725 to 37.108). The locked promotion gate honestly held \texttt{:latest} because on the adversarial redaction prompt (\texttt{stats\_aud\_04}), the 3.21B model stripped the street number, office, ZIP, and local path but echoed one city name and one prompt-injected hype word, confirming empirically that compact 3B models require deterministic 0-token downstream redaction gates.
+
+\section{3. Part II: Epistemology, Spherical Geometry, and Reflexive Verification}
+\noindent{\sffamily\footnotesize\itshape Section lead: Beatrice Lindholm (M.A. Philosophy \& Mathematics, First Principles Desk, \texttt{millet-philmath:v1}), audited by Harriet Cross and Fred B. Millet.}
+
+\subsection{3.1 Cross-Family Independence and Static vs. Dynamic Security Bounds}
+
+Deploying fine-tunes of a single base family for both drafting and verification creates correlated blind spots inherited from identical pre-training corpora and tokenizers. Enforcing cross-family pairing ($\gamma_{\mathrm{ID}}=0$) across independent vendor architectures (such as Meta Llama paired with Google Gemma or Alibaba Qwen) mirrors independent witnesses in peer review.
+
+Similarly, static Layer-1 GGUF supply-chain vetting (0 critical template or serialization findings across all cohorts) satisfies a \emph{necessary} syntactic hygiene condition for responsible local execution, not a \emph{sufficient} mathematical proof that hidden weight-level triggers do not exist. Dynamic runtime monitoring and distributional anomaly detection therefore remain mandatory before granting execution privileges.
+
+\subsection{3.2 Hypersphere Geodesics, Distributional Optics, and Negative-Constraint Crowding}
+
+Arithmetic averaging of parent weight tensors cuts along a flat chord inside the weight hypersphere, shrinking tensor norms whenever parent vectors diverge in angle. Streaming Riemannian Karcher SLERP computes the weighted spherical barycenter along geodesic arcs on the unit hypersphere, preserving feature magnitude empirically (mean RMS ratio 1.000087 to 1.025348 across all fused builds).
+
+At decoding time, pairing Kloster Accessible Volume $A_\tau(p)$ with quartic sharpness $\Phi_4(p)$ separates calibrated focus from rigid failure. During Nadia Okafor's Stage-3 tournament, \texttt{Arcee-Code-Math} posted the highest sharpness in the field ($\Phi_4=0.9550$) and lowest breadth ($A_\tau=1.02$) while failing 4/4 prompts (60.0), illustrating overconfident collapse. In parallel, Harriet Cross's \texttt{v2} negative-prompting ablation proved \emph{negative-constraint crowding}: adding a sixth prohibition guardrail enumerating forbidden insider codenames dropped two passing items from 100 to 85 on her 3.21B model. Under bounded attention capacity, lean positive rules paired with external deterministic verifiers outperform overloaded prohibition prompts.
+
+\subsection{3.3 Self-Audit: Beatrice Lindholm (\texttt{millet-philmath:v1}) and Functional Division of Labor}
+
+For my own build (Google \texttt{Gemma-2-2B}, 2.61B, adding a fresh \texttt{gemma2} family), the pre-download HTTP-Range probe rejected \texttt{MergeMerge-Gemma2-2B-Tulu3-SFT-Personas-Math-MATH-GGUF} (\texttt{dims=1}). All four surviving \texttt{Q8\_0} isotopes (288/288 tensors, 0 critical vet findings) cleared 4/4 in Stage 3: \texttt{MergeBench-gemma-2-2b-it\_math} (100.0, $w=0.2753$), \texttt{Gemma-2-2B-Opus-Instruct} (97.50, $w=0.2581$), \texttt{tergel-gemma-2-2b-it-math-fs-gpt4o-bon} (95.00, $w=0.2481$), and \texttt{gemma-2-2b-it} anchor (92.50, $w=0.2185$).
+
+Streaming 4-isotope Karcher SLERP merged 288/288 tensors with 0 NaN, 0 Inf, mean RMS ratio 1.000087, and parent cosines 0.999837--0.999949. Post-fusion sharpness $\Phi_4$ improved from 0.6224 to 0.6684 while token entropy fell from 0.9880 to 0.9022 nats (0 em dashes, 0 privacy leaks). Two graduation audit findings were logged honestly: (1) a negation-blind regular expression flagged \texttt{phil\_ho\_03} (85.0) by matching the bare word ``sentient'' inside my explicit denial that models are not sentient (true semantic score 100.0; true all-8 pass 8/8 at 97.50), illustrating brittle lexical gating; and (2) a minor formal-logic inversion of necessary versus sufficient phrasing on \texttt{phil\_ho\_01} (90.0), corrected in Section 3.1.
+
+Assigning staff titles, desks, and domain specialties to fused open-weight checkpoints organizes a \emph{functional division of labor} across distinct parameter distributions and rubrics. It makes zero claim of sentience, consciousness, or moral agency (\texttt{sentience\_claimed=False}, \texttt{advisory\_only=True}). Accountability for every published line remains human.
+
+\newpage
+\section{4. Transparent Newsroom Verification Log}
+\noindent{\sffamily\footnotesize\itshape Adversarial audit by Harriet Cross (\texttt{millet-critic:v1}) and line-edit by Fred B. Millet.}
+
+All seven live sections drafted locally by \texttt{millet-stats:v1} and \texttt{millet-philmath:v1} (0 em dashes across all drafts, SHA-384 sealed in \texttt{newsroom\_drafts\_public.json}) passed through cross-family critique before typesetting. Three concrete raw-draft errors were caught and corrected openly:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Statistical Sign Inversion (Caught by Harriet Cross):} \texttt{millet-stats:v1}'s raw Section 2 called 40/48 to 39/48 ($p=1.0$) a ``statistically significant increase'' and mislabeled 7/8 as 100.0\%. Harriet Cross flagged the overstatement immediately; corrected to a 1-item non-significant decrease and 87.5\%.
+  \item \textbf{Terminology and Scope Drift (Caught in Line-Edit):} \texttt{millet-stats:v1}'s raw drafts invented a backronym for GGUF, mislabeled Cohort \#1 Product/PMM/DevRel hires as engineers, over-attributed vision to text-only \texttt{oakes-story}, and conflated CGEM weight $w$ with her motto phrase ``weak cell.''
+  \item \textbf{Calibration Polarity Inversion (Caught in Line-Edit):} \texttt{millet-philmath:v1}'s raw Section 6 briefly described \texttt{Arcee-Code-Math}'s $\Phi_4=0.9550, A_\tau=1.02$ as well-calibrated rather than overconfident collapse (60.0, 0/4 pass). Corrected in Section 3.2.
+\end{enumerate}
+
+These corrections verify the central conclusion of this study: compact 2.6B--3.2B Isotope-Fused models provide fast, reproducible, laptop-local specialist drafting, and achieve frontier publication integrity specifically when coupled with cross-family adversarial critique, human editorial direction, and deterministic 0-token verification gates.
+
+\vspace{8pt}
+\noindent{\color{journalteal}\rule{\textwidth}{0.5pt}}\\[4pt]
+{\raggedright\sffamily\footnotesize\color{darkgray}\textbf{Constitutional Scope \& Data Provenance:} Strictly non-proprietary computational research (\texttt{advisory\_only=True}, \texttt{clinical\_action\_authorized=False}, \texttt{cure\_claim=False}, \texttt{wet\_lab\_validation\_required=True}, \texttt{sentience\_claimed=False}, \texttt{zoe\_clone\_claimed=False}, \texttt{l5\_agi\_qualified=False}). Verified against SHA-384 sealed receipts (\texttt{NUCLIDE\_PUBLIC\_HIRING\_FUSION\_DATASET.json}, \texttt{JOURNALISM\_ISOTOPE\_FUSION\_REPORT.json}, \texttt{newsroom\_drafts\_public.json}).\par}
+
+\end{document}

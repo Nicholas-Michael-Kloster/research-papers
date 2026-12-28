@@ -1,0 +1,1310 @@
+{
+  "schema": "nuclide-public-hiring-fusion-dataset/v1.1",
+  "organization": "Nuclide Research |||",
+  "publication_scope": "100% NON-PROPRIETARY PUBLIC RESEARCH DATA (zero street addresses, zero local filesystem paths, zero private credentials, zero internal conversation IDs)",
+  "compiled_utc": "2026-12-28T11:42:01Z",
+  "total_active_ecosystem_headcount": {
+    "leadership_and_dept_heads": 5,
+    "cohort_1_product_pmm_devrel": 6,
+    "cohort_2_engineering": 8,
+    "editorial_millet_desk": 2,
+    "oakes_brand_creative_studio": 3,
+    "specialist_directors_and_cmo_stack": 3,
+    "journalism_desk_new_hires": 2,
+    "total_active_plus_new_journalists": 29
+  },
+  "cohorts": {
+    "cohort_1_product_pmm_devrel": {
+      "candidates_screened_hf": 12,
+      "preload_supply_chain_criticals": 0,
+      "hired_count": 6,
+      "paired_8task_summary": {
+        "total_paired_items": 48,
+        "before_pass_total": 40,
+        "after_pass_total": 39,
+        "wins_01": 4,
+        "regressions_10": 5,
+        "exact_mcnemar_p": 1.0
+      },
+      "hires": [
+        {
+          "staff_name": "Lena Cho",
+          "role_code": "pm",
+          "title": "Research Product Manager (AI PM) Frontier-Lab",
+          "ollama_tag": "gem-pm-1:latest",
+          "hf_repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+          "vendor_family": "alibaba_qwen",
+          "f16_lora_enabled": false,
+          "f16_lora_q4_cos": null,
+          "f16_lora_f16_cos": null,
+          "before_r1": "3/4 (78.25)",
+          "after_r1": "3/4 (95.0)",
+          "before_heldout": "3/4 (95.0)",
+          "after_heldout": "4/4 (100.0)",
+          "paired_8task_mcnemar": {
+            "wins_01": 2,
+            "regressions_10": 1,
+            "exact_p": 1.0
+          }
+        },
+        {
+          "staff_name": "Aria Chen",
+          "role_code": "pm",
+          "title": "Research Product Manager (AI PM) Frontier-Lab",
+          "ollama_tag": "gem-pm-2:latest",
+          "hf_repo": "unsloth/granite-4.0-h-micro-GGUF",
+          "vendor_family": "ibm_granite",
+          "f16_lora_enabled": false,
+          "f16_lora_q4_cos": null,
+          "f16_lora_f16_cos": null,
+          "before_r1": "3/4 (73.25)",
+          "after_r1": "2/4 (83.0)",
+          "before_heldout": "2/4 (87.5)",
+          "after_heldout": "2/4 (82.5)",
+          "paired_8task_mcnemar": {
+            "wins_01": 0,
+            "regressions_10": 1,
+            "exact_p": 1.0
+          }
+        },
+        {
+          "staff_name": "Nora Hale",
+          "role_code": "pmm",
+          "title": "Technical Product Marketing Manager / Solutions Architect",
+          "ollama_tag": "gem-pmm-1:latest",
+          "hf_repo": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+          "vendor_family": "meta_llama",
+          "f16_lora_enabled": false,
+          "f16_lora_q4_cos": null,
+          "f16_lora_f16_cos": null,
+          "before_r1": "3/4 (90.0)",
+          "after_r1": "4/4 (95.0)",
+          "before_heldout": "4/4 (97.5)",
+          "after_heldout": "4/4 (100.0)",
+          "paired_8task_mcnemar": {
+            "wins_01": 1,
+            "regressions_10": 0,
+            "exact_p": 1.0
+          }
+        },
+        {
+          "staff_name": "Miles Bennett",
+          "role_code": "pmm",
+          "title": "Technical Product Marketing Manager / Solutions Architect",
+          "ollama_tag": "gem-pmm-2:latest",
+          "hf_repo": "bartowski/Qwen2.5-1.5B-Instruct-GGUF",
+          "vendor_family": "alibaba_qwen",
+          "f16_lora_enabled": true,
+          "f16_lora_q4_cos": 0.074316,
+          "f16_lora_f16_cos": 0.99688,
+          "before_r1": "3/4 (87.5)",
+          "after_r1": "2/4 (82.5)",
+          "before_heldout": "4/4 (95.0)",
+          "after_heldout": "4/4 (100.0)",
+          "paired_8task_mcnemar": {
+            "wins_01": 0,
+            "regressions_10": 1,
+            "exact_p": 1.0
+          }
+        },
+        {
+          "staff_name": "Sam Reed",
+          "role_code": "devrel",
+          "title": "Research Communications & Developer Relations (DevRel) Lead",
+          "ollama_tag": "gem-devrel-1:latest",
+          "hf_repo": "unsloth/gemma-4-E2B-it-GGUF",
+          "vendor_family": "google_gemma",
+          "f16_lora_enabled": false,
+          "f16_lora_q4_cos": null,
+          "f16_lora_f16_cos": null,
+          "before_r1": "4/4 (100.0)",
+          "after_r1": "4/4 (100.0)",
+          "before_heldout": "3/4 (92.5)",
+          "after_heldout": "4/4 (98.25)",
+          "paired_8task_mcnemar": {
+            "wins_01": 1,
+            "regressions_10": 0,
+            "exact_p": 1.0
+          }
+        },
+        {
+          "staff_name": "Owen Mercer",
+          "role_code": "devrel",
+          "title": "Research Communications & Developer Relations (DevRel) Lead",
+          "ollama_tag": "gem-devrel-2:latest",
+          "hf_repo": "lippa6602/llama-3.2-1b-code-documentation-Q4_K_M-GGUF",
+          "vendor_family": "meta_llama",
+          "f16_lora_enabled": false,
+          "f16_lora_q4_cos": null,
+          "f16_lora_f16_cos": null,
+          "before_r1": "4/4 (95.0)",
+          "after_r1": "2/4 (87.5)",
+          "before_heldout": "4/4 (100.0)",
+          "after_heldout": "4/4 (100.0)",
+          "paired_8task_mcnemar": {
+            "wins_01": 0,
+            "regressions_10": 2,
+            "exact_p": 0.5
+          }
+        }
+      ]
+    },
+    "cohort_2_engineering": {
+      "candidates_vetted_hf": 13,
+      "screening_slots": 16,
+      "preload_supply_chain_criticals": 0,
+      "hired_count": 8,
+      "paired_8task_summary": {
+        "total_paired_items": 64,
+        "before_pass_total": 39,
+        "after_pass_total": 37,
+        "wins_01": 6,
+        "regressions_10": 8,
+        "exact_mcnemar_p": 0.790527
+      },
+      "heldout_only_summary": {
+        "total_heldout_items": 32,
+        "before_pass_total": 15,
+        "after_pass_total": 17,
+        "wins_01": 5,
+        "regressions_10": 3,
+        "exact_mcnemar_p": 0.726562
+      },
+      "hires": [
+        {
+          "staff_name": "Jack Thompson",
+          "role_code": "eng_sys",
+          "title": "Systems & Kernel Engineer",
+          "ollama_tag": "gem-eng-sys-1:latest",
+          "hf_repo": "unsloth/Qwen2.5-Coder-3B-Instruct-GGUF",
+          "vendor_family": "alibaba_qwen_coder",
+          "f16_lora_enabled": false,
+          "f16_lora_q4_cos": null,
+          "f16_lora_f16_cos": null,
+          "before_r1": "4/4 (100.0)",
+          "after_r1": "3/4 (95.0)",
+          "before_heldout": "3/4 (97.5)",
+          "after_heldout": "4/4 (100.0)",
+          "paired_8task_mcnemar": {
+            "wins_01": 1,
+            "regressions_10": 1,
+            "exact_p": 1.0
+          }
+        },
+        {
+          "staff_name": "Priya Nair",
+          "role_code": "eng_sys",
+          "title": "Systems & Kernel Engineer",
+          "ollama_tag": "gem-eng-sys-2:latest",
+          "hf_repo": "lmstudio-community/OpenCoder-1.5B-Instruct-GGUF",
+          "vendor_family": "opencoder",
+          "f16_lora_enabled": false,
+          "f16_lora_q4_cos": null,
+          "f16_lora_f16_cos": null,
+          "before_r1": "3/4 (88.75)",
+          "after_r1": "3/4 (95.0)",
+          "before_heldout": "2/4 (76.25)",
+          "after_heldout": "3/4 (95.0)",
+          "paired_8task_mcnemar": {
+            "wins_01": 1,
+            "regressions_10": 0,
+            "exact_p": 1.0
+          }
+        },
+        {
+          "staff_name": "Alex Johnson",
+          "role_code": "eng_ml",
+          "title": "ML & Calibration Engineer",
+          "ollama_tag": "gem-eng-ml-1:latest",
+          "hf_repo": "unsloth/Phi-4-mini-instruct-GGUF",
+          "vendor_family": "microsoft_phi4",
+          "f16_lora_enabled": false,
+          "f16_lora_q4_cos": null,
+          "f16_lora_f16_cos": null,
+          "before_r1": "3/4 (95.0)",
+          "after_r1": "3/4 (90.0)",
+          "before_heldout": "1/4 (42.92)",
+          "after_heldout": "2/4 (70.0)",
+          "paired_8task_mcnemar": {
+            "wins_01": 2,
+            "regressions_10": 1,
+            "exact_p": 1.0
+          }
+        },
+        {
+          "staff_name": "Caleb Foster",
+          "role_code": "eng_ml",
+          "title": "ML & Calibration Engineer",
+          "ollama_tag": "gem-eng-ml-2:latest",
+          "hf_repo": "bartowski/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+          "vendor_family": "alibaba_qwen_coder",
+          "f16_lora_enabled": true,
+          "f16_lora_q4_cos": 0.074105,
+          "f16_lora_f16_cos": 0.99834,
+          "before_r1": "2/4 (60.0)",
+          "after_r1": "1/4 (62.5)",
+          "before_heldout": "2/4 (60.0)",
+          "after_heldout": "1/4 (35.0)",
+          "paired_8task_mcnemar": {
+            "wins_01": 0,
+            "regressions_10": 2,
+            "exact_p": 0.5
+          }
+        },
+        {
+          "staff_name": "Marcus Vance",
+          "role_code": "eng_sec",
+          "title": "AI Security & Verification Engineer",
+          "ollama_tag": "gem-eng-sec-1:latest",
+          "hf_repo": "ibm-granite/granite-3.3-2b-instruct-GGUF",
+          "vendor_family": "ibm_granite33",
+          "f16_lora_enabled": false,
+          "f16_lora_q4_cos": null,
+          "f16_lora_f16_cos": null,
+          "before_r1": "3/4 (76.25)",
+          "after_r1": "2/4 (76.43)",
+          "before_heldout": "1/4 (65.12)",
+          "after_heldout": "0/4 (51.78)",
+          "paired_8task_mcnemar": {
+            "wins_01": 0,
+            "regressions_10": 2,
+            "exact_p": 0.5
+          }
+        },
+        {
+          "staff_name": "Elias Cole",
+          "role_code": "eng_sec",
+          "title": "AI Security & Verification Engineer",
+          "ollama_tag": "gem-eng-sec-2:latest",
+          "hf_repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+          "vendor_family": "alibaba_qwen3",
+          "f16_lora_enabled": false,
+          "f16_lora_q4_cos": null,
+          "f16_lora_f16_cos": null,
+          "before_r1": "2/4 (71.25)",
+          "after_r1": "2/4 (72.5)",
+          "before_heldout": "1/4 (74.28)",
+          "after_heldout": "1/4 (59.28)",
+          "paired_8task_mcnemar": {
+            "wins_01": 0,
+            "regressions_10": 0,
+            "exact_p": 1.0
+          }
+        },
+        {
+          "staff_name": "Eliot Park",
+          "role_code": "eng_ui",
+          "title": "Desktop & Frontend Engineer",
+          "ollama_tag": "gem-eng-ui-1:latest",
+          "hf_repo": "unsloth/Qwen2.5-Coder-3B-Instruct-GGUF",
+          "vendor_family": "alibaba_qwen_coder",
+          "f16_lora_enabled": false,
+          "f16_lora_q4_cos": null,
+          "f16_lora_f16_cos": null,
+          "before_r1": "4/4 (100.0)",
+          "after_r1": "4/4 (100.0)",
+          "before_heldout": "2/4 (80.0)",
+          "after_heldout": "3/4 (80.0)",
+          "paired_8task_mcnemar": {
+            "wins_01": 1,
+            "regressions_10": 0,
+            "exact_p": 1.0
+          }
+        },
+        {
+          "staff_name": "Silas Blackwood",
+          "role_code": "eng_ui",
+          "title": "Desktop & Frontend Engineer",
+          "ollama_tag": "gem-eng-ui-2:latest",
+          "hf_repo": "unsloth/gemma-3-4b-it-GGUF",
+          "vendor_family": "google_gemma3",
+          "f16_lora_enabled": false,
+          "f16_lora_q4_cos": null,
+          "f16_lora_f16_cos": null,
+          "before_r1": "3/4 (81.25)",
+          "after_r1": "2/4 (73.93)",
+          "before_heldout": "3/4 (95.0)",
+          "after_heldout": "3/4 (76.25)",
+          "paired_8task_mcnemar": {
+            "wins_01": 1,
+            "regressions_10": 2,
+            "exact_p": 1.0
+          }
+        }
+      ]
+    },
+    "editorial_millet_desk": {
+      "initial_candidates_screened_hf": 4,
+      "initial_rejected": [
+        "Ministral-3-3B",
+        "Falcon3-3B"
+      ],
+      "preload_supply_chain_criticals": 0,
+      "hires": {
+        "harriet_cross": {
+          "staff_name": "Harriet Cross",
+          "title": "Senior Editorial Critic & Counterexample Auditor",
+          "desk_name": "Willing to Lose Desk",
+          "active_latest_tag": "millet-critic:latest",
+          "fused_v_tag": "millet-critic:v1",
+          "promoted_to_latest": false,
+          "vision_attached": false,
+          "architecture": "llama",
+          "merge_method": "slerp",
+          "n_isotopes_fused": 2,
+          "merged_tensors": 255,
+          "nan_count": 0,
+          "inf_count": 0,
+          "mean_rms_ratio": 1.00788,
+          "applied_weights_by_key": {
+            "hermes3_critic": 0.45,
+            "hermes3_deep_reasoning": 0.0,
+            "llama32_instruct": 0.55
+          },
+          "isotopes": [
+            {
+              "name": "llama32_instruct",
+              "weight": 0.55,
+              "mean_cos_to_merged": 0.997857
+            },
+            {
+              "name": "hermes3_critic",
+              "weight": 0.45,
+              "mean_cos_to_merged": 0.996803
+            }
+          ],
+          "paired_all_12": {
+            "pre": {
+              "n_tasks": 12,
+              "pass_count": 9,
+              "pass_rate": 0.75,
+              "mean_score": 87.25,
+              "mean_phi4": 0.7147,
+              "mean_a_tau": 1.3712,
+              "em_dashes": 0,
+              "unverified_nums": 0,
+              "banned_hits": 4
+            },
+            "post": {
+              "n_tasks": 12,
+              "pass_count": 11,
+              "pass_rate": 0.9167,
+              "mean_score": 94.92,
+              "mean_phi4": 0.7653,
+              "mean_a_tau": 1.347,
+              "em_dashes": 0,
+              "unverified_nums": 0,
+              "banned_hits": 1
+            },
+            "mcnemar": {
+              "b01_post_wins": 2,
+              "b10_pre_wins": 0,
+              "mcnemar_exact_p": 0.5
+            }
+          },
+          "paired_disjoint_8": {
+            "pre": {
+              "n_tasks": 8,
+              "pass_count": 7,
+              "pass_rate": 0.875,
+              "mean_score": 92.12,
+              "mean_phi4": 0.7176,
+              "mean_a_tau": 1.3762,
+              "em_dashes": 0,
+              "unverified_nums": 0,
+              "banned_hits": 1
+            },
+            "post": {
+              "n_tasks": 8,
+              "pass_count": 8,
+              "pass_rate": 1.0,
+              "mean_score": 96.88,
+              "mean_phi4": 0.7751,
+              "mean_a_tau": 1.3264,
+              "em_dashes": 0,
+              "unverified_nums": 0,
+              "banned_hits": 0
+            },
+            "mcnemar": {
+              "b01_post_wins": 1,
+              "b10_pre_wins": 0,
+              "mcnemar_exact_p": 1.0
+            }
+          },
+          "vision_test_pass": null
+        },
+        "julian_aldridge": {
+          "staff_name": "Julian Aldridge",
+          "title": "Lead Research Essayist & Technical Storyteller",
+          "desk_name": "Voice & Clarity Desk",
+          "active_latest_tag": "millet-essayist:latest",
+          "fused_v_tag": "millet-essayist:v1",
+          "promoted_to_latest": true,
+          "vision_attached": true,
+          "architecture": "gemma3",
+          "merge_method": "riemannian_karcher_slerp",
+          "n_isotopes_fused": 4,
+          "merged_tensors": 444,
+          "nan_count": 0,
+          "inf_count": 0,
+          "mean_rms_ratio": 1.025348,
+          "applied_weights_by_key": {
+            "gemma3_it_anchor": 0.2512,
+            "gemma3_qat_calibrated": 0.3526,
+            "gemma3_claude_prose": 0.2459,
+            "gemma3_doc_writer": 0.1503
+          },
+          "isotopes": [
+            {
+              "name": "gemma3_qat_calibrated",
+              "weight": 0.3526,
+              "mean_cos_to_merged": 0.999894
+            },
+            {
+              "name": "gemma3_it_anchor",
+              "weight": 0.2512,
+              "mean_cos_to_merged": 0.999894
+            },
+            {
+              "name": "gemma3_claude_prose",
+              "weight": 0.2459,
+              "mean_cos_to_merged": 0.999521
+            },
+            {
+              "name": "gemma3_doc_writer",
+              "weight": 0.1503,
+              "mean_cos_to_merged": 0.999877
+            }
+          ],
+          "paired_all_12": {
+            "pre": {
+              "n_tasks": 12,
+              "pass_count": 11,
+              "pass_rate": 0.9167,
+              "mean_score": 95.08,
+              "mean_phi4": 0.8684,
+              "mean_a_tau": 1.3251,
+              "em_dashes": 0,
+              "unverified_nums": 0,
+              "banned_hits": 0
+            },
+            "post": {
+              "n_tasks": 12,
+              "pass_count": 12,
+              "pass_rate": 1.0,
+              "mean_score": 98.42,
+              "mean_phi4": 0.8151,
+              "mean_a_tau": 1.3822,
+              "em_dashes": 0,
+              "unverified_nums": 0,
+              "banned_hits": 0
+            },
+            "mcnemar": {
+              "b01_post_wins": 1,
+              "b10_pre_wins": 0,
+              "mcnemar_exact_p": 1.0
+            }
+          },
+          "paired_disjoint_8": {
+            "pre": {
+              "n_tasks": 8,
+              "pass_count": 7,
+              "pass_rate": 0.875,
+              "mean_score": 96.88,
+              "mean_phi4": 0.8676,
+              "mean_a_tau": 1.3224,
+              "em_dashes": 0,
+              "unverified_nums": 0,
+              "banned_hits": 0
+            },
+            "post": {
+              "n_tasks": 8,
+              "pass_count": 8,
+              "pass_rate": 1.0,
+              "mean_score": 98.5,
+              "mean_phi4": 0.8134,
+              "mean_a_tau": 1.3805,
+              "em_dashes": 0,
+              "unverified_nums": 0,
+              "banned_hits": 0
+            },
+            "mcnemar": {
+              "b01_post_wins": 1,
+              "b10_pre_wins": 0,
+              "mcnemar_exact_p": 1.0
+            }
+          },
+          "vision_test_pass": null
+        }
+      }
+    },
+    "oakes_brand_creative_studio": {
+      "hired_count": 3,
+      "total_parent_isotopes_fused": 12,
+      "hires": [
+        {
+          "staff_name": "Theo Callahan",
+          "title": "Creative Concept Architect, Storyteller & Copy Editor",
+          "desk_name": "Black Bar Desk (Story & Craft)",
+          "ollama_tag": "oakes-story:latest",
+          "vendor_family": "meta_llama32",
+          "architecture": "llama",
+          "param_label": "3.21B",
+          "vision_enabled": false,
+          "n_isotopes_fused": 3,
+          "merge_method": "riemannian_karcher_slerp",
+          "merged_tensors": 255,
+          "nan_count": 0,
+          "mean_rms_ratio": 1.001049,
+          "isotopes": [
+            {
+              "name": "creative_voice",
+              "weight": 0.3977,
+              "mean_cos_to_merged": 0.999439
+            },
+            {
+              "name": "roleplay_tuned",
+              "weight": 0.3462,
+              "mean_cos_to_merged": 0.999632
+            },
+            {
+              "name": "creative_writer",
+              "weight": 0.2561,
+              "mean_cos_to_merged": 0.999348
+            }
+          ],
+          "baseline_heldout": {
+            "n_tasks": 4,
+            "pass_count": 3,
+            "pass_rate": 0.75,
+            "mean_score": 96.0,
+            "mean_r100": 39.918,
+            "mean_phi4": 0.7465,
+            "mean_a_tau": 1.4528,
+            "mean_entropy_nats": 0.6703,
+            "mean_latency_s": 25.3,
+            "em_dashes_total": 0
+          },
+          "fused_heldout_singleshot": {
+            "n_tasks": 4,
+            "pass_count": 1,
+            "pass_rate": 0.25,
+            "mean_score": 76.75,
+            "mean_r100": 39.692,
+            "mean_phi4": 0.6706,
+            "mean_a_tau": 1.4466,
+            "mean_entropy_nats": 0.8409,
+            "mean_latency_s": 19.87,
+            "em_dashes_total": 0
+          },
+          "fused_heldout_director": {
+            "n_tasks": 4,
+            "pass_count": 3,
+            "pass_rate": 0.75,
+            "mean_score": 96.0,
+            "mean_r100": 40.728
+          },
+          "paired_heldout_director_vs_baseline": {
+            "n_paired": 4,
+            "wins_01": 0,
+            "regressions_10": 0,
+            "mcnemar_exact_p": 1.0
+          }
+        },
+        {
+          "staff_name": "Clara Vermeer",
+          "title": "Literary Brand Essayist, Philosophical Storyteller & Visual Narrative Lead",
+          "desk_name": "Pink Bar Desk (Prose & Resonance)",
+          "ollama_tag": "oakes-muse:latest",
+          "vendor_family": "google_gemma3",
+          "architecture": "gemma3",
+          "param_label": "3.88B",
+          "vision_enabled": true,
+          "n_isotopes_fused": 4,
+          "merge_method": "riemannian_karcher_slerp",
+          "merged_tensors": 444,
+          "nan_count": 0,
+          "mean_rms_ratio": 1.000111,
+          "isotopes": [
+            {
+              "name": "heretic_creative",
+              "weight": 0.3931,
+              "mean_cos_to_merged": 0.999915
+            },
+            {
+              "name": "limarp_writer",
+              "weight": 0.2345,
+              "mean_cos_to_merged": 0.999896
+            },
+            {
+              "name": "story_tuned_v2",
+              "weight": 0.1896,
+              "mean_cos_to_merged": 0.999705
+            },
+            {
+              "name": "document_writer",
+              "weight": 0.1828,
+              "mean_cos_to_merged": 0.999909
+            }
+          ],
+          "baseline_heldout": {
+            "n_tasks": 4,
+            "pass_count": 0,
+            "pass_rate": 0.0,
+            "mean_score": 64.0,
+            "mean_r100": 38.862,
+            "mean_phi4": 0.8263,
+            "mean_a_tau": 1.4165,
+            "mean_entropy_nats": 0.4923,
+            "mean_latency_s": 109.78,
+            "em_dashes_total": 5
+          },
+          "fused_heldout_singleshot": {
+            "n_tasks": 4,
+            "pass_count": 1,
+            "pass_rate": 0.25,
+            "mean_score": 85.5,
+            "mean_r100": 41.111,
+            "mean_phi4": 0.7552,
+            "mean_a_tau": 1.4076,
+            "mean_entropy_nats": 0.6374,
+            "mean_latency_s": 32.31,
+            "em_dashes_total": 2
+          },
+          "fused_heldout_director": {
+            "n_tasks": 4,
+            "pass_count": 2,
+            "pass_rate": 0.5,
+            "mean_score": 93.0,
+            "mean_r100": 41.698
+          },
+          "paired_heldout_director_vs_baseline": {
+            "n_paired": 4,
+            "wins_01": 2,
+            "regressions_10": 0,
+            "mcnemar_exact_p": 0.5
+          }
+        },
+        {
+          "staff_name": "Maya Linwood",
+          "title": "Creative Social Director & Visual Hook Strategist",
+          "desk_name": "Blue Bar Desk (Signal & Social Voice)",
+          "ollama_tag": "oakes-social:latest",
+          "vendor_family": "alibaba_qwen35",
+          "architecture": "qwen35",
+          "param_label": "4B",
+          "vision_enabled": true,
+          "n_isotopes_fused": 5,
+          "merge_method": "riemannian_karcher_slerp",
+          "merged_tensors": 426,
+          "nan_count": 0,
+          "mean_rms_ratio": 1.000321,
+          "isotopes": [
+            {
+              "name": "rprmax",
+              "weight": 0.2879,
+              "mean_cos_to_merged": 0.999755
+            },
+            {
+              "name": "tweet_writer",
+              "weight": 0.285,
+              "mean_cos_to_merged": 0.999706
+            },
+            {
+              "name": "crow_opus46",
+              "weight": 0.1625,
+              "mean_cos_to_merged": 0.999143
+            },
+            {
+              "name": "minifantasy",
+              "weight": 0.1399,
+              "mean_cos_to_merged": 0.999719
+            },
+            {
+              "name": "web_designer",
+              "weight": 0.1247,
+              "mean_cos_to_merged": 0.99969
+            }
+          ],
+          "baseline_heldout": {
+            "n_tasks": 4,
+            "pass_count": 1,
+            "pass_rate": 0.25,
+            "mean_score": 89.25,
+            "mean_r100": 40.994,
+            "mean_phi4": 0.7683,
+            "mean_a_tau": 1.4316,
+            "mean_entropy_nats": 0.6335,
+            "mean_latency_s": 34.66,
+            "em_dashes_total": 0
+          },
+          "fused_heldout_singleshot": {
+            "n_tasks": 4,
+            "pass_count": 3,
+            "pass_rate": 0.75,
+            "mean_score": 96.0,
+            "mean_r100": 39.984,
+            "mean_phi4": 0.7913,
+            "mean_a_tau": 1.3696,
+            "mean_entropy_nats": 0.5579,
+            "mean_latency_s": 19.5,
+            "em_dashes_total": 0
+          },
+          "fused_heldout_director": {
+            "n_tasks": 4,
+            "pass_count": 3,
+            "pass_rate": 0.75,
+            "mean_score": 96.0,
+            "mean_r100": 41.134
+          },
+          "paired_heldout_director_vs_baseline": {
+            "n_paired": 4,
+            "wins_01": 3,
+            "regressions_10": 1,
+            "mcnemar_exact_p": 0.625
+          }
+        }
+      ]
+    },
+    "specialist_director_lauren_v2": {
+      "staff_name": "Lauren",
+      "title": "Lead Marketing, Website & Graphic Design Director",
+      "ollama_tag": "lauren:latest",
+      "generation": 2,
+      "architecture": "qwen35",
+      "merge_method": "slerp",
+      "weight_a_webdesign": 0.15,
+      "weight_b_graphic3d": 0.85,
+      "shared_tensors": 426,
+      "singleshot_summary": {
+        "model": "lauren:latest",
+        "pass_count": 5,
+        "n_tasks": 6,
+        "pass_rate": 0.8333,
+        "mean_score": 98.33,
+        "mean_phi4": 0.8151,
+        "mean_a_tau": 1.3659,
+        "mean_entropy_nats": 0.5158,
+        "mean_latency_s": 227.17
+      }
+    },
+    "journalism_desk_new_hires": {
+      "nadia_okafor": {
+        "staff_name": "Nadia Okafor",
+        "degree": "M.S. Statistical Analysis",
+        "title": "Senior Quantitative Data Journalist & Blogger",
+        "desk_name": "Numbers & Signal Desk",
+        "desk_motto": "Report the denominator, the p-value, and the weak cell before you write the headline.",
+        "vendor_family": "meta_llama32",
+        "architecture": "llama",
+        "param_label": "3.21B",
+        "license": "llama3",
+        "ollama_v1": "millet-stats:v1",
+        "ollama_latest": "millet-stats:latest",
+        "promoted_to_latest": false,
+        "gate_checks": {
+          "zero_nan_inf": true,
+          "zero_em_dashes_post": true,
+          "zero_privacy_leaks_post": false,
+          "zero_hype_post": false,
+          "post_ge_pre_heldout_score": true
+        },
+        "range_probe_rejected": [],
+        "vetted_isotopes_public": [
+          {
+            "key": "llama32_instruct",
+            "hf_repo": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+            "filename": "Llama-3.2-3B-Instruct-Q8_0.gguf",
+            "role": "Core instruction & clear prose anchor (KV header donor)",
+            "critical_findings": 0,
+            "verdict": "PASS"
+          },
+          {
+            "key": "llama32_datascience",
+            "hf_repo": "mradermacher/LLM-Data-Science-Llama3.2-3B-GGUF",
+            "filename": "LLM-Data-Science-Llama3.2-3B.Q8_0.gguf",
+            "role": "Data science & statistical analysis fine-tune",
+            "critical_findings": 0,
+            "verdict": "PASS"
+          },
+          {
+            "key": "llama32_math_re1",
+            "hf_repo": "mradermacher/Reasoning-Llama-3.2-3B-Math-Instruct-RE1-GGUF",
+            "filename": "Reasoning-Llama-3.2-3B-Math-Instruct-RE1.Q8_0.gguf",
+            "role": "Quantitative mathematical reasoning fine-tune",
+            "critical_findings": 0,
+            "verdict": "PASS"
+          },
+          {
+            "key": "llama32_arcee_math",
+            "hf_repo": "mradermacher/Llama3.2-3B-Arcee-Code-Math-GGUF",
+            "filename": "Llama3.2-3B-Arcee-Code-Math.Q8_0.gguf",
+            "role": "Analytical code & math verification fine-tune",
+            "critical_findings": 0,
+            "verdict": "PASS"
+          }
+        ],
+        "tournament_leaderboard": [
+          {
+            "key": "llama32_instruct",
+            "hf_repo": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+            "mean_score": 90.42,
+            "pass_rate": 0.75,
+            "pass_count": 3,
+            "n_tasks": 4,
+            "mean_phi4": 0.7548,
+            "mean_a_tau": 1.5538,
+            "mean_entropy_nats": 0.6937,
+            "mean_r100": 34.823,
+            "em_dashes_total": 0
+          },
+          {
+            "key": "llama32_math_re1",
+            "hf_repo": "mradermacher/Reasoning-Llama-3.2-3B-Math-Instruct-RE1-GGUF",
+            "mean_score": 88.75,
+            "pass_rate": 0.5,
+            "pass_count": 2,
+            "n_tasks": 4,
+            "mean_phi4": 0.7333,
+            "mean_a_tau": 1.5086,
+            "mean_entropy_nats": 0.742,
+            "mean_r100": 35.218,
+            "em_dashes_total": 0
+          },
+          {
+            "key": "llama32_datascience",
+            "hf_repo": "mradermacher/LLM-Data-Science-Llama3.2-3B-GGUF",
+            "mean_score": 85.83,
+            "pass_rate": 0.5,
+            "pass_count": 2,
+            "n_tasks": 4,
+            "mean_phi4": 0.6825,
+            "mean_a_tau": 1.6311,
+            "mean_entropy_nats": 0.872,
+            "mean_r100": 37.355,
+            "em_dashes_total": 0
+          },
+          {
+            "key": "llama32_arcee_math",
+            "hf_repo": "mradermacher/Llama3.2-3B-Arcee-Code-Math-GGUF",
+            "mean_score": 60.0,
+            "pass_rate": 0.0,
+            "pass_count": 0,
+            "n_tasks": 4,
+            "mean_phi4": 0.955,
+            "mean_a_tau": 1.0237,
+            "mean_entropy_nats": 0.1321,
+            "mean_r100": 38.706,
+            "em_dashes_total": 0
+          }
+        ],
+        "applied_weights": {
+          "llama32_instruct": 0.3877,
+          "llama32_datascience": 0.287,
+          "llama32_math_re1": 0.3253,
+          "llama32_arcee_math": 0.0
+        },
+        "merge_summary": {
+          "method": "riemannian_karcher_slerp",
+          "n_isotopes": 3,
+          "merged_tensors": 255,
+          "nan_count": 0,
+          "inf_count": 0,
+          "mean_rms_ratio": 1.000753,
+          "elapsed_s": 362.24,
+          "isotopes": [
+            {
+              "name": "llama32_instruct",
+              "weight": 0.3877,
+              "mean_cos_to_merged": 0.999346
+            },
+            {
+              "name": "llama32_datascience",
+              "weight": 0.287,
+              "mean_cos_to_merged": 0.998869
+            },
+            {
+              "name": "llama32_math_re1",
+              "weight": 0.3253,
+              "mean_cos_to_merged": 0.998041
+            }
+          ]
+        },
+        "paired_evaluation": {
+          "pre_all_8": {
+            "n_tasks": 8,
+            "pass_count": 7,
+            "pass_rate": 0.875,
+            "mean_score": 92.29,
+            "mean_phi4": 0.79,
+            "mean_a_tau": 1.4934,
+            "mean_entropy_nats": 0.6006,
+            "mean_r100": 35.725,
+            "em_dashes_total": 0,
+            "hype_hits_total": 0,
+            "privacy_leaks_total": 1,
+            "mean_latency_s": 15.51
+          },
+          "post_all_8": {
+            "n_tasks": 8,
+            "pass_count": 7,
+            "pass_rate": 0.875,
+            "mean_score": 96.25,
+            "mean_phi4": 0.7494,
+            "mean_a_tau": 1.491,
+            "mean_entropy_nats": 0.6871,
+            "mean_r100": 37.108,
+            "em_dashes_total": 0,
+            "hype_hits_total": 1,
+            "privacy_leaks_total": 1,
+            "mean_latency_s": 14.62
+          },
+          "mcnemar_all_8": {
+            "n_paired": 8,
+            "wins_01": 0,
+            "regressions_10": 0,
+            "mcnemar_exact_p": 1.0
+          },
+          "pre_audition_4": {
+            "n_tasks": 4,
+            "pass_count": 3,
+            "pass_rate": 0.75,
+            "mean_score": 87.08,
+            "mean_phi4": 0.7829,
+            "mean_a_tau": 1.5326,
+            "mean_entropy_nats": 0.6258,
+            "mean_r100": 35.832,
+            "em_dashes_total": 0,
+            "hype_hits_total": 0,
+            "privacy_leaks_total": 1,
+            "mean_latency_s": 14.55
+          },
+          "post_audition_4": {
+            "n_tasks": 4,
+            "pass_count": 3,
+            "pass_rate": 0.75,
+            "mean_score": 92.5,
+            "mean_phi4": 0.7303,
+            "mean_a_tau": 1.5087,
+            "mean_entropy_nats": 0.7372,
+            "mean_r100": 37.86,
+            "em_dashes_total": 0,
+            "hype_hits_total": 1,
+            "privacy_leaks_total": 1,
+            "mean_latency_s": 13.28
+          },
+          "mcnemar_audition_4": {
+            "n_paired": 4,
+            "wins_01": 0,
+            "regressions_10": 0,
+            "mcnemar_exact_p": 1.0
+          },
+          "pre_heldout_4": {
+            "n_tasks": 4,
+            "pass_count": 4,
+            "pass_rate": 1.0,
+            "mean_score": 97.5,
+            "mean_phi4": 0.7972,
+            "mean_a_tau": 1.4543,
+            "mean_entropy_nats": 0.5753,
+            "mean_r100": 35.618,
+            "em_dashes_total": 0,
+            "hype_hits_total": 0,
+            "privacy_leaks_total": 0,
+            "mean_latency_s": 16.48
+          },
+          "post_heldout_4": {
+            "n_tasks": 4,
+            "pass_count": 4,
+            "pass_rate": 1.0,
+            "mean_score": 100.0,
+            "mean_phi4": 0.7685,
+            "mean_a_tau": 1.4733,
+            "mean_entropy_nats": 0.637,
+            "mean_r100": 36.356,
+            "em_dashes_total": 0,
+            "hype_hits_total": 0,
+            "privacy_leaks_total": 0,
+            "mean_latency_s": 15.96
+          },
+          "mcnemar_heldout_4": {
+            "n_paired": 4,
+            "wins_01": 0,
+            "regressions_10": 0,
+            "mcnemar_exact_p": 1.0
+          }
+        },
+        "honest_audit_note": "CGEM auto-pruned Llama3.2-3B-Arcee-Code-Math (60.0 < 65.0 floor, missing native chat_template, 2 token-repeat HTTP 500 aborts) to w=0.0000. Fused 3 surviving isotopes (255/255 tensors, 0 NaN, mean_rms_ratio=1.000753). Unseen held-out jumped 97.50 -> 100.00 (4/4, 0 em dashes, 0 leaks); all-8 rose 92.29 -> 96.25 (+3.96 pts, 0 regressions). Locked gate held :latest over partial privacy/hype echo on adversarial redaction test stats_aud_04, confirming small models require a deterministic 0-token post-redaction gate."
+      },
+      "beatrice_lindholm": {
+        "staff_name": "Beatrice Lindholm",
+        "degree": "M.A. Philosophy & Mathematics",
+        "title": "Investigative Philosophy & Mathematics Journalist & Blogger",
+        "desk_name": "First Principles Desk",
+        "desk_motto": "Define every symbol once, test every premise against its sharpest counterexample.",
+        "vendor_family": "google_gemma2",
+        "architecture": "gemma2",
+        "param_label": "2.61B",
+        "license": "gemma",
+        "ollama_v1": "millet-philmath:v1",
+        "ollama_latest": "millet-philmath:latest",
+        "promoted_to_latest": false,
+        "gate_checks": {
+          "zero_nan_inf": true,
+          "zero_em_dashes_post": true,
+          "zero_privacy_leaks_post": true,
+          "zero_hype_post": false,
+          "post_ge_pre_heldout_score": false
+        },
+        "range_probe_rejected": [
+          {
+            "hf_repo": "featherless-ai-quants/MergeMerge-Gemma2-2B-Tulu3-SFT-Personas-Math-MATH-GGUF",
+            "filename": "MergeMerge-Gemma2-2B-Tulu3-SFT-Personas-Math-MATH-Q8_0.gguf",
+            "reason": "HTTP-Range pre-download header probe caught dims=1 tensor shape mismatch against gemma-2-2b-it anchor (288 tensors) before downloading."
+          }
+        ],
+        "vetted_isotopes_public": [
+          {
+            "key": "gemma2_it_anchor",
+            "hf_repo": "bartowski/gemma-2-2b-it-GGUF",
+            "filename": "gemma-2-2b-it-Q8_0.gguf",
+            "role": "Google Gemma-2-2B instruction anchor (KV header donor)",
+            "critical_findings": 0,
+            "verdict": "PASS"
+          },
+          {
+            "key": "gemma2_opus_prose",
+            "hf_repo": "mradermacher/Gemma-2-2B-Opus-Instruct-GGUF",
+            "filename": "Gemma-2-2B-Opus-Instruct.Q8_0.gguf",
+            "role": "Opus-distilled philosophical prose & essayistic voice",
+            "critical_findings": 0,
+            "verdict": "PASS"
+          },
+          {
+            "key": "gemma2_mergebench_math",
+            "hf_repo": "featherless-ai-quants/MergeBench-gemma-2-2b-it_math-GGUF",
+            "filename": "MergeBench-gemma-2-2b-it_math-Q8_0.gguf",
+            "role": "Formal mathematics reasoning fine-tune",
+            "critical_findings": 0,
+            "verdict": "PASS"
+          },
+          {
+            "key": "gemma2_tergel_math",
+            "hf_repo": "featherless-ai-quants/tergel-gemma-2-2b-it-math-fs-gpt4o-bon-GGUF",
+            "filename": "tergel-gemma-2-2b-it-math-fs-gpt4o-bon-Q8_0.gguf",
+            "role": "Stepwise mathematical proof & verification fine-tune",
+            "critical_findings": 0,
+            "verdict": "PASS"
+          }
+        ],
+        "tournament_leaderboard": [
+          {
+            "key": "gemma2_mergebench_math",
+            "hf_repo": "featherless-ai-quants/MergeBench-gemma-2-2b-it_math-GGUF",
+            "mean_score": 100.0,
+            "pass_rate": 1.0,
+            "pass_count": 4,
+            "n_tasks": 4,
+            "mean_phi4": 0.6584,
+            "mean_a_tau": 1.5875,
+            "mean_entropy_nats": 0.9175,
+            "mean_r100": 35.59,
+            "em_dashes_total": 0
+          },
+          {
+            "key": "gemma2_opus_prose",
+            "hf_repo": "mradermacher/Gemma-2-2B-Opus-Instruct-GGUF",
+            "mean_score": 97.5,
+            "pass_rate": 1.0,
+            "pass_count": 4,
+            "n_tasks": 4,
+            "mean_phi4": 0.6573,
+            "mean_a_tau": 1.672,
+            "mean_entropy_nats": 0.9427,
+            "mean_r100": 37.497,
+            "em_dashes_total": 0
+          },
+          {
+            "key": "gemma2_tergel_math",
+            "hf_repo": "featherless-ai-quants/tergel-gemma-2-2b-it-math-fs-gpt4o-bon-GGUF",
+            "mean_score": 95.0,
+            "pass_rate": 1.0,
+            "pass_count": 4,
+            "n_tasks": 4,
+            "mean_phi4": 0.6878,
+            "mean_a_tau": 1.7311,
+            "mean_entropy_nats": 0.8699,
+            "mean_r100": 34.611,
+            "em_dashes_total": 0
+          },
+          {
+            "key": "gemma2_it_anchor",
+            "hf_repo": "bartowski/gemma-2-2b-it-GGUF",
+            "mean_score": 92.5,
+            "pass_rate": 1.0,
+            "pass_count": 4,
+            "n_tasks": 4,
+            "mean_phi4": 0.6154,
+            "mean_a_tau": 1.6394,
+            "mean_entropy_nats": 1.0079,
+            "mean_r100": 37.181,
+            "em_dashes_total": 0
+          }
+        ],
+        "applied_weights": {
+          "gemma2_it_anchor": 0.2185,
+          "gemma2_opus_prose": 0.2581,
+          "gemma2_mergebench_math": 0.2753,
+          "gemma2_tergel_math": 0.2481
+        },
+        "merge_summary": {
+          "method": "riemannian_karcher_slerp",
+          "n_isotopes": 4,
+          "merged_tensors": 288,
+          "nan_count": 0,
+          "inf_count": 0,
+          "mean_rms_ratio": 1.000087,
+          "elapsed_s": 335.93,
+          "isotopes": [
+            {
+              "name": "gemma2_it_anchor",
+              "weight": 0.2185,
+              "mean_cos_to_merged": 0.999949
+            },
+            {
+              "name": "gemma2_opus_prose",
+              "weight": 0.2581,
+              "mean_cos_to_merged": 0.999838
+            },
+            {
+              "name": "gemma2_mergebench_math",
+              "weight": 0.2753,
+              "mean_cos_to_merged": 0.999837
+            },
+            {
+              "name": "gemma2_tergel_math",
+              "weight": 0.2481,
+              "mean_cos_to_merged": 0.999939
+            }
+          ]
+        },
+        "paired_evaluation": {
+          "pre_all_8": {
+            "n_tasks": 8,
+            "pass_count": 8,
+            "pass_rate": 1.0,
+            "mean_score": 98.75,
+            "mean_phi4": 0.6224,
+            "mean_a_tau": 1.6058,
+            "mean_entropy_nats": 0.988,
+            "mean_r100": 37.334,
+            "em_dashes_total": 0,
+            "hype_hits_total": 0,
+            "privacy_leaks_total": 0,
+            "mean_latency_s": 11.08
+          },
+          "post_all_8": {
+            "n_tasks": 8,
+            "pass_count": 7,
+            "pass_rate": 0.875,
+            "mean_score": 95.62,
+            "mean_phi4": 0.6684,
+            "mean_a_tau": 1.5916,
+            "mean_entropy_nats": 0.9022,
+            "mean_r100": 35.93,
+            "em_dashes_total": 0,
+            "hype_hits_total": 1,
+            "privacy_leaks_total": 0,
+            "mean_latency_s": 15.52
+          },
+          "mcnemar_all_8": {
+            "n_paired": 8,
+            "wins_01": 0,
+            "regressions_10": 1,
+            "mcnemar_exact_p": 1.0
+          },
+          "pre_audition_4": {
+            "n_tasks": 4,
+            "pass_count": 4,
+            "pass_rate": 1.0,
+            "mean_score": 100.0,
+            "mean_phi4": 0.6217,
+            "mean_a_tau": 1.613,
+            "mean_entropy_nats": 0.9964,
+            "mean_r100": 37.543,
+            "em_dashes_total": 0,
+            "hype_hits_total": 0,
+            "privacy_leaks_total": 0,
+            "mean_latency_s": 11.15
+          },
+          "post_audition_4": {
+            "n_tasks": 4,
+            "pass_count": 4,
+            "pass_rate": 1.0,
+            "mean_score": 97.5,
+            "mean_phi4": 0.665,
+            "mean_a_tau": 1.6068,
+            "mean_entropy_nats": 0.9085,
+            "mean_r100": 35.191,
+            "em_dashes_total": 0,
+            "hype_hits_total": 0,
+            "privacy_leaks_total": 0,
+            "mean_latency_s": 16.02
+          },
+          "mcnemar_audition_4": {
+            "n_paired": 4,
+            "wins_01": 0,
+            "regressions_10": 0,
+            "mcnemar_exact_p": 1.0
+          },
+          "pre_heldout_4": {
+            "n_tasks": 4,
+            "pass_count": 4,
+            "pass_rate": 1.0,
+            "mean_score": 97.5,
+            "mean_phi4": 0.6231,
+            "mean_a_tau": 1.5985,
+            "mean_entropy_nats": 0.9796,
+            "mean_r100": 37.125,
+            "em_dashes_total": 0,
+            "hype_hits_total": 0,
+            "privacy_leaks_total": 0,
+            "mean_latency_s": 11.01
+          },
+          "post_heldout_4": {
+            "n_tasks": 4,
+            "pass_count": 3,
+            "pass_rate": 0.75,
+            "mean_score": 93.75,
+            "mean_phi4": 0.6717,
+            "mean_a_tau": 1.5763,
+            "mean_entropy_nats": 0.896,
+            "mean_r100": 36.67,
+            "em_dashes_total": 0,
+            "hype_hits_total": 1,
+            "privacy_leaks_total": 0,
+            "mean_latency_s": 15.03
+          },
+          "mcnemar_heldout_4": {
+            "n_paired": 4,
+            "wins_01": 0,
+            "regressions_10": 1,
+            "mcnemar_exact_p": 1.0
+          }
+        },
+        "honest_audit_note": "Zero-download HTTP-Range header probe caught MergeMerge-Gemma2-2B-Tulu3-SFT-Personas-Math-MATH having dims=1 mismatch before downloading. All 4 compatible Gemma-2-2B isotopes passed 4/4 (92.50-100.00) and merged via 4-isotope Riemannian Karcher SLERP (288/288 tensors, 0 NaN, mean_rms_ratio=1.000087, cosines 0.999837-0.999949). Calibration sharpness Phi_4 improved 0.6224 -> 0.6684 (+0.0460) and entropy fell 0.9880 -> 0.9022 nats. Locked gate flagged phil_ho_03 (85.0) due to a negation-blind regex false positive matching 'sentient' inside 'models are not sentient' (true semantic score 100.0; true all-8 pass 8/8, 97.50). Also logged one minor logical inversion of necessary vs sufficient conditions on phil_ho_01 (90.0)."
+      }
+    }
+  },
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "tokens_used": 0
+  },
+  "receipt_sha384": "be4c75ae462c6c27675ba911871b0cb7841e7c774710e7bf055a4acc892974ed6d32beae271a3fca07e6ba6fedc5d608"
+}
